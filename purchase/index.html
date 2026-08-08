@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WireMagic Checkout - Confirm your plan</title>
+    <meta
+      name="description"
+      content="Confirm your WireMagic plan and continue to secure Stripe Checkout."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Yibi AI LLC" />
+    <link rel="canonical" href="https://wiremagic.ai/purchase/" />
+    <link rel="icon" href="../assets/search-favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="../assets/search-favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WireMagic Checkout" />
+    <meta
+      property="og:description"
+      content="Choose Classic, Plus, or Pro for WireMagic desktop wireframing."
+    />
+    <meta
+      property="og:image"
+      content="https://wiremagic.ai/assets/social-preview.png?v=20260807"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@WireMagic_AI" />
+    <meta
+      name="twitter:image"
+      content="https://wiremagic.ai/assets/social-preview.png?v=20260807"
+    />
+    <link rel="stylesheet" href="../assets/styles.css?v=20260807f" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header data-open="false">
+      <div class="header-inner">
+        <a class="brand" href="../" aria-label="WireMagic home">
+          <span class="brand-icon" aria-hidden="true"
+            ><img src="../assets/wiremagic-mark.svg" alt=""
+          /></span>
+          <span class="brand-word">WireMagic</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
+          <a href="../">Home</a>
+          <a href="../pricing/">Pricing</a>
+          <a href="../help/">Help</a>
+          <a href="../about/">About</a>
+          <a href="../account/">Account</a>
+        </nav>
+        <div class="header-actions">
+          <a
+            class="button button-primary button-small header-cta"
+            href="mailto:support@wiremagic.ai?subject=WireMagic%20purchase"
+            >Contact support</a
+          >
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" data-purchase-page>
+      <section class="section purchase-section purchase-section-top">
+        <form class="purchase-form container" data-purchase-form novalidate>
+          <div class="purchase-intro">
+            <p class="section-label">Checkout</p>
+            <h1>Confirm your plan</h1>
+            <p>
+              Review the selected single-user plan, confirm your purchase
+              email, then continue to secure Stripe Checkout.
+            </p>
+            <ul class="trust-strip" aria-label="Purchase assurances">
+              <li>Payments handled by Stripe</li>
+              <li>Your card never touches our servers</li>
+              <li>7-day first-purchase guarantee</li>
+            </ul>
+          </div>
+          <div class="purchase-grid">
+            <section class="plan-column" aria-labelledby="plan-heading">
+              <article class="selected-plan-panel">
+                <input
+                  type="hidden"
+                  name="plan"
+                  value="plus"
+                  data-purchase-plan-input
+                  disabled
+                />
+                <div class="selected-plan-head">
+                  <p class="section-label">Selected plan</p>
+                  <h2 id="plan-heading" data-selected-plan-name>Plus</h2>
+                  <p data-selected-plan-tagline>AI-assisted wireframing</p>
+                </div>
+
+                <div class="selected-plan-price">
+                  <strong data-selected-plan-price>USD $10/mo</strong>
+                  <span data-selected-plan-billing>Billed USD $120 annually</span>
+                </div>
+
+                <ul class="selected-plan-list" data-selected-plan-points>
+                  <li>200 standard AI credits per month</li>
+                  <li>BMPR conversion and clean export</li>
+                  <li>20 active Share Preview Links</li>
+                  <li>Use on up to 2 devices</li>
+                </ul>
+
+                <a class="selected-plan-change" href="../pricing/"
+                  >Change plan</a
+                >
+              </article>
+            </section>
+
+            <section class="checkout-column" aria-labelledby="checkout-heading">
+              <div class="checkout-panel">
+                <div class="checkout-panel-head">
+                  <p class="section-label">Checkout</p>
+                  <h2 id="checkout-heading">Purchase email</h2>
+                  <p>
+                    This email owns the purchase. Sign in to WireMagic with the
+                    same email to activate the desktop app.
+                  </p>
+                </div>
+
+                <div class="purchase-disabled" data-purchase-disabled>
+                  Online purchases and downloads are not open yet. No payment
+                  will be collected.
+                </div>
+
+                <fieldset
+                  class="interval-fieldset"
+                  data-subscription-only
+                  aria-label="Billing interval"
+                >
+                  <legend>Billing</legend>
+                  <div class="interval-toggle">
+                    <label>
+                      <input
+                        type="radio"
+                        name="interval"
+                        value="annual"
+                        checked
+                        disabled
+                      />
+                      <span>Annual</span>
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="interval"
+                        value="monthly"
+                        disabled
+                      />
+                      <span>Monthly</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="field-stack">
+                  <label class="form-field">
+                    <span>Email</span>
+                    <input
+                      type="email"
+                      name="email"
+                      autocomplete="email"
+                      inputmode="email"
+                      placeholder="you@example.com"
+                      required
+                      disabled
+                    />
+                  </label>
+                  <label class="form-field">
+                    <span>Enter email again</span>
+                    <input
+                      type="email"
+                      name="emailConfirmation"
+                      autocomplete="email"
+                      inputmode="email"
+                      placeholder="you@example.com"
+                      required
+                      disabled
+                    />
+                  </label>
+                </div>
+
+                <label class="terms-check">
+                  <input type="checkbox" name="terms" required disabled />
+                  <span>
+                    I agree to the <a href="../terms/">Terms</a> and
+                    <a href="../refund/">Refund &amp; Cancellation Policy</a>,
+                    and understand the final currency, tax, and total are shown
+                    at Checkout.
+                  </span>
+                </label>
+
+                <label class="terms-check">
+                  <input
+                    type="checkbox"
+                    name="digitalDelivery"
+                    required
+                    disabled
+                  />
+                  <span>
+                    I expressly request immediate digital delivery after
+                    payment and understand that starting delivery may reduce or
+                    end a statutory withdrawal right where permitted by law.
+                  </span>
+                </label>
+
+                <div class="checkout-summary">
+                  <span>Selected</span>
+                  <strong data-purchase-summary>Plus annual subscription</strong>
+                </div>
+
+                <p class="checkout-note" data-purchase-renewal>
+                  Renews annually at the then-current price until canceled.
+                  Cancel anytime; an ordinary cancellation normally takes effect
+                  at the end of the current billing period. A refund, dispute,
+                  Link data deletion, or legal requirement may end access earlier.
+                </p>
+
+                <p class="checkout-note">
+                  Your first qualifying paid-plan purchase is covered by our
+                  <a href="../refund/">7-day money-back guarantee</a>.
+                </p>
+
+                <button
+                  class="button button-primary checkout-submit"
+                  type="submit"
+                  data-purchase-submit
+                  disabled
+                >
+                  Continue to secure checkout
+                </button>
+                <p class="form-message" role="status" data-purchase-message hidden></p>
+                <p class="checkout-note">
+                  WireMagic is provided by Yibi AI LLC. Eligible payments and
+                  recurring subscription charges are processed by Sold through
+                  Link, LLC as merchant of record. Your card number is not
+                  stored by Yibi AI LLC, and your statement may show
+                  <strong>LINK.COM* WIREMAGIC</strong> or a similar Link
+                  descriptor.
+                </p>
+                <p class="checkout-note">
+                  Buying for someone else, a team, or more than one user?
+                  <a href="../contact/">Contact us</a>.
+                </p>
+              </div>
+            </section>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h2 class="footer-title">WireMagic</h2>
+          <p>
+            AI-assisted desktop wireframing for product makers &mdash; solo or
+            on a team.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-title">Product</h3>
+          <ul class="footer-links">
+            <li><a href="../download/">Download</a></li>
+            <li><a href="../pricing/">Pricing</a></li>
+            <li><a href="../help/">Help</a></li>
+            <li><a href="../changelog/">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="../ai-wireframe-tool/">AI wireframe tool</a></li>
+            <li>
+              <a href="../balsamiq-desktop-replacement/"
+                >Balsamiq alternative</a
+              >
+            </li>
+            <li><a href="../bmpr-import/">Open BMPR files</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="../about/">About</a></li>
+            <li><a href="../contact/">Contact</a></li>
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="../terms/">Terms</a></li>
+            <li><a href="../refund/">Refund &amp; Cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Yibi AI LLC. All rights reserved.</p>
+        <div class="footer-social-group">
+          <a
+            class="footer-social"
+            href="https://www.youtube.com/@WireMagicAI"
+            rel="noopener"
+            aria-label="WireMagic on YouTube"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.49-5.7a3.02 3.02 0 0 0-2.12-2.13C18.53 3.67 12 3.67 12 3.67s-6.53 0-8.39.5A3.02 3.02 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a3.02 3.02 0 0 0 2.12 2.13c1.86.5 8.39.5 8.39.5s6.53 0 8.39-.5a3.02 3.02 0 0 0 2.12-2.13C23 15.85 23 12 23 12Zm-13.2 3.27V8.73L15.8 12l-6 3.27Z"/></svg></a
+          >
+          <a
+            class="footer-social footer-social--x"
+            href="https://x.com/WireMagic_AI"
+            rel="noopener"
+            aria-label="WireMagic on X"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></a
+          >
+        </div>
+      </div>
+    </footer>
+    <script src="../assets/site-config.js"></script>
+    <script src="../assets/analytics.js"></script>
+    <script src="../assets/site.js"></script>
+  </body>
+</html>

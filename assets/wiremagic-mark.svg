@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">WireMagic logo mark</title>
+  <desc id="desc">A deep Ink rounded square with a centered Note-colored WireMagic signature stroke.</desc>
+  <defs>
+    <linearGradient id="bg" x1="18" y1="16" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#373F4B" />
+      <stop offset="1" stop-color="#171D27" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#bg)" />
+  <path d="M32 91C39 71 46 50 53 31C55 25 61 27 59 34C54 53 49 71 50 81C51 90 58 87 64 75C70 62 75 50 82 49C89 49 85 70 85 82C85 91 92 85 99 72" fill="none" stroke="#0D121A" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" opacity=".24" />
+  <path d="M32 91C39 71 46 50 53 31C55 25 61 27 59 34C54 53 49 71 50 81C51 90 58 87 64 75C70 62 75 50 82 49C89 49 85 70 85 82C85 91 92 85 99 72" fill="none" stroke="#FFF4E6" stroke-width="10.8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

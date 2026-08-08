@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Bridge (MCP) - WireMagic Help</title>
+    <meta
+      name="description"
+      content="Connect Claude Code, Cursor, Codex, or any MCP-capable agent to the WireMagic canvas: setup, access modes, security boundaries, and troubleshooting."
+    />
+    <meta name="author" content="Yibi AI LLC" />
+    <link rel="canonical" href="https://wiremagic.ai/help/agent-bridge/" />
+    <link rel="icon" href="../../assets/search-favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="../../assets/search-favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Agent Bridge (MCP) - WireMagic Help" />
+    <meta
+      property="og:description"
+      content="Let AI agents draw on your canvas with native, editable controls — on every plan."
+    />
+    <meta
+      property="og:image"
+      content="https://wiremagic.ai/assets/social-preview.png?v=20260807"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@WireMagic_AI" />
+    <meta
+      name="twitter:image"
+      content="https://wiremagic.ai/assets/social-preview.png?v=20260807"
+    />
+    <link rel="stylesheet" href="../../assets/styles.css?v=20260807f" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://wiremagic.ai/help/agent-bridge/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://wiremagic.ai/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Help",
+                "item": "https://wiremagic.ai/help/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Agent Bridge (MCP)",
+                "item": "https://wiremagic.ai/help/agent-bridge/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "https://wiremagic.ai/help/agent-bridge/#article",
+            "headline": "Agent Bridge (MCP)",
+            "description": "Connect Claude Code, Cursor, Codex, or any MCP-capable agent to the WireMagic canvas: setup, access modes, security boundaries, and troubleshooting.",
+            "url": "https://wiremagic.ai/help/agent-bridge/",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://wiremagic.ai/#website"
+            },
+            "author": {
+              "@type": "Organization",
+              "name": "Yibi AI LLC"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Yibi AI LLC"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header data-open="false">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="WireMagic home">
+          <span class="brand-icon" aria-hidden="true"
+            ><img src="../../assets/wiremagic-mark.svg" alt=""
+          /></span>
+          <span class="brand-word">WireMagic</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
+          <a href="../../">Home</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../" aria-current="page">Help</a>
+          <a href="../../about/">About</a>
+          <a href="../../account/">Account</a>
+        </nav>
+        <div class="header-actions">
+          <a
+            class="button button-primary button-small header-cta"
+            href="../../download/"
+            data-purchase-cta
+            data-purchase-href="../../download/"
+            data-purchase-label="Download"
+            data-early-access-href="../../download/"
+            data-early-access-label="Download"
+            >Download</a
+          >
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container docs-layout">
+        <aside class="docs-sidebar" aria-label="Help topics">
+          <a class="docs-home-link" href="../">Help</a>
+          <nav class="docs-nav-group" aria-label="Get started">
+            <h2>Get started</h2>
+            <ul>
+              <li><a href="../open-bmpr-files/">Open BMPR files</a></li>
+              <li><a href="../plans-and-view-only/">Plans &amp; View-Only</a></li>
+            </ul>
+          </nav>
+          <nav class="docs-nav-group" aria-label="AI">
+            <h2>AI</h2>
+            <ul>
+              <li><a href="../ai-basics/">AI basics</a></li>
+              <li><a href="../ai-and-your-data/">AI &amp; your data</a></li>
+            </ul>
+          </nav>
+          <nav class="docs-nav-group" aria-label="Sharing">
+            <h2>Sharing</h2>
+            <ul>
+              <li><a href="../share-preview-links/">Share Preview Links</a></li>
+            </ul>
+          </nav>
+          <nav class="docs-nav-group" aria-label="Agents">
+            <h2>Agents</h2>
+            <ul>
+              <li>
+                <a href="./" aria-current="page">Agent Bridge (MCP)</a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
+
+        <article class="docs-article">
+          <h1>Agent Bridge (MCP) <span class="beta-flag">Beta</span></h1>
+          <p class="docs-lead">
+            Agent Bridge lets an AI assistant on your machine &mdash; Claude
+            Code, Cursor, Codex, or any MCP-capable client &mdash; work on
+            your open canvas with the same native, editable controls you
+            use. It is included on every plan, the free one too.
+          </p>
+          <div class="prose">
+            <h2>Connect a client</h2>
+            <ol>
+              <li>
+                Open <strong>Settings &rarr; Agent Bridge (MCP)</strong> and
+                turn on <em>Run on app start</em>. The bridge runs only
+                while WireMagic is open &mdash; it is not a background
+                service.
+              </li>
+              <li>
+                Choose the access level: <em>Read only</em> (agents can
+                inspect but not change anything) or <em>Allow editing</em>.
+              </li>
+              <li>
+                Pick your AI client and click <strong>Configure</strong>
+                &mdash; WireMagic adds itself to that client's MCP
+                configuration and touches nothing else. Prefer doing it by
+                hand? <strong>Copy connection config</strong> gives you the
+                exact snippet.
+              </li>
+              <li>
+                Restart the AI client &mdash; MCP clients read their
+                configuration at startup.
+              </li>
+            </ol>
+
+            <h2>What agents can do</h2>
+            <p>
+              Connected agents see the project the way the app does:
+              structured pages and controls, not screenshots. They can
+              inspect layout, create and arrange controls, leave and answer
+              comments, manage pages and reusable blocks, and save the
+              active project. Two rules always hold:
+            </p>
+            <ul>
+              <li>
+                Agent edits follow the same plan limits as your own edits
+                &mdash; the bridge never unlocks paid capabilities.
+              </li>
+              <li>
+                In Read only mode, every editing operation is refused until
+                you switch access to Allow editing.
+              </li>
+            </ul>
+
+            <h2>Security boundaries</h2>
+            <ul>
+              <li>
+                Off by default, local-only (127.0.0.1), and protected by a
+                connection token that stays inside the app until you copy a
+                config. Regenerating the token invalidates every previously
+                copied config.
+              </li>
+              <li>
+                No remote access, no cloud relay, and no arbitrary
+                file-path access &mdash; agents work with the project you
+                have open.
+              </li>
+            </ul>
+
+            <h2>Troubleshooting</h2>
+            <ul>
+              <li>
+                <strong>Client can't connect:</strong> make sure WireMagic
+                is running and the bridge is on, then restart the AI client.
+              </li>
+              <li>
+                <strong>Port already in use:</strong> choose another port in
+                settings, then copy a fresh connection config.
+              </li>
+              <li>
+                <strong>Connection key rejected:</strong> the token has
+                changed &mdash; copy a fresh connection config.
+              </li>
+              <li>
+                <strong>Agent can inspect but not edit:</strong> switch
+                Access from Read only to Allow editing.
+              </li>
+            </ul>
+
+            <p class="docs-note">
+              Beta means the setup flow and tool schemas may still change
+              &mdash; it is not a stable public API yet. It does not mean
+              paid-only: every plan includes the bridge.
+            </p>
+
+            <h2>Related</h2>
+            <ul>
+              <li><a href="../ai-basics/">Built-in AI basics</a></li>
+              <li>
+                <a href="../../ai-wireframe-tool/"
+                  >Why native, editable controls matter</a
+                >
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h2 class="footer-title">WireMagic</h2>
+          <p>
+            AI-assisted desktop wireframing for product makers &mdash; solo or
+            on a team.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-title">Product</h3>
+          <ul class="footer-links">
+            <li><a href="../../download/">Download</a></li>
+            <li><a href="../../pricing/">Pricing</a></li>
+            <li><a href="../../help/">Help</a></li>
+            <li><a href="../../changelog/">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="../../ai-wireframe-tool/">AI wireframe tool</a></li>
+            <li>
+              <a href="../../balsamiq-desktop-replacement/"
+                >Balsamiq alternative</a
+              >
+            </li>
+            <li><a href="../../bmpr-import/">Open BMPR files</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="../../about/">About</a></li>
+            <li><a href="../../contact/">Contact</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="../../terms/">Terms</a></li>
+            <li><a href="../../refund/">Refund &amp; Cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Yibi AI LLC. All rights reserved.</p>
+        <div class="footer-social-group">
+          <a
+            class="footer-social"
+            href="https://www.youtube.com/@WireMagicAI"
+            rel="noopener"
+            aria-label="WireMagic on YouTube"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.49-5.7a3.02 3.02 0 0 0-2.12-2.13C18.53 3.67 12 3.67 12 3.67s-6.53 0-8.39.5A3.02 3.02 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a3.02 3.02 0 0 0 2.12 2.13c1.86.5 8.39.5 8.39.5s6.53 0 8.39-.5a3.02 3.02 0 0 0 2.12-2.13C23 15.85 23 12 23 12Zm-13.2 3.27V8.73L15.8 12l-6 3.27Z"/></svg></a
+          >
+          <a
+            class="footer-social footer-social--x"
+            href="https://x.com/WireMagic_AI"
+            rel="noopener"
+            aria-label="WireMagic on X"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></a
+          >
+        </div>
+      </div>
+    </footer>
+    <script src="../../assets/site-config.js"></script>
+    <script src="../../assets/analytics.js"></script>
+    <script src="../../assets/site.js"></script>
+  </body>
+</html>

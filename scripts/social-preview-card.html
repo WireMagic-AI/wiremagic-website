@@ -1,0 +1,95 @@
+<!doctype html>
+<!--
+  Source for assets/social-preview.png (og:image, shared by all pages).
+  Regenerate after edits:
+    chrome --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+      --window-size=1200,630 --screenshot=card-2x.png --virtual-time-budget=10000 \
+      "file://$PWD/scripts/social-preview-card.html"
+    sips -z 630 1200 -s format png card-2x.png --out assets/social-preview.png
+  Then bump the ?v= cache-bust param on og:image/twitter:image in every page.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>WireMagic social preview card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Kalam:wght@700&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  .card {
+    width: 1200px; height: 630px; position: relative; overflow: hidden;
+    font-family: Inter, sans-serif; background: #1e242e;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(250,249,246,.10) 1.6px, transparent 1.6px);
+    background-size: 44px 44px;
+  }
+  .brand { position: absolute; top: 54px; left: 72px; display: flex; align-items: center; gap: 20px; }
+  .brand svg { display: block; }
+  .brand .word { font-size: 40px; font-weight: 800; letter-spacing: -0.01em; color: #faf9f6; }
+  .headline {
+    position: absolute; left: 72px; top: 196px;
+    font-weight: 900; font-size: 74px; line-height: 1.12; letter-spacing: -0.022em; color: #faf9f6;
+  }
+  .headline em { font-style: normal; color: #f2c94c; }
+  .sub {
+    position: absolute; left: 74px; top: 404px;
+    font-size: 32px; font-weight: 600; letter-spacing: -0.01em; color: #aeb6c2;
+  }
+  .foot {
+    position: absolute; left: 74px; bottom: 54px;
+    display: flex; align-items: center; gap: 16px;
+    font-size: 26px; font-weight: 700; color: #faf9f6;
+  }
+  .foot .chip {
+    padding: 8px 22px; border-radius: 999px; font-size: 24px; font-weight: 700;
+    border: 2.5px solid #3d4654; color: #aeb6c2;
+  }
+  .sketch { position: absolute; right: 56px; top: 140px; transform: rotate(-1.5deg); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <svg width="84" height="84" viewBox="0 0 128 128">
+        <rect x="4" y="4" width="120" height="120" rx="30" fill="#faf9f6"/>
+        <path d="M32 91C39 71 46 50 53 31C55 25 61 27 59 34C54 53 49 71 50 81C51 90 58 87 64 75C70 62 75 50 82 49C89 49 85 70 85 82C85 91 92 85 99 72" fill="none" stroke="#1e242e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="word">WireMagic</span>
+    </div>
+    <div class="headline">AI drafts it.<br /><em>You hold the pen.</em></div>
+    <div class="sub">AI-assisted wireframing,<br />on your desktop.</div>
+    <div class="foot">wiremagic.ai <span class="chip">macOS &amp; Windows</span></div>
+    <svg class="sketch" width="392" height="350" viewBox="0 0 470 420">
+      <defs>
+        <filter id="shA" x="-10%" y="-10%" width="124%" height="124%">
+          <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.45"/>
+        </filter>
+      </defs>
+      <g filter="url(#shA)">
+        <path d="M18 40 C16 22 26 14 44 13 L 420 10 C 440 10 452 20 453 38 L 456 356 C 457 376 446 388 426 389 L 48 392 C 28 393 17 382 17 362 Z" fill="#fffdf8" stroke="#1e242e" stroke-width="5" stroke-linejoin="round"/>
+      </g>
+      <path d="M20 78 L 452 74" stroke="#1e242e" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="46" cy="45" r="7" fill="none" stroke="#1e242e" stroke-width="4"/>
+      <circle cx="74" cy="44" r="7" fill="none" stroke="#1e242e" stroke-width="4"/>
+      <circle cx="102" cy="44" r="7" fill="none" stroke="#1e242e" stroke-width="4"/>
+      <path d="M52 112 C 120 108 200 108 262 111" stroke="#1e242e" stroke-width="9" stroke-linecap="round"/>
+      <path d="M50 152 L 208 150 C 216 150 220 154 220 162 L 222 240 C 222 248 218 252 210 252 L 54 254 C 46 254 42 250 42 242 L 42 162 C 42 155 45 152 50 152 Z" fill="none" stroke="#1e242e" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M50 154 L 218 250 M 214 152 L 48 250" stroke="#1e242e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M262 158 C 330 154 380 155 418 158" stroke="#1e242e" stroke-width="7" stroke-linecap="round"/>
+      <path d="M262 196 C 320 193 372 194 420 196" stroke="#8a93a1" stroke-width="7" stroke-linecap="round"/>
+      <path d="M262 234 C 306 231 336 232 364 234" stroke="#8a93a1" stroke-width="7" stroke-linecap="round"/>
+      <rect x="258" y="278" width="164" height="54" rx="14" fill="#4353cf" stroke="#1e242e" stroke-width="4.5"/>
+      <path d="M292 306 C 322 303 360 303 390 306" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/>
+      <path d="M240 268 C 224 300 260 348 320 350 C 396 352 452 322 446 286 C 442 258 388 250 330 256" fill="none" stroke="#ef6458" stroke-width="6" stroke-linecap="round"/>
+      <g transform="translate(36 302) rotate(-4)">
+        <rect x="0" y="0" width="196" height="86" rx="8" fill="#ffe58a" stroke="#1e242e" stroke-width="4"/>
+        <text x="98" y="38" text-anchor="middle" font-family="Kalam" font-size="30" font-weight="700" fill="#1e242e">sketched</text>
+        <text x="98" y="70" text-anchor="middle" font-family="Kalam" font-size="30" font-weight="700" fill="#1e242e">in minutes</text>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

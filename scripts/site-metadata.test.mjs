@@ -1,0 +1,169 @@
+import assert from "node:assert/strict";
+import { readFile, stat } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const PAGE_PATHS = [
+  "404.html",
+  "about/index.html",
+  "account/index.html",
+  "balsamiq-desktop-replacement/index.html",
+  "billing/cancel/index.html",
+  "billing/success/index.html",
+  "contact/index.html",
+  "download/index.html",
+  "index.html",
+  "pricing/index.html",
+  "privacy/index.html",
+  "purchase/index.html",
+  "refund/index.html",
+  "terms/index.html"
+];
+
+test("every page declares the responsive favicon family", async () => {
+  for (const pagePath of PAGE_PATHS) {
+    const absolutePagePath = resolve(ROOT, pagePath);
+    const html = await readFile(absolutePagePath, "utf8");
+    const head = html.match(/<head>([\s\S]*?)<\/head>/u)?.[1] ?? "";
+
+    assert.match(head, /rel="icon"[^>]+search-favicon-96\.png[^>]+sizes="96x96"/u, pagePath);
+    assert.match(head, /rel="icon"[^>]+search-favicon\.svg[^>]+sizes="any"/u, pagePath);
+    assert.match(head, /rel="apple-touch-icon"[^>]+apple-touch-icon\.png[^>]+sizes="180x180"/u, pagePath);
+    assert.doesNotMatch(head, /rel="(?:apple-touch-)?icon"[^>]+app-icon-512\.png/u, pagePath);
+
+    for (const href of extractIconHrefs(head)) {
+      const assetPath = href.startsWith("/")
+        ? resolve(ROOT, href.slice(1))
+        : resolve(dirname(absolutePagePath), href);
+      await stat(assetPath);
+    }
+  }
+});
+
+test("favicon source is full-bleed Ink and Note without decorative effects", async () => {
+  const svg = await readFile(resolve(ROOT, "assets/search-favicon.svg"), "utf8");
+
+  assert.match(svg, /<rect width="128" height="128" fill="#1E242E" \/>/u);
+  assert.match(svg, /stroke="#FFF4E6"/u);
+  assert.doesNotMatch(svg, /<(?:filter|linearGradient|radialGradient)\b/u);
+});
+
+test("raster exports have the expected dimensions and no alpha channel", async () => {
+  await assertOpaquePng("assets/search-favicon-96.png", 96, 96);
+  await assertOpaquePng("assets/apple-touch-icon.png", 180, 180);
+});
+
+test("ICO fallback contains 16, 32, and 48 pixel entries", async () => {
+  const ico = await readFile(resolve(ROOT, "favicon.ico"));
+
+  assert.equal(ico.readUInt16LE(0), 0);
+  assert.equal(ico.readUInt16LE(2), 1);
+  assert.equal(ico.readUInt16LE(4), 3);
+
+  const sizes = Array.from({ length: 3 }, (_, index) => {
+    const width = ico[6 + index * 16];
+    const height = ico[7 + index * 16];
+    assert.equal(width, height);
+    return width === 0 ? 256 : width;
+  });
+  assert.deepEqual(sizes, [16, 32, 48]);
+});
+
+test("home page supplies consistent WireMagic site-name signals", async () => {
+  const html = await readFile(resolve(ROOT, "index.html"), "utf8");
+  assert.match(html, /<meta property="og:site_name" content="WireMagic" \/>/u);
+
+  const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u)?.[1];
+  assert.ok(jsonLd);
+  const graph = JSON.parse(jsonLd)["@graph"];
+  const website = graph.find((node) => node["@type"] === "WebSite");
+
+  assert.equal(website.name, "WireMagic");
+  assert.deepEqual(website.alternateName, ["逸笔", "wiremagic.ai"]);
+  assert.equal(website.url, "https://wiremagic.ai/");
+});
+
+test("download page exposes the three signed Stable 1.0 targets", async () => {
+  const html = await readFile(resolve(ROOT, "download/index.html"), "utf8");
+  const hrefs = Array.from(
+    html.matchAll(/<a\s[\s\S]*?href="(https:\/\/updates\.wiremagic\.app\/[^"]+)"[\s\S]*?data-download-platform=/gu),
+    (match) => match[1]
+  );
+
+  assert.deepEqual(hrefs, [
+    "https://updates.wiremagic.app/stable/mac/arm64/WireMagic-1.0.0-mac-arm64.dmg",
+    "https://updates.wiremagic.app/stable/mac/x64/WireMagic-1.0.0-mac-x64.dmg",
+    "https://updates.wiremagic.app/stable/win/x64/WireMagic-1.0.0-setup.exe"
+  ]);
+  assert.doesNotMatch(html, /downloads are coming soon|download coming soon/iu);
+});
+
+test("public offers advertise Stable availability", async () => {
+  for (const pagePath of [
+    "balsamiq-desktop-replacement/index.html",
+    "pricing/index.html"
+  ]) {
+    const html = await readFile(resolve(ROOT, pagePath), "utf8");
+    const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u)?.[1];
+
+    assert.ok(jsonLd, pagePath);
+    assert.doesNotMatch(jsonLd, /https:\/\/schema\.org\/OutOfStock/u, pagePath);
+    assert.match(jsonLd, /https:\/\/schema\.org\/InStock/u, pagePath);
+  }
+});
+
+test("pricing keeps common questions collapsed and removes the obsolete trial prompt", async () => {
+  const html = await readFile(resolve(ROOT, "pricing/index.html"), "utf8");
+  const faq = html.match(/<div class="faq-grid">([\s\S]*?)<\/div>/u)?.[1] ?? "";
+  const details = Array.from(faq.matchAll(/<details class="faq-item"([^>]*)>/gu));
+  const summaries = Array.from(
+    faq.matchAll(/<summary>([^<]+)<\/summary>/gu),
+    (match) => match[1]
+  );
+
+  assert.equal(details.length, 8);
+  assert.ok(details.every((match) => !/\bopen\b/u.test(match[1])));
+  assert.deepEqual(summaries, [
+    "Why choose WireMagic for wireframing?",
+    "Can I try WireMagic with my own work before paying?",
+    "Can I bring existing Balsamiq projects into WireMagic?",
+    "What can WireMagic AI actually do?",
+    "Can I work offline and keep local files?",
+    "Can I share a wireframe without asking everyone to install WireMagic?",
+    "Which plan is right for me?",
+    "What happens to my work if I stop subscribing?"
+  ]);
+  assert.doesNotMatch(
+    faq,
+    /public trial|What are AI credits|Classic activation|Are taxes included/iu
+  );
+});
+
+test("reversed logo reserves Note for the signature and Paper for the wordmark", async () => {
+  const svg = await readFile(resolve(ROOT, "assets/wiremagic-logo-reversed.svg"), "utf8");
+
+  assert.match(svg, /<path[^>]+stroke="#FFF4E6"[^>]*\/>/u);
+  assert.match(svg, /<text[^>]+fill="#FAF9F6"[^>]*>WireMagic<\/text>/u);
+  assert.doesNotMatch(svg, /<text[^>]+fill="#FFF4E6"[^>]*>WireMagic<\/text>/u);
+});
+
+function extractIconHrefs(head) {
+  return Array.from(
+    head.matchAll(/<link\s+rel="(?:icon|apple-touch-icon)"\s+href="([^"]+)"/gu),
+    (match) => match[1]
+  );
+}
+
+async function assertOpaquePng(path, expectedWidth, expectedHeight) {
+  const png = await readFile(resolve(ROOT, path));
+  assert.deepEqual(
+    Array.from(png.subarray(0, 8)),
+    [137, 80, 78, 71, 13, 10, 26, 10],
+    path
+  );
+  assert.equal(png.readUInt32BE(16), expectedWidth, path);
+  assert.equal(png.readUInt32BE(20), expectedHeight, path);
+  assert.equal(png[25], 2, `${path} must be truecolor RGB without alpha`);
+}

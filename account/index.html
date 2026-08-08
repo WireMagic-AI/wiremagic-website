@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WireMagic Account - Manage your plan</title>
+    <meta
+      name="description"
+      content="Sign in with your WireMagic purchase email to view your current plan and access."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Yibi AI LLC" />
+    <link rel="canonical" href="https://wiremagic.ai/account/" />
+    <link rel="icon" href="../assets/search-favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="../assets/search-favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180" />
+    <link rel="stylesheet" href="../assets/styles.css?v=20260807f" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header data-open="false">
+      <div class="header-inner">
+        <a class="brand" href="../" aria-label="WireMagic home">
+          <span class="brand-icon" aria-hidden="true"
+            ><img src="../assets/wiremagic-mark.svg" alt=""
+          /></span>
+          <span class="brand-word">WireMagic</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
+          <a href="../">Home</a>
+          <a href="../pricing/">Pricing</a>
+          <a href="../help/">Help</a>
+          <a href="../about/">About</a>
+          <a href="./" aria-current="page">Account</a>
+        </nav>
+        <div class="header-actions">
+          <a
+            class="button button-primary button-small header-cta"
+            href="../pricing/"
+            >View pricing</a
+          >
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" data-account-page data-account-state="loading">
+      <section class="page-hero account-hero">
+        <div class="page-hero-inner">
+          <p class="section-label">Account</p>
+          <h1>Your WireMagic account</h1>
+          <p>
+            Sign in with the same email used at checkout to view your current
+            WireMagic plan and access.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-white account-section">
+        <div class="content account-content">
+          <article
+            class="checkout-panel account-panel"
+            data-account-panel="login"
+            hidden
+          >
+            <div class="checkout-panel-head">
+              <p class="section-label">Sign in</p>
+              <h2>Use your purchase email</h2>
+              <p>
+                We will send a short code to the email address that owns the
+                WireMagic purchase.
+              </p>
+            </div>
+            <form class="field-stack" data-account-login-form novalidate>
+              <label class="form-field">
+                <span>Email</span>
+                <input
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </label>
+              <button
+                class="button button-primary checkout-submit"
+                type="submit"
+                data-account-login-submit
+              >
+                Send login code
+              </button>
+              <p class="form-message" data-account-login-message hidden></p>
+            </form>
+          </article>
+
+          <article
+            class="checkout-panel account-panel"
+            data-account-panel="code"
+            hidden
+          >
+            <div class="checkout-panel-head">
+              <p class="section-label">Verify</p>
+              <h2>Enter the email code</h2>
+              <p>
+                Code sent to <strong data-account-pending-email></strong>.
+              </p>
+            </div>
+            <form class="field-stack" data-account-code-form novalidate>
+              <input type="hidden" name="email" data-account-pending-email />
+              <label class="form-field">
+                <span>6-digit code</span>
+                <input
+                  type="text"
+                  name="code"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxlength="6"
+                  placeholder="123456"
+                  required
+                />
+              </label>
+              <button
+                class="button button-primary checkout-submit"
+                type="submit"
+                data-account-code-submit
+              >
+                Sign in
+              </button>
+              <p class="form-message" data-account-code-message hidden></p>
+            </form>
+          </article>
+
+          <article
+            class="billing-result-panel account-summary-panel"
+            data-account-panel="summary"
+            hidden
+          >
+            <div class="billing-status-mark" data-mark="check" aria-hidden="true"></div>
+            <div>
+              <p class="account-identity">
+                <span>Signed in as <strong data-account-email></strong></span>
+                <button class="link-button" type="button" data-account-logout>
+                  Sign out
+                </button>
+              </p>
+              <p class="section-label">Current plan</p>
+              <div class="account-plan-head">
+                <h2 data-account-plan>Free</h2>
+                <p class="billing-status-badge" data-account-status>Inactive</p>
+              </div>
+              <p class="account-plan-note" data-account-plan-note hidden></p>
+              <dl class="account-fact-list">
+                <div>
+                  <dt>AI credits</dt>
+                  <dd data-account-ai></dd>
+                </div>
+              </dl>
+              <div class="billing-result-actions">
+                <button
+                  class="button button-primary"
+                  type="button"
+                  data-account-upgrade-studio
+                  hidden
+                >
+                  Upgrade to Pro
+                </button>
+                <button
+                  class="button button-secondary"
+                  type="button"
+                  data-account-portal
+                >
+                  Manage billing
+                </button>
+                <a
+                  class="button button-secondary"
+                  href="../pricing/"
+                  data-account-view-plans
+                  >View plans</a
+                >
+              </div>
+              <p class="form-message" data-account-summary-message hidden></p>
+              <section
+                class="account-device-manager"
+                id="devices"
+                tabindex="-1"
+                aria-labelledby="account-devices-heading"
+                data-account-device-manager
+              >
+                <div class="account-device-heading">
+                  <div>
+                    <p class="section-label">Access</p>
+                    <h2 id="account-devices-heading">Professional devices</h2>
+                  </div>
+                  <p data-account-device-count></p>
+                </div>
+                <p class="account-device-intro">
+                  See the computers currently using paid WireMagic access and
+                  remove access from a device you no longer use.
+                </p>
+                <p
+                  class="form-message"
+                  role="status"
+                  aria-live="polite"
+                  data-account-device-status
+                  hidden
+                ></p>
+                <div class="account-device-list" data-account-device-list></div>
+              </section>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h2 class="footer-title">WireMagic</h2>
+          <p>
+            AI-assisted desktop wireframing for product makers &mdash; solo or
+            on a team.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-title">Product</h3>
+          <ul class="footer-links">
+            <li><a href="../download/">Download</a></li>
+            <li><a href="../pricing/">Pricing</a></li>
+            <li><a href="../help/">Help</a></li>
+            <li><a href="../changelog/">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="../ai-wireframe-tool/">AI wireframe tool</a></li>
+            <li>
+              <a href="../balsamiq-desktop-replacement/"
+                >Balsamiq alternative</a
+              >
+            </li>
+            <li><a href="../bmpr-import/">Open BMPR files</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="../about/">About</a></li>
+            <li><a href="../contact/">Contact</a></li>
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="../terms/">Terms</a></li>
+            <li><a href="../refund/">Refund &amp; Cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Yibi AI LLC. All rights reserved.</p>
+        <div class="footer-social-group">
+          <a
+            class="footer-social"
+            href="https://www.youtube.com/@WireMagicAI"
+            rel="noopener"
+            aria-label="WireMagic on YouTube"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.49-5.7a3.02 3.02 0 0 0-2.12-2.13C18.53 3.67 12 3.67 12 3.67s-6.53 0-8.39.5A3.02 3.02 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a3.02 3.02 0 0 0 2.12 2.13c1.86.5 8.39.5 8.39.5s6.53 0 8.39-.5a3.02 3.02 0 0 0 2.12-2.13C23 15.85 23 12 23 12Zm-13.2 3.27V8.73L15.8 12l-6 3.27Z"/></svg></a
+          >
+          <a
+            class="footer-social footer-social--x"
+            href="https://x.com/WireMagic_AI"
+            rel="noopener"
+            aria-label="WireMagic on X"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></a
+          >
+        </div>
+      </div>
+    </footer>
+    <script src="../assets/site-config.js"></script>
+    <script src="../assets/account-devices.js"></script>
+    <script src="../assets/analytics.js"></script>
+    <script src="../assets/site.js"></script>
+  </body>
+</html>

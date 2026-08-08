@@ -1,0 +1,9 @@
+{
+  "name": "wiremagic-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:js": "node --check assets/site.js && node --check assets/account-devices.js && node --check assets/analytics.js",
+    "test": "node --test scripts/*.test.mjs"
+  }
+}

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Basics - WireMagic Help</title>
+    <meta
+      name="description"
+      content="How AI works in WireMagic: first drafts from a prompt, selection-scoped revisions, monthly credits, and what happens when they run out."
+    />
+    <meta name="author" content="Yibi AI LLC" />
+    <link rel="canonical" href="https://wiremagic.ai/help/ai-basics/" />
+    <link rel="icon" href="../../assets/search-favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="../../assets/search-favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI basics - WireMagic Help" />
+    <meta
+      property="og:description"
+      content="First drafts from a prompt, revisions in conversation, and how AI credits work."
+    />
+    <meta
+      property="og:image"
+      content="https://wiremagic.ai/assets/social-preview.png?v=20260807"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@WireMagic_AI" />
+    <meta
+      name="twitter:image"
+      content="https://wiremagic.ai/assets/social-preview.png?v=20260807"
+    />
+    <link rel="stylesheet" href="../../assets/styles.css?v=20260807f" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://wiremagic.ai/help/ai-basics/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://wiremagic.ai/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Help",
+                "item": "https://wiremagic.ai/help/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "AI Basics",
+                "item": "https://wiremagic.ai/help/ai-basics/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "https://wiremagic.ai/help/ai-basics/#article",
+            "headline": "AI Basics",
+            "description": "How AI works in WireMagic: first drafts from a prompt, selection-scoped revisions, monthly credits, and what happens when they run out.",
+            "url": "https://wiremagic.ai/help/ai-basics/",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://wiremagic.ai/#website"
+            },
+            "author": {
+              "@type": "Organization",
+              "name": "Yibi AI LLC"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Yibi AI LLC"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header data-open="false">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="WireMagic home">
+          <span class="brand-icon" aria-hidden="true"
+            ><img src="../../assets/wiremagic-mark.svg" alt=""
+          /></span>
+          <span class="brand-word">WireMagic</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
+          <a href="../../">Home</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../" aria-current="page">Help</a>
+          <a href="../../about/">About</a>
+          <a href="../../account/">Account</a>
+        </nav>
+        <div class="header-actions">
+          <a
+            class="button button-primary button-small header-cta"
+            href="../../download/"
+            data-purchase-cta
+            data-purchase-href="../../download/"
+            data-purchase-label="Download"
+            data-early-access-href="../../download/"
+            data-early-access-label="Download"
+            >Download</a
+          >
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container docs-layout">
+        <aside class="docs-sidebar" aria-label="Help topics">
+          <a class="docs-home-link" href="../">Help</a>
+          <nav class="docs-nav-group" aria-label="Get started">
+            <h2>Get started</h2>
+            <ul>
+              <li><a href="../open-bmpr-files/">Open BMPR files</a></li>
+              <li><a href="../plans-and-view-only/">Plans &amp; View-Only</a></li>
+            </ul>
+          </nav>
+          <nav class="docs-nav-group" aria-label="AI">
+            <h2>AI</h2>
+            <ul>
+              <li><a href="./" aria-current="page">AI basics</a></li>
+              <li><a href="../ai-and-your-data/">AI &amp; your data</a></li>
+            </ul>
+          </nav>
+          <nav class="docs-nav-group" aria-label="Sharing">
+            <h2>Sharing</h2>
+            <ul>
+              <li><a href="../share-preview-links/">Share Preview Links</a></li>
+            </ul>
+          </nav>
+          <nav class="docs-nav-group" aria-label="Agents">
+            <h2>Agents</h2>
+            <ul>
+              <li><a href="../agent-bridge/">Agent Bridge (MCP)</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <article class="docs-article">
+          <h1>AI basics</h1>
+          <p class="docs-lead">
+            AI in WireMagic drafts and revises wireframes as native, editable
+            controls on your canvas. This page covers what it can do, which
+            plans include it, and how credits work.
+          </p>
+          <div class="prose">
+            <h2>What AI can do</h2>
+            <ul>
+              <li>
+                <strong>First drafts.</strong> Describe a screen in plain
+                language and a structured draft lands on the current page as
+                real controls &mdash; never a flattened image.
+              </li>
+              <li>
+                <strong>Targeted revisions.</strong> Select controls and ask
+                for a change; AI edits the selected area without disturbing
+                the rest of the page.
+              </li>
+              <li>
+                <strong>Conversation.</strong> Keep refining in the same
+                thread &mdash; AI remembers the context of your project while
+                you iterate.
+              </li>
+            </ul>
+            <p>
+              Every AI change is an ordinary edit: it lands in your undo
+              history, and you can cancel a run at any time. In this release
+              AI works within the page you have open &mdash; create a new
+              page yourself and continue the conversation there.
+            </p>
+
+            <h2>Which plans include AI</h2>
+            <p>
+              Built-in AI drafting comes with <strong>Plus</strong> and
+              <strong>Pro</strong>. Classic owners can add it with an AI
+              &amp; Cloud add-on, and Free Basic does not include AI credits
+              &mdash; the editor itself works fully without AI. See
+              <a href="../../pricing/">pricing</a> for the current
+              comparison. Using AI requires signing in and being online;
+              everything else in WireMagic works offline.
+            </p>
+
+            <h2>How credits work</h2>
+            <ul>
+              <li>
+                Plus and Pro include a monthly allowance of AI credits that
+                resets every month and does not roll over.
+              </li>
+              <li>
+                Each AI run uses credits in proportion to the work involved
+                &mdash; a small revision costs less than a full first draft.
+                If a run fails, reserved credits are returned.
+              </li>
+              <li>
+                Your remaining balance is always visible in the AI panel and
+                under Account, and updates after each run.
+              </li>
+            </ul>
+            <p class="docs-note">
+              Running out of credits never blocks your work: editing, saving,
+              and exporting continue as normal, and your balance refreshes
+              with the next monthly reset.
+            </p>
+
+            <h2>Related</h2>
+            <ul>
+              <li>
+                <a href="../ai-and-your-data/"
+                  >AI &amp; your data &mdash; what is sent, and what never
+                  leaves your device</a
+                >
+              </li>
+              <li>
+                <a href="../../ai-wireframe-tool/"
+                  >Why editable AI wireframes matter</a
+                >
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h2 class="footer-title">WireMagic</h2>
+          <p>
+            AI-assisted desktop wireframing for product makers &mdash; solo or
+            on a team.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-title">Product</h3>
+          <ul class="footer-links">
+            <li><a href="../../download/">Download</a></li>
+            <li><a href="../../pricing/">Pricing</a></li>
+            <li><a href="../../help/">Help</a></li>
+            <li><a href="../../changelog/">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="../../ai-wireframe-tool/">AI wireframe tool</a></li>
+            <li>
+              <a href="../../balsamiq-desktop-replacement/"
+                >Balsamiq alternative</a
+              >
+            </li>
+            <li><a href="../../bmpr-import/">Open BMPR files</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="../../about/">About</a></li>
+            <li><a href="../../contact/">Contact</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="../../terms/">Terms</a></li>
+            <li><a href="../../refund/">Refund &amp; Cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Yibi AI LLC. All rights reserved.</p>
+        <div class="footer-social-group">
+          <a
+            class="footer-social"
+            href="https://www.youtube.com/@WireMagicAI"
+            rel="noopener"
+            aria-label="WireMagic on YouTube"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.49-5.7a3.02 3.02 0 0 0-2.12-2.13C18.53 3.67 12 3.67 12 3.67s-6.53 0-8.39.5A3.02 3.02 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a3.02 3.02 0 0 0 2.12 2.13c1.86.5 8.39.5 8.39.5s6.53 0 8.39-.5a3.02 3.02 0 0 0 2.12-2.13C23 15.85 23 12 23 12Zm-13.2 3.27V8.73L15.8 12l-6 3.27Z"/></svg></a
+          >
+          <a
+            class="footer-social footer-social--x"
+            href="https://x.com/WireMagic_AI"
+            rel="noopener"
+            aria-label="WireMagic on X"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></a
+          >
+        </div>
+      </div>
+    </footer>
+    <script src="../../assets/site-config.js"></script>
+    <script src="../../assets/analytics.js"></script>
+    <script src="../../assets/site.js"></script>
+  </body>
+</html>

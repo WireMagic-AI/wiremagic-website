@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "WireMagic responsive web favicon",
+  "identitySource": "wiremagic-mark.svg signature path",
+  "source": "search-favicon.svg",
+  "palette": {
+    "ink": "#1E242E",
+    "note": "#FFF4E6"
+  },
+  "constraints": {
+    "background": "opaque full-bleed Ink",
+    "signature": "Note",
+    "effects": "none",
+    "purpose": "search, browser favicon, and touch-icon surfaces"
+  },
+  "exports": [
+    {
+      "path": "search-favicon-96.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "width": 180,
+      "height": 180
+    },
+    {
+      "path": "../favicon.ico",
+      "sizes": [
+        16,
+        32,
+        48
+      ]
+    }
+  ],
+  "provenance": {
+    "renderer": "Sharp 0.33.5",
+    "icoEncoding": "PNG entries in ICO container"
+  }
+}
