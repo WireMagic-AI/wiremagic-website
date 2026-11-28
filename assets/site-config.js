@@ -9,8 +9,12 @@ window.WIREMAGIC_SITE_CONFIG = Object.freeze({
   apiBaseUrl: "https://api.wiremagic.ai",
   analyticsEnabled: false,
   amplitudeApiKey: "",
+  googleAdsEnabled: false,
+  googleAdsConversionId: "",
+  googleAdsDownloadLabel: "",
   siteRelease: "local",
   purchaseEnabled: false,
+  googleLoginEnabled: false,
   purchaseMode: "disabled",
   noindex: false
 });

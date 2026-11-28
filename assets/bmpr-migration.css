@@ -1,0 +1,174 @@
+/* BMPR migration examples: native captures, comparisons, and sample downloads. */
+
+.migration-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.75rem;
+}
+
+.migration-jump-links a,
+.migration-demo a,
+.migration-case a {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.migration-demo {
+  width: min(100%, 1080px);
+  margin: 2rem auto 0;
+}
+
+.migration-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.migration-demo figcaption,
+.migration-note,
+.migration-page-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.migration-demo figcaption {
+  margin-top: 0.9rem;
+}
+
+.migration-comparisons {
+  margin-top: 3rem;
+}
+
+.migration-comparisons h3,
+.migration-result h3,
+.migration-downloads h3 {
+  margin-bottom: 0.65rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.migration-comparison {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.migration-comparison summary {
+  padding: 1.2rem 1.4rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.migration-comparison summary span {
+  margin-left: 0.8rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.migration-comparison summary:focus-visible,
+.migration-jump-links a:focus-visible,
+.migration-demo a:focus-visible,
+.migration-case a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.migration-page-note {
+  padding: 0 1.4rem;
+}
+
+.migration-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 1rem 1.4rem 1.4rem;
+}
+
+.migration-pair figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.migration-pair figcaption {
+  margin-bottom: 0.55rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.migration-image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.migration-image img {
+  width: 100%;
+  height: auto;
+}
+
+.migration-result,
+.migration-downloads {
+  margin-top: 2rem;
+}
+
+.migration-result p {
+  max-width: 780px;
+  color: var(--muted);
+}
+
+.migration-downloads ul {
+  border-top: 1px solid var(--line);
+}
+
+.migration-downloads li {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.35rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.migration-downloads a {
+  font-weight: 600;
+}
+
+.migration-downloads span {
+  color: var(--muted);
+}
+
+.migration-limits {
+  max-width: 820px;
+  margin-top: 1.5rem;
+}
+
+#example,
+#example-files,
+#how-it-works,
+#import-report {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 700px) {
+  .migration-pair,
+  .migration-downloads li {
+    grid-template-columns: 1fr;
+  }
+
+  .migration-comparison summary span {
+    display: block;
+    margin: 0.25rem 0 0 1rem;
+  }
+}

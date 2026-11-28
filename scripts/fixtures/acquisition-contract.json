@@ -1,0 +1,167 @@
+{
+  "contract": {
+    "catalog": "2026-09-20.v1",
+    "disclosure": "2026-09-20.v2",
+    "currentPath": "/billing/purchase/current/status"
+  },
+  "ready": {
+    "ok": true,
+    "purchaseIntentId": "bpint_consumer_fixture",
+    "status": "ready_for_checkout",
+    "plan": "plus",
+    "interval": "monthly",
+    "checkoutSessionId": null,
+    "updatedAt": "2026-12-31T23:59:00.000Z",
+    "expiresAt": "2027-01-01T00:29:00.000Z",
+    "subscriptionKind": null,
+    "pricing": null
+  },
+  "intro": {
+    "ok": true,
+    "purchaseIntentId": "bpint_consumer_fixture",
+    "status": "checkout_created",
+    "plan": "plus",
+    "interval": "monthly",
+    "checkoutSessionId": "bcheckout_consumer_fixture",
+    "updatedAt": "2026-12-31T23:59:00.000Z",
+    "expiresAt": "2027-01-01T11:59:00.000Z",
+    "subscriptionKind": "standard",
+    "pricing": {
+      "catalog": "2026-09-20.v1",
+      "offer": "plus_intro",
+      "currency": "usd",
+      "unitAmount": 900,
+      "amountOff": 600,
+      "firstChargeAmount": 300,
+      "expiresAt": "2027-01-01T11:59:00.000Z"
+    }
+  },
+  "classic": {
+    "ok": true,
+    "purchaseIntentId": "bpint_consumer_fixture",
+    "status": "checkout_created",
+    "plan": "classic",
+    "interval": null,
+    "checkoutSessionId": "bcheckout_consumer_fixture",
+    "updatedAt": "2026-12-31T23:59:00.000Z",
+    "expiresAt": "2027-01-01T11:59:00.000Z",
+    "subscriptionKind": null,
+    "pricing": {
+      "catalog": "2026-09-20.v1",
+      "offer": "classic_launch",
+      "currency": "usd",
+      "unitAmount": 12900,
+      "amountOff": 5000,
+      "firstChargeAmount": 7900,
+      "expiresAt": "2027-01-01T11:59:00.000Z"
+    }
+  },
+  "addon": {
+    "ok": true,
+    "purchaseIntentId": "bpint_consumer_fixture",
+    "status": "checkout_created",
+    "plan": "studio",
+    "interval": "annual",
+    "checkoutSessionId": "bcheckout_consumer_fixture",
+    "updatedAt": "2026-12-31T23:59:00.000Z",
+    "expiresAt": "2027-01-01T11:59:00.000Z",
+    "subscriptionKind": "classic_addon",
+    "pricing": {
+      "catalog": "2026-09-20.v1",
+      "offer": "standard",
+      "currency": "usd",
+      "unitAmount": 14000,
+      "amountOff": 0,
+      "firstChargeAmount": 14000,
+      "expiresAt": "2027-01-01T11:59:00.000Z"
+    }
+  },
+  "processing": {
+    "ok": true,
+    "purchaseIntentId": "bpint_consumer_fixture",
+    "status": "processing",
+    "plan": "plus",
+    "interval": "monthly",
+    "checkoutSessionId": "bcheckout_consumer_fixture",
+    "updatedAt": "2026-12-31T23:59:00.000Z",
+    "expiresAt": "2027-01-01T11:59:00.000Z",
+    "subscriptionKind": "standard",
+    "pricing": {
+      "catalog": "2026-09-20.v1",
+      "offer": "plus_intro",
+      "currency": "usd",
+      "unitAmount": 900,
+      "amountOff": 600,
+      "firstChargeAmount": 300,
+      "expiresAt": "2027-01-01T11:59:00.000Z"
+    }
+  },
+  "active": {
+    "ok": true,
+    "purchaseIntentId": "bpint_consumer_fixture",
+    "status": "active",
+    "plan": "plus",
+    "interval": "monthly",
+    "checkoutSessionId": "bcheckout_consumer_fixture",
+    "updatedAt": "2026-12-31T23:59:00.000Z",
+    "expiresAt": "2027-01-01T11:59:00.000Z",
+    "subscriptionKind": "standard",
+    "pricing": {
+      "catalog": "2026-09-20.v1",
+      "offer": "plus_intro",
+      "currency": "usd",
+      "unitAmount": 900,
+      "amountOff": 600,
+      "firstChargeAmount": 300,
+      "expiresAt": "2027-01-01T11:59:00.000Z"
+    }
+  },
+  "none": {
+    "httpStatus": 401,
+    "body": {
+      "ok": false,
+      "errorCode": "billing_auth_required"
+    }
+  },
+  "invalidCookie": {
+    "httpStatus": 401,
+    "body": {
+      "ok": false,
+      "errorCode": "billing_purchase_session_invalid"
+    }
+  },
+  "inProgress": {
+    "httpStatus": 409,
+    "body": {
+      "ok": false,
+      "errorCode": "billing_purchase_in_progress"
+    }
+  },
+  "ineligible": {
+    "httpStatus": 409,
+    "body": {
+      "ok": false,
+      "errorCode": "billing_intro_offer_not_eligible"
+    }
+  },
+  "catalogDisabled": {
+    "httpStatus": 503,
+    "body": {
+      "ok": false,
+      "errorCode": "billing_pricing_not_configured"
+    }
+  },
+  "readyConsumerCases": {
+    "freshPage": {
+      "currentResponse": "ready",
+      "hasConfirmedSnapshot": false,
+      "requiredAction": "collect email and consents, then purchase/start revalidation"
+    },
+    "sameAttempt": {
+      "currentResponse": "ready",
+      "hasConfirmedSnapshot": true,
+      "knownSuccessfulStart": true,
+      "requiredAction": "checkout/session with original snapshot"
+    }
+  }
+}

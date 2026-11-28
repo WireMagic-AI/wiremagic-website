@@ -1,0 +1,319 @@
+{
+  "common": {
+    "home": "首页",
+    "gallery": "作品集",
+    "download": "下载",
+    "free": "免费下载",
+    "about": "关于",
+    "ai": "AI 辅助画线框图",
+    "bmpr": "打开 BMPR 文件",
+    "pricing": "价格",
+    "help": "帮助",
+    "account": "账号",
+    "contact": "联系我们",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "refund": "退款与取消",
+    "changelog": "更新记录",
+    "english": "英文",
+    "language": "语言",
+    "languageHomes": "各语言首页",
+    "navigation": "主导航",
+    "menu": "展开导航",
+    "skip": "跳到正文",
+    "product": "产品",
+    "resources": "资源",
+    "company": "公司",
+    "footer": "一张画布，你和 AI agent 一起画。",
+    "rights": "保留所有权利。",
+    "plans": "价格",
+    "data": "AI 如何使用你的数据（英文）",
+    "support": "有问题，欢迎写信给我们。",
+    "demo": "22 秒实机演示 · 英文界面",
+    "transcript": "阅读演示文字说明（英文）",
+    "screenshot": "WireMagic 中可继续编辑的线框图。",
+    "art": "从草图到结构清晰的线框图的概念插画。",
+    "local": "项目保存在自己的电脑上，随时打开、修改和备份。",
+    "alternative": "Balsamiq 替代工具",
+    "youtube": "WireMagic 的 YouTube 频道",
+    "x": "WireMagic 的 X 主页"
+  },
+  "home": {
+    "evidence": "查看三页项目的真实迁移示例",
+    "closeTitle": "下一个想法，从这里开始。",
+    "closeIntro": "下载逸笔，把下一个想法画出来。",
+    "closePlans": "选择适合的方案"
+  },
+  "ai": {
+    "title": "AI 辅助线框图，可继续编辑 — WireMagic 逸笔",
+    "description": "描述一个界面，逸笔帮你生成可编辑的线框图控件。检查初稿，再手动调整或让 AI 修改。",
+    "heading": "AI 起稿，你来完善。",
+    "intro": "描述你想要的界面，先得到一份可以直接修改的线框图。",
+    "steps": [
+      [
+        "从具体界面开始",
+        "从登录页、仪表盘或一个新流程开始，说清楚你想做什么。"
+      ],
+      [
+        "直接调整控件",
+        "移动控件、修改文字、调整布局，像自己画的一样顺手。"
+      ],
+      [
+        "继续试下一版",
+        "让 AI 再改一版，或自己动手。每一步都能撤销。"
+      ]
+    ],
+    "detailsTitle": "用你习惯的方式继续画",
+    "details": "手动画、用 AI 改，再分享给同事。想法和修改都留在同一张画布上。",
+    "bridge": "也可以连接你常用的 AI Agent，一起完成草图。",
+    "bridgeLink": "Agent Bridge 使用指南（英文）"
+  },
+  "bmpr": {
+    "title": "打开和转换 BMPR 文件 — WireMagic 逸笔",
+    "description": "把 Balsamiq 的 BMPR 项目带进逸笔，在 Mac 和 Windows 上继续绘制。查看真实迁移示例，下载原始文件亲自试试。",
+    "heading": "导入 BMPR，接着画。",
+    "intro": "把 Balsamiq 项目带进逸笔，继续调整界面、添加想法。原始文件保留，不用从头再画。",
+    "steps": [
+      [
+        "打开 BMPR 文件",
+        "把现有的 Balsamiq 项目带进逸笔。"
+      ],
+      [
+        "检查转换结果",
+        "在画布上查看页面，导入报告帮你了解转换结果。"
+      ],
+      [
+        "接着完善想法",
+        "它已经是可编辑的项目了。另存为 .wiremagic 文件，继续修改控件、添加页面。"
+      ]
+    ],
+    "exampleTitle": "可以自己检查的迁移示例",
+    "example": "这份账号设置示例包含个人资料、团队成员和通知设置三页。你可以下载原始 BMPR 和转换后的项目，亲自比较。",
+    "original": "下载原始 BMPR",
+    "converted": "下载转换后的 WireMagic 项目",
+    "image": "三页 BMPR 示例中的团队成员页，已导入 WireMagic。",
+    "limitsTitle": "带上你的项目，试试看",
+    "limits": "下载逸笔，打开自己的 BMPR 文件。操作步骤和兼容性说明见导入指南。",
+    "guide": "查看导入指南（英文）",
+    "proof": "测试示例 · 2026 年 9 月 20 日 · macOS · Balsamiq 4.8.6 → WireMagic 1.0.2。"
+  },
+  "about": {
+    "title": "关于 WireMagic 逸笔 — Yibi AI LLC",
+    "description": "逸笔是 Yibi AI LLC 开发的本地优先桌面线框图工具，帮助做产品的人把想法整理成清晰、可编辑的草图。",
+    "heading": "一款让你边画边想的工具。",
+    "intro": "逸笔由独立团队 Yibi AI LLC 开发，让产品想法更容易画清楚。",
+    "sections": [
+      [
+        "让想法更容易讨论",
+        "先把界面画清楚，让团队围绕同一张草图讨论。"
+      ],
+      [
+        "尊重已经投入的工作",
+        "项目存在自己的电脑上，旧的 Balsamiq 工作也能接着用。"
+      ],
+      [
+        "在有帮助的地方用 AI",
+        "让 AI 帮你起稿和修改，最后怎么画，始终由你决定。"
+      ]
+    ],
+    "contactTitle": "和我们聊聊"
+  },
+  "download": {
+    "title": "下载 WireMagic 逸笔 — macOS 与 Windows",
+    "description": "下载适用于 macOS 和 Windows 的逸笔，免费开始绘制线框图，把产品想法画清楚。",
+    "heading": "下载逸笔，把想法画出来。",
+    "intro": "在 Mac 或 Windows 上，免费开始你的第一张线框图。",
+    "release": "稳定版",
+    "version": "版本",
+    "macRequirement": "macOS 12 或更高版本",
+    "winRequirement": "Windows 10 或更高版本",
+    "apple": "适用于配备 Apple M 系列芯片的 Mac",
+    "intel": "适用于配备 Intel 处理器的 Mac",
+    "windows": "适用于 64 位 Windows 电脑",
+    "recommended": "推荐此设备使用",
+    "upgradeTitle": "从旧版 Mac 应用升级？",
+    "upgrade": "Mac 1.0 / 1.0.1 用户：请先保存工作并退出 WireMagic，再用上方下载的应用替换旧版。项目和设置会保留。",
+    "installTitle": "安装好，就可以开始画了",
+    "install": "Mac 上打开 DMG，将 WireMagic 拖入“应用程序”；Windows 上运行安装程序，按提示完成。",
+    "chooseTitle": "不确定该下载哪个 Mac 版本？",
+    "choose": "打开苹果菜单中的“关于本机”。如果显示 Apple M 系列芯片，选 Apple silicon；如果显示 Intel，选 Intel。",
+    "signedTitle": "安装包已签名",
+    "signed": "由 Yibi AI LLC 签名发布。macOS 版本已通过 Apple 公证，Windows 版本使用 Authenticode 签名。",
+    "eyebrow": "WireMagic 桌面版",
+    "assurancesLabel": "下载保障",
+    "trustSigned": "Mac 与 Windows 安装包均已签名",
+    "trustFree": "免费使用，无需信用卡",
+    "trustLocal": "项目保存在本地",
+    "whatsNew": "更新内容",
+    "afterDownload": "下载之后",
+    "installStepTitle": "安装逸笔",
+    "startStepTitle": "从你的想法开始",
+    "startStep": "打开逸笔，新建项目，画出你的第一个想法。",
+    "guides": "查看入门指南"
+  },
+  "marketing": {
+    "exploreAi": "了解 AI 辅助绘图",
+    "dataLink": "数据如何使用",
+    "aiLabel": "在你的画布上，用 AI 起稿",
+    "how": "使用方式",
+    "aiHowTitle": "从一句描述，到能直接修改的界面。",
+    "aiHowIntro": "先有草稿，再改细节，一步步试出更好的方案。",
+    "aiFeatures": [
+      [
+        "草稿留在你的文件里",
+        "项目保存在自己的电脑上，随时接着修改。"
+      ],
+      [
+        "和常用的 AI Agent 一起画",
+        "连接你常用的 AI Agent，一起完善草图。"
+      ],
+      [
+        "画好之后，方便交接",
+        "分享预览链接收集反馈，或导出 PNG、PDF，带到下一次讨论。"
+      ]
+    ],
+    "bridgeLink": "了解 Agent Bridge",
+    "compareLabel": "两种方式，有何不同",
+    "compareTitle": "AI 生成的图片，与可编辑的线框图。",
+    "compareHeaders": [
+      "你需要什么",
+      "AI 图片式原型",
+      "WireMagic"
+    ],
+    "compareRows": [
+      [
+        "生成结果",
+        "一张静态界面图片。",
+        "可以直接编辑的原生线框图控件。"
+      ],
+      [
+        "继续修改",
+        "重新生成或编辑图片。",
+        "直接动手改，或让 AI 只调整其中一部分。"
+      ],
+      [
+        "文件保存",
+        "图片文件或在线图库。",
+        "电脑上的 .wiremagic 项目。"
+      ],
+      [
+        "交接方式",
+        "一张截图。",
+        "可编辑项目、预览链接、PNG 和 PDF。"
+      ]
+    ],
+    "faqLabel": "常见问题",
+    "aiFaqTitle": "关于 AI 辅助绘图，你可能想知道。",
+    "aiFaq": [
+      [
+        "生成结果真的能编辑吗？",
+        "能。按钮、输入框、表格和导航都是原生控件，可以像自己画的一样修改。"
+      ],
+      [
+        "在哪里了解更多？",
+        "查看 AI 入门指南，或比较各个方案，找到适合自己的。"
+      ],
+      [
+        "AI 能修改已有界面吗？",
+        "能。可以让 AI 修改，也可以自己动手，每一步都能撤销。"
+      ],
+      [
+        "一定要用 AI 吗？",
+        "不用。你可以手动画图、导入 BMPR 项目，需要起稿帮助时再用 AI。"
+      ]
+    ],
+    "guideLink": "查看使用指南",
+    "next": "开始使用",
+    "aboutSections": [
+      [
+        "我们在做什么",
+        "一张专注于产品想法的桌面画布。画界面、聊细节，让工作继续向前。",
+        "可以自己画，也可以让 AI 起稿，或带上已有的 Balsamiq 项目。"
+      ],
+      [
+        "我们相信什么",
+        "一张清晰的草图，让团队有共同的讨论起点。",
+        "AI 可以帮你起稿和修改，最终怎么画，由你决定。"
+      ],
+      [
+        "为什么做桌面工具",
+        "项目存在自己的电脑上，需要时随时打开、修改和备份。"
+      ]
+    ],
+    "getTitle": "开始用逸笔",
+    "getIntro": "下载适用于 macOS 和 Windows 的逸笔。",
+    "bmprKicker": "以前的 Balsamiq 项目，还能继续发挥价值。",
+    "onPage": "本页导航",
+    "jump": [
+      "导入步骤",
+      "对照真实项目",
+      "下载示例文件",
+      "查看导入报告"
+    ],
+    "bmprHowTitle": "三步，把 BMPR 变成可编辑的项目。",
+    "exampleLabel": "一个真实文件，从预览到继续修改",
+    "migrationVideo": "BMPR 迁移操作演示",
+    "captureNote": "来自 Balsamiq 4.8.6 和 WireMagic 1.0.2 的实际录制，按操作步骤呈现。1.0.2 里转换需要付费方案，现在已经免费。",
+    "comparisonTitle": "原始文件与未经修改的导入结果",
+    "comparisonNote": "两款应用直接导出的图片，仅裁去底部空白画布。点击图片可查看完整原图。",
+    "compareImages": "查看导入前后",
+    "samplePages": [
+      [
+        "团队成员",
+        "六行成员信息，包含角色、活动记录和账号导航。"
+      ],
+      [
+        "个人资料",
+        "资料字段、语言与日期设置，以及时区开关。"
+      ],
+      [
+        "通知设置",
+        "七项通知设置，包含开关和说明文字。"
+      ]
+    ],
+    "originalLabel": "原始内容",
+    "importedLabel": "刚导入，未修改",
+    "nextEditTitle": "导入之后，接着改。",
+    "nextEdit": "我们在另一份副本中修改了团队页标题和说明，保存后重新打开。三个页面和两处修改都保留了下来。",
+    "filesTitle": "用同一份文件，自己试试",
+    "editedFile": "修改并重新打开的项目",
+    "fileNotes": [
+      "可直接用逸笔打开。",
+      "上方对照中的未经修改版本。",
+      "包含两处文字修改的独立副本。"
+    ],
+    "testNotes": "测试说明与兼容性",
+    "reportTitle": "导入了什么，一目了然。",
+    "reportIntro": "页面、控件和资源，都能在导入报告中查看。",
+    "safetyLabel": "文件与隐私",
+    "safetyTitle": "原始文件，完整保留。",
+    "safety": [
+      "在你的电脑上本地处理，不上传文件。",
+      "原始 BMPR 保持不变，在独立的 .wiremagic 项目里继续工作。",
+      "无需安装 Balsamiq，也不需要 Balsamiq 账号。"
+    ],
+    "bmprFaqTitle": "关于打开 BMPR 文件。",
+    "bmprFaq": [
+      [
+        "会修改我的原始文件吗？",
+        "不会。转换会生成独立的 .wiremagic 项目，原始文件保持不变。"
+      ],
+      [
+        "怎么开始？",
+        "下载逸笔，打开 BMPR 文件。操作步骤和兼容性说明可查看导入指南。"
+      ],
+      [
+        "Symbols 和 Alternate 版本会一起导入吗？",
+        "会。它们随项目一起导入，具体结果可在导入报告中查看。"
+      ],
+      [
+        "需要安装 Balsamiq 吗？",
+        "不需要。逸笔可在 macOS 和 Windows 上直接读取 BMPR。WireMagic 是 Yibi AI LLC 的独立产品，Balsamiq 商标归其所有者所有。"
+      ]
+    ],
+    "bmprClose": "下载逸笔，在画布上打开你自己的项目。",
+    "beliefLead": "动手开发前，先把想法想清楚。",
+    "proofDate": "2026 年 9 月 20 日",
+    "fullImage": "查看完整图片：{page}"
+  }
+}

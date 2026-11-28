@@ -22,6 +22,12 @@ const PAGE_PATHS = [
   "terms/index.html"
 ];
 
+test("robots.txt excludes Cloudflare-managed crawler endpoints", async () => {
+  const robots = await readFile(resolve(ROOT, "robots.txt"), "utf8");
+
+  assert.match(robots, /^Disallow: \/cdn-cgi\/$/m);
+});
+
 test("every page declares the responsive favicon family", async () => {
   for (const pagePath of PAGE_PATHS) {
     const absolutePagePath = resolve(ROOT, pagePath);
@@ -85,7 +91,7 @@ test("home page supplies consistent WireMagic site-name signals", async () => {
   assert.equal(website.url, "https://wiremagic.ai/");
 });
 
-test("download page exposes the three signed Stable 1.0 targets", async () => {
+test("download page exposes the three signed Stable 1.1.0 targets", async () => {
   const html = await readFile(resolve(ROOT, "download/index.html"), "utf8");
   const hrefs = Array.from(
     html.matchAll(/<a\s[\s\S]*?href="(https:\/\/updates\.wiremagic\.app\/[^"]+)"[\s\S]*?data-download-platform=/gu),
@@ -93,11 +99,57 @@ test("download page exposes the three signed Stable 1.0 targets", async () => {
   );
 
   assert.deepEqual(hrefs, [
-    "https://updates.wiremagic.app/stable/mac/arm64/WireMagic-1.0.0-mac-arm64.dmg",
-    "https://updates.wiremagic.app/stable/mac/x64/WireMagic-1.0.0-mac-x64.dmg",
-    "https://updates.wiremagic.app/stable/win/x64/WireMagic-1.0.0-setup.exe"
+    "https://updates.wiremagic.app/stable/mac/arm64/WireMagic-1.1.0-mac-arm64.dmg",
+    "https://updates.wiremagic.app/stable/mac/x64/WireMagic-1.1.0-mac-x64.dmg",
+    "https://updates.wiremagic.app/stable/win/x64/WireMagic-1.1.0-setup.exe"
   ]);
+  assert.equal(Array.from(html.matchAll(/Version 1\.1\.0 ·/gu)).length, 3);
+  assert.match(html, /Stable release · 1\.1\.0/u);
+  assert.doesNotMatch(html, /Version 1\.0\.0|WireMagic-1\.0\.0/u);
   assert.doesNotMatch(html, /downloads are coming soon|download coming soon/iu);
+  assert.match(html, /Mac 1\.0 \/ 1\.0\.1 users/u);
+  assert.match(html, /Your projects and settings are kept/u);
+});
+
+test("1.0.2 retains the original AI maintenance detail with consistent version headings", async () => {
+  const html = await readFile(resolve(ROOT, "changelog/index.html"), "utf8");
+  const releaseEntries = Array.from(
+    html.matchAll(
+      /<h2>(WireMagic [^<]+)<\/h2>\s*<p class="release-date"><time datetime="(\d{4}-\d{2})">([^<]+)<\/time><\/p>/gu
+    ),
+    (match) => ({ heading: match[1], month: match[2], label: match[3] })
+  );
+  const allReleaseHeadings = Array.from(
+    html.matchAll(/<h2>WireMagic [^<]+<\/h2>/gu)
+  );
+  assert.ok(allReleaseHeadings.length > 0);
+  assert.equal(releaseEntries.length, allReleaseHeadings.length);
+  for (const { heading, month, label } of releaseEntries) {
+    assert.match(heading, /^WireMagic \d+\.\d+\.\d+$/u);
+    assert.equal(
+      label,
+      new Intl.DateTimeFormat("en-US", {
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+      }).format(new Date(`${month}-01T00:00:00Z`))
+    );
+  }
+  assert.doesNotMatch(html, /WireMagic 1\.0\.1|Update to 1\.0\.1/u);
+  assert.match(html, /Start and stop AI tasks more reliably/u);
+  assert.match(html, /AI gathers canvas context before drafting/u);
+  assert.doesNotMatch(html, /Update to 1\.0\.2/u);
+  assert.match(html, /existing local project files remain compatible/u);
+  assert.match(html, /WireMagic 1\.0\.0/u);
+  assert.doesNotMatch(html, /WireMagic 1\.0 &mdash;/u);
+  assert.doesNotMatch(html, /Clearer update notifications|one-time manual installation/u);
+  assert.doesNotMatch(html, /Updates\s+install automatically/u);
+});
+
+test("changelog keeps maintenance notes focused on user benefits", async () => {
+  const html = await readFile(resolve(ROOT, "changelog/index.html"), "utf8");
+  assert.match(html, /A smoother AI workflow/u);
+  assert.doesNotMatch(html, /extended reasoning|no fixed speed improvement is guaranteed/u);
 });
 
 test("public offers advertise Stable availability", async () => {
@@ -123,16 +175,17 @@ test("pricing keeps common questions collapsed and removes the obsolete trial pr
     (match) => match[1]
   );
 
-  assert.equal(details.length, 8);
+  // The page was cut down to what a buyer asks before paying (Ray 2026-11-24: too much text). The
+  // four questions about importing, what the AI does, sharing and choosing a plan are answered by
+  // the plan cards and the help pages; the one about Classic went with the rest of the page's
+  // Classic material (no one owns Classic, so the page carries nothing for owners).
+  assert.equal(details.length, 5);
   assert.ok(details.every((match) => !/\bopen\b/u.test(match[1])));
   assert.deepEqual(summaries, [
-    "Why choose WireMagic for wireframing?",
     "Can I try WireMagic with my own work before paying?",
-    "Can I bring existing Balsamiq projects into WireMagic?",
-    "What can WireMagic AI actually do?",
+    "How do AI credits work?",
     "Can I work offline and keep local files?",
-    "Can I share a wireframe without asking everyone to install WireMagic?",
-    "Which plan is right for me?",
+    "Who is eligible for the first-month offer?",
     "What happens to my work if I stop subscribing?"
   ]);
   assert.doesNotMatch(

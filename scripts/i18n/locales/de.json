@@ -1,0 +1,319 @@
+{
+  "common": {
+    "home": "Start",
+    "gallery": "Galerie",
+    "download": "Herunterladen",
+    "free": "Kostenlos herunterladen",
+    "about": "Über uns",
+    "ai": "Wireframes mit KI",
+    "bmpr": "BMPR-Dateien öffnen",
+    "pricing": "Preise",
+    "help": "Hilfe",
+    "account": "Konto",
+    "contact": "Kontakt",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "refund": "Erstattung & Kündigung",
+    "changelog": "Versionshinweise",
+    "english": "Englisch",
+    "language": "Sprache",
+    "languageHomes": "Startseiten nach Sprache",
+    "navigation": "Hauptnavigation",
+    "menu": "Menü öffnen",
+    "skip": "Zum Inhalt",
+    "product": "Produkt",
+    "resources": "Ressourcen",
+    "company": "Unternehmen",
+    "footer": "Eine Leinwand für dich und deinen KI-Agenten.",
+    "rights": "Alle Rechte vorbehalten.",
+    "plans": "Preise",
+    "data": "So verwendet die KI deine Daten (Englisch)",
+    "support": "Eine Frage? Schreib uns.",
+    "demo": "22 Sekunden App-Demo · Oberfläche auf Englisch",
+    "transcript": "Transkript lesen (Englisch)",
+    "screenshot": "Ein bearbeitbarer Wireframe in WireMagic.",
+    "art": "Illustration: Aus einer groben Skizze wird ein strukturierter Wireframe.",
+    "local": "Deine Projekte liegen auf deinem Computer. Öffne, bearbeite und sichere sie, wann du möchtest.",
+    "alternative": "Alternative zu Balsamiq",
+    "youtube": "WireMagic auf YouTube",
+    "x": "WireMagic auf X"
+  },
+  "home": {
+    "evidence": "Das Migrationsbeispiel mit drei Seiten ansehen",
+    "closeTitle": "Deine nächste Idee beginnt hier.",
+    "closeIntro": "Lade WireMagic herunter und bring deine nächste Idee auf die Zeichenfläche.",
+    "closePlans": "Passenden Plan finden"
+  },
+  "ai": {
+    "title": "Bearbeitbare KI-Wireframes für den Desktop — WireMagic",
+    "description": "Beschreibe eine Oberfläche und erhalte bearbeitbare Wireframe-Elemente in WireMagic. Prüfe den Entwurf und passe ihn selbst oder mit KI an.",
+    "heading": "Die KI liefert den Entwurf. Du entscheidest, wie es weitergeht.",
+    "intro": "Beschreibe eine Oberfläche und erhalte einen Wireframe, den du direkt auf der Arbeitsfläche bearbeiten kannst.",
+    "steps": [
+      [
+        "Beginne mit einer konkreten Oberfläche",
+        "Eine Anmeldung, ein Dashboard oder ein neuer Ablauf: Beschreibe, was du vorhast."
+      ],
+      [
+        "Bearbeite die einzelnen Elemente",
+        "Verschiebe Elemente, ändere Texte und passe das Layout an, als hättest du es selbst gezeichnet."
+      ],
+      [
+        "Die nächste Version ausprobieren",
+        "Bitte die KI um eine Überarbeitung oder ändere selbst etwas. Jeder Schritt lässt sich rückgängig machen."
+      ]
+    ],
+    "detailsTitle": "Arbeite auf deine Weise weiter",
+    "details": "Zeichne selbst, überarbeite mit KI und teile den Entwurf mit deinem Team. Die Idee und ihre Änderungen bleiben auf einer Arbeitsfläche.",
+    "bridge": "Verbinde auch deinen bevorzugten KI-Agenten, um am Entwurf mitzuarbeiten.",
+    "bridgeLink": "Anleitung zur Agent Bridge (Englisch)"
+  },
+  "bmpr": {
+    "title": "BMPR-Dateien öffnen und umwandeln — WireMagic",
+    "description": "Übernimm Balsamiq-BMPR-Projekte in WireMagic und zeichne auf macOS und Windows weiter. Sieh dir eine echte Migration an und probiere die Originaldateien aus.",
+    "heading": "Nimm deine bisherigen Wireframes mit ins nächste Projekt.",
+    "intro": "Nimm deine Balsamiq-Projekte mit. Überarbeite Oberflächen und ergänze Ideen, ohne neu anzufangen. Die Originaldateien bleiben erhalten.",
+    "steps": [
+      [
+        "BMPR-Datei öffnen",
+        "Öffne ein vorhandenes Balsamiq-Projekt in WireMagic."
+      ],
+      [
+        "Ergebnis prüfen",
+        "Sieh dir die Seiten auf der Arbeitsfläche an. Der Importbericht zeigt, was übernommen wurde."
+      ],
+      [
+        "Die Idee weiterentwickeln",
+        "Es ist bereits ein bearbeitbares Projekt. Speichere es als .wiremagic-Datei und bearbeite Elemente oder füge Seiten hinzu."
+      ]
+    ],
+    "exampleTitle": "Eine Migration zum selbst Nachprüfen",
+    "example": "Dieses Beispiel für Kontoeinstellungen enthält drei Seiten: Profil, Teammitglieder und Benachrichtigungen. Lade die ursprüngliche BMPR-Datei und das umgewandelte Projekt herunter und vergleiche sie selbst.",
+    "original": "Ursprüngliche BMPR-Datei",
+    "converted": "Umgewandeltes WireMagic-Projekt",
+    "image": "Die Seite mit Teammitgliedern aus dem dreiseitigen BMPR-Beispiel nach dem Import in WireMagic.",
+    "limitsTitle": "Mit deinem eigenen Projekt ausprobieren",
+    "limits": "Lade WireMagic herunter und öffne deine BMPR-Datei. Schritte und Kompatibilitätsdetails findest du in der Importanleitung.",
+    "guide": "Importanleitung lesen (Englisch)",
+    "proof": "Testprojekt · 20. September 2026 · macOS · Balsamiq 4.8.6 → WireMagic 1.0.2."
+  },
+  "about": {
+    "title": "Über WireMagic — Yibi AI LLC",
+    "description": "WireMagic ist ein lokal arbeitendes Desktop-Werkzeug von Yibi AI LLC. Damit werden Produktideen zu klaren, bearbeitbaren Wireframes.",
+    "heading": "Ein Werkzeug, mit dem Gedanken auf dem Blatt Form annehmen.",
+    "intro": "Wir sind Yibi AI LLC, das unabhängige Team hinter WireMagic.",
+    "sections": [
+      [
+        "Ideen besprechbar machen",
+        "Bring die Oberfläche aufs Papier, damit dein Team eine klare Grundlage für die Diskussion hat."
+      ],
+      [
+        "Vorhandene Arbeit respektieren",
+        "Behalte Projekte auf deinem Computer und nimm deine bisherige Balsamiq-Arbeit mit."
+      ],
+      [
+        "KI dort einsetzen, wo sie hilft",
+        "Lass dir bei Entwürfen und Überarbeitungen von KI helfen. Du entscheidest, was daraus wird."
+      ]
+    ],
+    "contactTitle": "Sprich mit uns"
+  },
+  "download": {
+    "title": "WireMagic für macOS und Windows herunterladen",
+    "description": "Lade WireMagic für macOS und Windows herunter. Zeichne kostenlos deine ersten Wireframes und bring deine Produktideen auf die Arbeitsfläche.",
+    "heading": "WireMagic herunterladen. Loszeichnen.",
+    "intro": "Starte kostenlos auf macOS oder Windows.",
+    "release": "Stabile Version",
+    "version": "Version",
+    "macRequirement": "macOS 12 oder neuer",
+    "winRequirement": "Windows 10 oder neuer",
+    "apple": "Für Macs mit einem Chip der Apple-M-Serie",
+    "intel": "Für Macs mit Intel-Prozessor",
+    "windows": "Für Windows-PCs mit 64 Bit",
+    "recommended": "Für dieses Gerät empfohlen",
+    "upgradeTitle": "Von einer älteren Mac-Version aktualisieren?",
+    "upgrade": "Bei Mac-Version 1.0 / 1.0.1: Speichere deine Arbeit, beende WireMagic und ersetze die App durch den Download oben. Projekte und Einstellungen bleiben erhalten.",
+    "installTitle": "Installieren und loszeichnen",
+    "install": "Öffne auf dem Mac die DMG-Datei und ziehe WireMagic in den Programme-Ordner. Führe unter Windows das Installationsprogramm aus.",
+    "chooseTitle": "Welche Mac-Version brauche ich?",
+    "choose": "Öffne im Apple-Menü „Über diesen Mac“. Bei einem Chip der Apple-M-Serie wählst du Apple silicon, bei einem Intel-Prozessor die Intel-Version.",
+    "signedTitle": "Signierte Downloads",
+    "signed": "Von Yibi AI LLC signiert. Auf macOS von Apple notarisiert, auf Windows mit Authenticode signiert.",
+    "eyebrow": "WireMagic für den Desktop",
+    "assurancesLabel": "Sicher herunterladen",
+    "trustSigned": "Signierte Installer für Mac & Windows",
+    "trustFree": "Kostenlos, ohne Kreditkarte",
+    "trustLocal": "Projektdateien bleiben lokal",
+    "whatsNew": "Was ist neu?",
+    "afterDownload": "Nach dem Download",
+    "installStepTitle": "WireMagic installieren",
+    "startStepTitle": "Mit deiner Idee loslegen",
+    "startStep": "Öffne die App, lege ein Projekt an und skizziere deine Idee.",
+    "guides": "Zu den ersten Schritten"
+  },
+  "marketing": {
+    "exploreAi": "KI-Wireframing entdecken",
+    "dataLink": "So werden deine Daten verwendet",
+    "aiLabel": "KI-Wireframes auf deiner Zeichenfläche",
+    "how": "So funktioniert es",
+    "aiHowTitle": "Vom Satz zum editierbaren Bildschirm.",
+    "aiHowIntro": "Beginne mit einem Entwurf, kläre die Details und probiere die nächste Variante.",
+    "aiFeatures": [
+      [
+        "Entwürfe bleiben in deinen Dateien",
+        "Speichere Projekte auf deinem Rechner, bereit für die nächste Bearbeitung."
+      ],
+      [
+        "Mit KI-Agenten arbeiten",
+        "Verbinde deinen bevorzugten KI-Agenten, um gemeinsam an der Skizze zu arbeiten."
+      ],
+      [
+        "Vom Entwurf zur Übergabe",
+        "Teile einen Vorschau-Link für Feedback oder exportiere PNG und PDF für die nächste Besprechung."
+      ]
+    ],
+    "bridgeLink": "Agent Bridge kennenlernen",
+    "compareLabel": "Ansätze vergleichen",
+    "compareTitle": "KI-Bildentwürfe oder editierbare Wireframes.",
+    "compareHeaders": [
+      "Was du brauchst",
+      "KI-Bildentwürfe",
+      "WireMagic"
+    ],
+    "compareRows": [
+      [
+        "Ergebnis",
+        "Ein statisches Bild eines Bildschirms.",
+        "Native, editierbare Wireframe-Elemente."
+      ],
+      [
+        "Überarbeitung",
+        "Bild neu erzeugen oder bearbeiten.",
+        "Direkt bearbeiten oder einzelne Teile von der KI ändern lassen."
+      ],
+      [
+        "Dateien",
+        "Bilddatei oder Online-Galerie.",
+        "Lokale .wiremagic-Projekte auf deinem Rechner."
+      ],
+      [
+        "Übergabe",
+        "Ein Screenshot.",
+        "Editierbare Projekte, Vorschau-Links, PNG und PDF."
+      ]
+    ],
+    "faqLabel": "Häufige Fragen",
+    "aiFaqTitle": "Fragen zu KI-Wireframes.",
+    "aiFaq": [
+      [
+        "Ist das Ergebnis wirklich editierbar?",
+        "Ja. Buttons, Eingabefelder, Tabellen und Navigation entstehen als native Elemente, die du direkt bearbeiten kannst."
+      ],
+      [
+        "Wo erfahre ich mehr?",
+        "Lies die KI-Anleitung für den Einstieg oder vergleiche die passenden Tarife."
+      ],
+      [
+        "Kann die KI bestehende Bildschirme überarbeiten?",
+        "Ja. Bitte um eine Änderung oder bearbeite selbst. Jede Änderung lässt sich rückgängig machen."
+      ],
+      [
+        "Muss ich KI verwenden?",
+        "Nein. Du kannst von Hand zeichnen und BMPR-Projekte importieren. KI hilft, wenn du einen ersten Entwurf möchtest."
+      ]
+    ],
+    "guideLink": "Anleitung lesen",
+    "next": "Loslegen",
+    "aboutSections": [
+      [
+        "Was wir entwickeln",
+        "Eine konzentrierte Desktop-Zeichenfläche für Produktideen. Skizziere Bildschirme, besprich Details und bring die Arbeit voran.",
+        "Zeichne selbst, starte mit KI oder bring deine Balsamiq-Projekte mit."
+      ],
+      [
+        "Woran wir glauben",
+        "Eine klare Skizze gibt dem Team einen gemeinsamen Ausgangspunkt.",
+        "KI hilft bei Entwürfen und Änderungen. Du entscheidest, was aus dem Bildschirm wird."
+      ],
+      [
+        "Warum Wireframes auf dem Desktop",
+        "Deine Projekte bleiben auf deinem Rechner. Öffne, bearbeite und sichere sie, wann du möchtest."
+      ]
+    ],
+    "getTitle": "WireMagic herunterladen",
+    "getIntro": "WireMagic gibt es für macOS und Windows.",
+    "bmprKicker": "In deinen Balsamiq-Projekten steckt noch mehr. Nimm sie mit.",
+    "onPage": "Auf dieser Seite",
+    "jump": [
+      "So funktioniert der Import",
+      "Ein echtes Projekt vergleichen",
+      "Beispieldateien herunterladen",
+      "Importbericht lesen"
+    ],
+    "bmprHowTitle": "In drei Schritten von BMPR zum editierbaren Projekt.",
+    "exampleLabel": "Eine echte Datei, von der Vorschau zur nächsten Änderung",
+    "migrationVideo": "BMPR-Migration im Video",
+    "captureNote": "Echte Aufnahmen aus Balsamiq 4.8.6 und WireMagic 1.0.2, Schritt für Schritt zusammengestellt. In 1.0.2 war für die Konvertierung ein kostenpflichtiger Tarif nötig; heute ist sie kostenlos.",
+    "comparisonTitle": "Original und unveränderter Import nebeneinander",
+    "comparisonNote": "Direkte Exporte aus beiden Apps. Nur die leere Fläche unten ist ausgespart. Öffne ein Bild für den vollständigen Export.",
+    "compareImages": "Vorher und nachher vergleichen",
+    "samplePages": [
+      [
+        "Teammitglieder",
+        "Sechs Mitgliederzeilen mit Rollen, Aktivität und Kontonavigation."
+      ],
+      [
+        "Profil",
+        "Profilfelder, Sprach- und Datumsoptionen sowie ein Zeitzonenschalter."
+      ],
+      [
+        "Benachrichtigungen",
+        "Sieben Benachrichtigungsoptionen mit Schaltern und Beschreibungen."
+      ]
+    ],
+    "originalLabel": "Original",
+    "importedLabel": "Direkt nach dem Import",
+    "nextEditTitle": "Und dann weiterbearbeiten.",
+    "nextEdit": "Wir haben Titel und Beschreibung der Teamseite in einer separaten Kopie geändert, gespeichert und erneut geöffnet. Alle drei Seiten und beide Änderungen blieben erhalten.",
+    "filesTitle": "Dieselben Dateien öffnen",
+    "editedFile": "Bearbeitetes und erneut geöffnetes Projekt",
+    "fileNotes": [
+      "In WireMagic öffnen.",
+      "Der oben gezeigte unveränderte Import.",
+      "Eine separate Kopie mit den beiden Textänderungen."
+    ],
+    "testNotes": "Testhinweise und Kompatibilität",
+    "reportTitle": "Sieh, was übernommen wurde.",
+    "reportIntro": "Seiten, Elemente und Ressourcen in einem übersichtlichen Bericht.",
+    "safetyLabel": "Dateien und Datenschutz",
+    "safetyTitle": "Deine BMPR-Datei bleibt deine.",
+    "safety": [
+      "Lokal auf deinem Rechner verarbeitet, nie hochgeladen.",
+      "Das BMPR-Original bleibt unverändert. Arbeite in einem separaten .wiremagic-Projekt weiter.",
+      "Keine Balsamiq-Installation und kein Balsamiq-Konto nötig."
+    ],
+    "bmprFaqTitle": "Fragen zum Öffnen von BMPR-Dateien.",
+    "bmprFaq": [
+      [
+        "Wird meine Originaldatei verändert?",
+        "Nein. Die Konvertierung erzeugt ein separates .wiremagic-Projekt. Das Original bleibt unverändert."
+      ],
+      [
+        "Wie fange ich an?",
+        "Lade WireMagic herunter und öffne deine BMPR-Datei. Die Anleitung erklärt Schritte und Kompatibilität."
+      ],
+      [
+        "Werden Symbols und Alternate-Versionen importiert?",
+        "Ja. Sie werden mit dem Projekt übernommen. Der Importbericht zeigt das Ergebnis."
+      ],
+      [
+        "Muss Balsamiq installiert sein?",
+        "Nein. WireMagic liest BMPR direkt unter macOS und Windows. WireMagic ist ein unabhängiges Produkt von Yibi AI LLC; Balsamiq ist eine Marke ihres Inhabers."
+      ]
+    ],
+    "bmprClose": "Lade WireMagic herunter und öffne dein Projekt auf der Zeichenfläche.",
+    "beliefLead": "Erst durchdenken, dann umsetzen.",
+    "proofDate": "20. September 2026",
+    "fullImage": "Vollständiges Bild öffnen: {page}"
+  }
+}

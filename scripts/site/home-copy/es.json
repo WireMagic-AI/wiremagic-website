@@ -1,0 +1,173 @@
+{
+  "title": "WireMagic: un lienzo para ti y tu agente de IA",
+  "description": "Un lienzo de escritorio gratuito para wireframes y diagramas en el que tu agente de IA puede dibujar y leer. Boceta una pantalla y tu agente construye a partir de ella. Pide un diagrama y dibuja objetos reales y editables. Tus archivos se quedan en tu disco.",
+  "hero": {
+    "heading": "Un lienzo para ti {y tu agente de IA.}",
+    "lede": "Boceta una pantalla o pide a tu agente que la dibuje. Lo que dibujas no se queda en dibujo.",
+    "download": "Descargar gratis",
+    "connect": "Conectar tu agente",
+    "verse": [
+      "逸笔草草",
+      "不求形似"
+    ],
+    "cards": {
+      "revenue": "Ingresos",
+      "hike": "Ruta de fin de semana",
+      "hikeMeta": "12,4 km · Cresta de la niebla",
+      "start": "Empezar"
+    }
+  },
+  "sketch": {
+    "kicker": "Wireframes",
+    "heading": "Boceta el producto {antes de construirlo.}",
+    "body": "Una herramienta de wireframes de verdad, no una pizarra. Sus 93 controles parecen un borrador a propósito, para que la conversación siga en el producto y no en los píxeles.",
+    "points": [
+      "Ventanas, formularios, tablas, navegación, marcos de móvil y tableta",
+      "Páginas, enlaces entre ellas y diseños alternativos de una página",
+      "Abre y convierte archivos .bmpr de Balsamiq",
+      "Exporta a PNG y PDF, o comparte un enlace de vista previa"
+    ],
+    "alt": "Un boceto de producto hecho en WireMagic: un planificador de rutas de fin de semana dibujado como página web y como pantalla de móvil, con una nota adhesiva al lado."
+  },
+  "both": {
+    "kicker": "En los dos sentidos",
+    "heading": "La misma página, {leída y escrita} por los dos.",
+    "sub": "La mayoría de las herramientas dan a un agente un sitio donde pegar una imagen. WireMagic le da un lienzo de objetos reales, y a ti una forma de responderle.",
+    "agent": {
+      "tag": "Agente → tú",
+      "title": "Tu agente dibuja para ti",
+      "body": "La arquitectura de una base de código, un flujo de usuario, una primera versión de una pantalla. Dibujado a partir de lo que muestra el código y reproducido después trazo a trazo.",
+      "points": [
+        "93 controles nativos: wireframes, formas de flujo, nodos de arquitectura",
+        "Conexiones que siguen unidas cuando mueves las cosas",
+        "Reproduce el dibujo y guárdalo como vídeo"
+      ],
+      "videoLabel": "Grabación: WireMagic reproduce trazo a trazo el dibujo de Redis hecho por un agente",
+      "videoNote": "Una grabación real: el dibujo de Redis hecho por un agente, reproducido.",
+      "videoLink": "Ver cada flecha comprobada con el código fuente"
+    },
+    "you": {
+      "tag": "Tú → agente",
+      "title": "Tú dibujas para tu agente",
+      "body": "Boceta la pantalla que quieres. Tu agente la lee como estructura, no como píxeles, y construye a partir de ella. Cambia el boceto y verá qué ha cambiado.",
+      "points": [
+        "Sin adivinar a partir de una captura: controles, texto y enlaces llegan como datos",
+        "Tus cambios vuelven como una lista que el agente puede atender",
+        "Baja fidelidad a propósito: decide el producto antes que los píxeles"
+      ]
+    }
+  },
+  "why": {
+    "kicker": "Por qué un lienzo",
+    "heading": "No una imagen de un diagrama. {El diagrama.}",
+    "sub": "Un bloque de Mermaid o una imagen generada solo van en un sentido. Esto va y vuelve.",
+    "items": [
+      [
+        "Puedes editar el resultado",
+        "Cada caja, etiqueta y línea es un objeto. Muévelo, cámbiale el estilo, bórralo."
+      ],
+      [
+        "Lee tus cambios",
+        "El agente pregunta qué ha cambiado desde su última escritura y sigue a partir de tu versión."
+      ],
+      [
+        "Estructura, no capturas",
+        "Páginas, controles, texto, qué lleva a qué. Nada se adivina a partir de píxeles."
+      ],
+      [
+        "Dibujado a mano por defecto",
+        "Parece un borrador, que es lo que necesita una conversación de diseño."
+      ]
+    ]
+  },
+  "steps": {
+    "kicker": "Dos minutos",
+    "heading": "Instala, conecta, {pide.}",
+    "items": [
+      [
+        "Instala la aplicación",
+        "macOS y Windows. Sin cuenta ni tarjeta. Tus proyectos son archivos .wiremagic locales."
+      ],
+      [
+        "Conecta tu agente",
+        "En Settings → Agent Bridge, elige tu cliente y pulsa Configure. La aplicación escribe la entrada MCP por ti."
+      ],
+      [
+        "Pide un dibujo",
+        "En un repositorio que conozcas bien, di:"
+      ]
+    ],
+    "say": "Dibuja la arquitectura de este repositorio en WireMagic.",
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
+  "gallery": {
+    "kicker": "Galería",
+    "heading": "Proyectos que conoces, {dibujados por un agente.}",
+    "sub": "Cada flecha es una llamada, comprobada con el código fuente en un commit fijo. Mira cómo se dibuja uno, descarga el archivo y pruébalo después en tu propio repositorio.",
+    "watch": "Ver cómo se dibuja",
+    "all": "Ver toda la galería",
+    "items": {
+      "sqlite": "Cómo se ejecuta una sentencia SQL, del compilador al archivo",
+      "redis": "Lo que toca un comando SET a su paso",
+      "kubernetes": "De kubectl apply a un contenedor en marcha"
+    }
+  },
+  "local": {
+    "kicker": "Local y privado",
+    "heading": "Tu trabajo se queda {donde lo pones.}",
+    "items": [
+      [
+        "Archivos en tu disco",
+        "Los proyectos son archivos locales normales. Ábrelos, cópialos, haz copias de seguridad. No hay un espacio en la nube en el que iniciar sesión."
+      ],
+      [
+        "Una conexión que nunca sale de tu equipo",
+        "El Agent Bridge escucha en 127.0.0.1, exige un token que genera la aplicación y rechaza las peticiones de páginas web."
+      ],
+      [
+        "Ningún modelo nuestro de por medio",
+        "WireMagic no llama a ningún modelo de IA para nada de esto. Quien piensa es el agente que ya usas."
+      ]
+    ]
+  },
+  "plans": {
+    "kicker": "Precios",
+    "heading": "Cada idea {merece una página.}",
+    "free": {
+      "name": "Free",
+      "price": "$0",
+      "note": "sin cuenta",
+      "body": "El editor completo, para trabajo personal y comercial.",
+      "points": [
+        "Páginas y proyectos ilimitados",
+        "Conexión de agentes por MCP, sin límites",
+        "Abre y convierte archivos .bmpr de Balsamiq",
+        "Reproducción y exportación de vídeo",
+        "Las exportaciones llevan una pequeña marca de WireMagic"
+      ]
+    },
+    "signature": {
+      "name": "Signature",
+      "soon": "próximamente",
+      "big": "Tu nombre en tu trabajo",
+      "body": "Una compra única. Las exportaciones llevarán tu propia firma y tu sello en lugar de los nuestros.",
+      "sample": "Tu nombre"
+    },
+    "paid": {
+      "name": "Plus y Pro",
+      "price": "$9",
+      "note": "al mes por Plus",
+      "body": "Para la IA integrada de WireMagic, exportaciones sin la marca y más enlaces para compartir.",
+      "points": [
+        "Créditos de IA integrada cada mes",
+        "Más enlaces para compartir, con contraseña",
+        "Exportaciones sin la marca"
+      ]
+    },
+    "link": "Comparar planes"
+  },
+  "close": {
+    "heading": "Pon un lienzo entre tú {y tu agente.}"
+  }
+}

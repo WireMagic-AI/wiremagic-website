@@ -6,10 +6,21 @@
     <title>Open BMPR Files - Free BMPR Viewer and Import | WireMagic</title>
     <meta
       name="description"
-      content="Open .bmpr files on macOS or Windows with WireMagic. Free read-only BMPR preview with a full import report — pages, controls, Symbols, Alternates — then convert to an editable project when ready."
+      content="Import Balsamiq BMPR files into WireMagic. Bring your pages, controls, Symbols, and images to a fast desktop editor for Mac and Windows."
     />
     <meta name="author" content="Yibi AI LLC" />
     <link rel="canonical" href="https://wiremagic.ai/bmpr-import/" />
+    <!-- language-alternates:start -->
+    <link rel="alternate" hreflang="en" href="https://wiremagic.ai/bmpr-import/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://wiremagic.ai/zh-CN/bmpr-import/" />
+    <link rel="alternate" hreflang="zh-TW" href="https://wiremagic.ai/zh-TW/bmpr-import/" />
+    <link rel="alternate" hreflang="ja" href="https://wiremagic.ai/ja/bmpr-import/" />
+    <link rel="alternate" hreflang="de" href="https://wiremagic.ai/de/bmpr-import/" />
+    <link rel="alternate" hreflang="fr" href="https://wiremagic.ai/fr/bmpr-import/" />
+    <link rel="alternate" hreflang="es" href="https://wiremagic.ai/es/bmpr-import/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://wiremagic.ai/pt-BR/bmpr-import/" />
+    <link rel="alternate" hreflang="x-default" href="https://wiremagic.ai/bmpr-import/" />
+    <!-- language-alternates:end -->
     <link rel="icon" href="../assets/search-favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="../assets/search-favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180" />
@@ -17,7 +28,7 @@
     <meta property="og:title" content="Open BMPR files with WireMagic" />
     <meta
       property="og:description"
-      content="Free BMPR preview with a full import report. Double-click a .bmpr file, inspect what imports, convert to an editable project when ready."
+      content="Import BMPR. Keep creating. Bring your Balsamiq projects into WireMagic on Mac and Windows."
     />
     <meta
       property="og:image"
@@ -31,75 +42,77 @@
       name="twitter:image"
       content="https://wiremagic.ai/assets/social-preview.png?v=20260807"
     />
-    <link rel="stylesheet" href="../assets/styles.css?v=20260807f" />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261120a" />
+    <link rel="stylesheet" href="../assets/brand-refresh.css?v=20261124a" />
+    <link rel="stylesheet" href="../assets/bmpr-migration.css?v=20260920" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebPage",
-            "@id": "https://wiremagic.ai/bmpr-import/#webpage",
-            "name": "Open BMPR Files",
-            "url": "https://wiremagic.ai/bmpr-import/",
-            "description": "Open .bmpr files with a free read-only preview and a full import report, then convert to an editable WireMagic project.",
-            "isPartOf": {
-              "@id": "https://wiremagic.ai/#website"
-            }
-          },
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://wiremagic.ai/#software",
-            "name": "WireMagic",
-            "applicationCategory": "DesignApplication",
-            "operatingSystem": "macOS, Windows",
-            "isAccessibleForFree": true,
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "https://wiremagic.ai/bmpr-import/#faq",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Is opening BMPR files free?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. WireMagic Free Basic opens .bmpr files in a read-only preview with a full import report. Converting a BMPR file into an editable project requires Classic, Plus, or Pro."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does WireMagic modify my original BMPR file?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. BMPR files are opened read-only and are never written to. Conversion creates a separate native .wiremagic project and leaves the original .bmpr untouched."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Are Symbols and Alternate versions imported?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Symbol definitions, Symbol instances, and Alternate versions are imported and counted in the import report, including any Symbols that required a fallback."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Do I need Balsamiq installed to open a BMPR file?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. WireMagic reads the .bmpr format directly on macOS and Windows and processes the file locally on your machine."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://wiremagic.ai/bmpr-import/#webpage",
+      "name": "Open BMPR Files",
+      "url": "https://wiremagic.ai/bmpr-import/",
+      "description": "Import Balsamiq BMPR files into WireMagic and keep creating with your existing pages, controls, Symbols, and images.",
+      "isPartOf": {
+        "@id": "https://wiremagic.ai/#website"
       }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://wiremagic.ai/#software",
+      "name": "WireMagic",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "macOS, Windows",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wiremagic.ai/bmpr-import/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download WireMagic and open your BMPR file. See the import guide for steps and compatibility, or compare plans."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does WireMagic modify my original BMPR file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your original file stays intact. Conversion creates a separate .wiremagic project."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Symbols and Alternate versions imported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Symbols and Alternate versions come across with your project. The import report shows the result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need Balsamiq installed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WireMagic reads the .bmpr format directly on macOS and Windows. WireMagic is an independent product from Yibi AI LLC; Balsamiq is a trademark of its owner."
+          }
+        }
+      ]
+    }
+  ]
+}
     </script>
     <script type="application/ld+json">
       {
@@ -139,12 +152,26 @@
         </a>
         <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
           <a href="../">Home</a>
+          <a href="../gallery/">Gallery</a>
           <a href="../pricing/">Pricing</a>
           <a href="../help/">Help</a>
           <a href="../about/">About</a>
           <a href="../account/">Account</a>
         </nav>
         <div class="header-actions">
+          <details class="language-menu">
+            <summary aria-label="Language"><svg class="language-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></svg><span>English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3"/></svg></summary>
+            <nav class="language-options" aria-label="Language">
+              <a href="/bmpr-import/" lang="en" hreflang="en" aria-current="page">English</a>
+              <a href="/zh-CN/bmpr-import/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+              <a href="/zh-TW/bmpr-import/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+              <a href="/ja/bmpr-import/" lang="ja" hreflang="ja">日本語</a>
+              <a href="/de/bmpr-import/" lang="de" hreflang="de">Deutsch</a>
+              <a href="/fr/bmpr-import/" lang="fr" hreflang="fr">Français</a>
+              <a href="/es/bmpr-import/" lang="es" hreflang="es">Español</a>
+              <a href="/pt-BR/bmpr-import/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+            </nav>
+          </details>
           <a
             class="button button-primary button-small header-cta"
             href="../download/"
@@ -177,52 +204,42 @@
         <div class="hero-inner">
           <div class="hero-copy-wrap">
             <p class="eyebrow">Open .bmpr / BMPR import</p>
-            <h1>Open BMPR files and see exactly what imports.</h1>
+            <h1>Import BMPR. Keep creating.</h1>
             <p class="hero-kicker">
-              Free read-only BMPR preview on macOS and Windows. Double-click a
-              .bmpr file, inspect the import report, and convert to an editable
-              project when you are ready.
+              Your Balsamiq projects have more to give. Bring them with you.
             </p>
-            <p class="hero-copy">
-              WireMagic reads the Balsamiq .bmpr format directly &mdash; no
-              Balsamiq installation required. Your file is processed locally,
-              opened read-only, and never uploaded or modified.
-            </p>
+            <p class="hero-copy">Bring your Balsamiq projects along. Refine screens and add new ideas without starting over. Your original files stay intact.</p>
             <div class="hero-actions">
               <a
                 class="button button-primary"
                 href="../download/"
                 data-purchase-cta
                 data-purchase-href="../download/"
-                data-purchase-label="Download free"
+                data-purchase-label="Download WireMagic"
                 data-early-access-href="../download/"
-                data-early-access-label="Download free"
-                >Download free</a
+                data-early-access-label="Download WireMagic"
+                >Download WireMagic</a
               >
               <a
                 class="button button-secondary"
-                href="../balsamiq-desktop-replacement/"
-                >Full Balsamiq migration guide</a
+                href="#example"
+                >See a real migration</a
               >
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-tight section-white">
-        <div class="container">
-          <div class="keyword-strip" aria-label="Covered search intents">
-            <span>Open BMPR file</span>
-            <span>BMPR viewer</span>
-            <span>BMPR import</span>
-            <span>Convert BMPR</span>
-            <span>.bmpr file format</span>
-            <span>Balsamiq project file</span>
-          </div>
+      <nav class="section section-tight section-white" aria-label="On this page">
+        <div class="container migration-jump-links">
+          <a href="#how-it-works">How import works</a>
+          <a href="#example">Compare a real project</a>
+          <a href="#example-files">Download the sample files</a>
+          <a href="#import-report">Read the import report</a>
         </div>
-      </section>
+      </nav>
 
-      <section class="section">
+      <section class="section" id="how-it-works">
         <div class="container">
           <div class="section-heading">
             <p class="section-label">How it works</p>
@@ -232,125 +249,133 @@
             <article class="feature-card">
               <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
               <h3>1. Open the file</h3>
-              <p>
-                Download WireMagic free and double-click any .bmpr file, or use
-                File &rarr; Open. The file opens in a read-only preview; the
-                original is never written to.
-              </p>
+              <p>Open your existing Balsamiq project in WireMagic. No Balsamiq installation needed.</p>
             </article>
             <article class="feature-card">
               <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
               <h3>2. Inspect the import report</h3>
-              <p>
-                A per-file report shows what imported: every page, control
-                counts, Symbols, Alternates, assets, and anything that needs
-                attention &mdash; before you spend anything.
-              </p>
+              <p>Explore the pages on the canvas. The import report shows what came across.</p>
             </article>
             <article class="feature-card">
               <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
-              <h3>3. Convert when ready</h3>
-              <p>
-                Classic, Plus, and Pro convert the preview into a native,
-                editable .wiremagic project stored locally. Your .bmpr stays
-                untouched as a backup.
-              </p>
+              <h3>3. Keep working</h3>
+              <p>It is already an editable project. Save it as a .wiremagic file, then keep editing controls and adding pages.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section section-white">
+      <section class="section section-white migration-case" id="example" aria-labelledby="example-title">
         <div class="container">
           <div class="section-heading">
-            <p class="section-label">See it in action</p>
-            <h2 class="section-title">The editor your BMPR projects open into.</h2>
-            <p class="section-copy">
-              Real product capture: an AI request becomes an editable mobile
-              wireframe, then editing continues with comments, controls, and
-              properties. Imported BMPR projects live in this same local
-              editor.
+            <p class="section-label">A real file, from preview to the next edit</p>
+            <h2 class="section-title" id="example-title">Three account-settings pages. One BMPR migration.</h2>
+            <p class="section-copy">Compare three account-settings pages before and after import, then see the next edit in WireMagic.</p>
+            <p class="section-copy">Download the sample files below and try the same project yourself.</p>
+          </div>
+          <figure class="migration-demo">
+            <video
+              width="1920"
+              height="1080"
+              controls
+              playsinline
+              preload="none"
+              poster="../assets/bmpr-migration/poster.png"
+              aria-label="BMPR migration walkthrough: preview three pages, convert, edit, save, and reopen in WireMagic."
+              aria-describedby="migration-demo-caption"
+            >
+              <source src="../assets/bmpr-migration/migration-demo.mp4" type="video/mp4" />
+              <track kind="subtitles" src="../assets/bmpr-migration/migration-demo.en.vtt" srclang="en" label="English" default />
+              <p><a href="../assets/bmpr-migration/migration-demo.mp4">Download the migration walkthrough</a>.</p>
+            </video>
+            <figcaption id="migration-demo-caption">
+              Actual captures from Balsamiq 4.8.6 and WireMagic 1.0.2,
+              arranged as a step-by-step walkthrough. In 1.0.2 converting needed a paid plan; it is free now. <a href="../assets/bmpr-migration/transcript.txt">Read the walkthrough transcript</a>, or compare the pages below.
+            </figcaption>
+          </figure>
+          <div class="migration-comparisons" aria-label="Original and imported page comparisons">
+            <h3>The original beside the unedited import</h3>
+            <p class="migration-note">
+              Direct exports from both apps. These cropped views omit only the
+              empty lower canvas; select an image to inspect its full-size original.
             </p>
+            <details class="migration-comparison" open>
+              <summary>Team members<span>Compare before and after</span></summary>
+              <p class="migration-page-note">Six member rows with roles, activity, and account navigation.</p>
+              <div class="migration-pair">
+                <figure>
+                  <figcaption>Balsamiq 4.8.6 &middot; original</figcaption>
+                  <a class="migration-image" href="../assets/bmpr-migration/balsamiq-team.png" aria-label="View the full original team members export from Balsamiq">
+                    <img src="../assets/bmpr-migration/balsamiq-team.png" width="4000" height="4000" loading="lazy" alt="Team members page exported directly from Balsamiq before import." />
+                  </a>
+                </figure>
+                <figure>
+                  <figcaption>WireMagic 1.0.2 &middot; as imported</figcaption>
+                  <a class="migration-image" href="../assets/bmpr-migration/wiremagic-team.png" aria-label="View the full team members export as imported into WireMagic">
+                    <img src="../assets/bmpr-migration/wiremagic-team.png" width="4080" height="4080" loading="lazy" alt="The same team members page exported from WireMagic immediately after conversion, before editing." />
+                  </a>
+                </figure>
+              </div>
+            </details>
+            <details class="migration-comparison">
+              <summary>User profile<span>Compare before and after</span></summary>
+              <p class="migration-page-note">Profile fields, language and date settings, and a timezone toggle.</p>
+              <div class="migration-pair">
+                <figure>
+                  <figcaption>Balsamiq 4.8.6 &middot; original</figcaption>
+                  <a class="migration-image" href="../assets/bmpr-migration/balsamiq-profile.png" aria-label="View the full original user profile export from Balsamiq">
+                    <img src="../assets/bmpr-migration/balsamiq-profile.png" width="4000" height="4000" loading="lazy" alt="User profile page exported directly from Balsamiq before import." />
+                  </a>
+                </figure>
+                <figure>
+                  <figcaption>WireMagic 1.0.2 &middot; as imported</figcaption>
+                  <a class="migration-image" href="../assets/bmpr-migration/wiremagic-profile.png" aria-label="View the full user profile export as imported into WireMagic">
+                    <img src="../assets/bmpr-migration/wiremagic-profile.png" width="4080" height="4080" loading="lazy" alt="The same user profile page exported from WireMagic immediately after conversion, before editing." />
+                  </a>
+                </figure>
+              </div>
+            </details>
+            <details class="migration-comparison">
+              <summary>Notifications<span>Compare before and after</span></summary>
+              <p class="migration-page-note">Seven notification settings with toggles and descriptive labels.</p>
+              <div class="migration-pair">
+                <figure>
+                  <figcaption>Balsamiq 4.8.6 &middot; original</figcaption>
+                  <a class="migration-image" href="../assets/bmpr-migration/balsamiq-notifications.png" aria-label="View the full original notifications export from Balsamiq">
+                    <img src="../assets/bmpr-migration/balsamiq-notifications.png" width="4000" height="4000" loading="lazy" alt="Notifications page exported directly from Balsamiq before import." />
+                  </a>
+                </figure>
+                <figure>
+                  <figcaption>WireMagic 1.0.2 &middot; as imported</figcaption>
+                  <a class="migration-image" href="../assets/bmpr-migration/wiremagic-notifications.png" aria-label="View the full notifications export as imported into WireMagic">
+                    <img src="../assets/bmpr-migration/wiremagic-notifications.png" width="4080" height="4080" loading="lazy" alt="The same notifications page exported from WireMagic immediately after conversion, before editing." />
+                  </a>
+                </figure>
+              </div>
+            </details>
           </div>
-          <div class="hero-shot">
-            <div class="hero-shot-frame">
-              <video
-                data-hero-demo
-                width="1600"
-                height="950"
-                autoplay
-                muted
-                loop
-                playsinline
-                controls
-                controlslist="nodownload noplaybackrate noremoteplayback"
-                disablepictureinpicture
-                preload="metadata"
-                poster="../assets/wiremagic-homepage-poster.png"
-                aria-label="WireMagic turning an AI request into an editable mobile login wireframe, then continuing with comments, controls, and properties."
-              >
-                <source
-                  src="../assets/wiremagic-homepage-ai-demo.mp4"
-                  type="video/mp4"
-                />
-              </video>
-              <img
-                class="hero-demo-poster"
-                src="../assets/wiremagic-homepage-poster.png"
-                alt="WireMagic editing an AI-generated mobile login wireframe with controls, comments, and properties visible."
-              />
-            </div>
+          <div class="migration-result">
+            <h3>Then make the next edit.</h3>
+            <p>We changed the team heading and description in a separate copy, saved it and reopened the project. All three pages and both edits remained.</p>
           </div>
+          <div class="migration-downloads" id="example-files">
+            <h3>Open the same files</h3>
+            <ul>
+              <li><a href="../assets/bmpr-migration/account-settings-migration.bmpr" download>Original three-page BMPR</a><span>Open it in WireMagic.</span></li>
+              <li><a href="../assets/bmpr-migration/account-settings-imported.wiremagic" download>Converted WireMagic project</a><span>The unedited import shown in the comparisons.</span></li>
+              <li><a href="../assets/bmpr-migration/account-settings-edited.wiremagic" download>Edited and reopened project</a><span>The separate copy with the two text changes.</span></li>
+            </ul>
+          </div>
+          <p class="migration-note migration-limits">Test project · macOS · Balsamiq 4.8.6 → WireMagic 1.0.2 · <time datetime="2026-09-20">September 20, 2026</time>. <a href="../help/open-bmpr-files/#sample-notes">Test notes and compatibility</a>.</p>
         </div>
       </section>
 
-      <section class="section section-alt">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-label">Import report</p>
-            <h2 class="section-title">A migration decision you can actually inspect.</h2>
-            <p class="section-copy">
-              Most converters ask you to trust the result. WireMagic shows the
-              result first. Every BMPR preview includes a structured report:
-            </p>
-          </div>
-          <div class="compare-table-wrap">
-            <table class="compare-table">
-              <thead>
-                <tr>
-                  <th scope="col">Report line</th>
-                  <th scope="col">What it tells you</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Pages</th>
-                  <td>Every page with its control count, including pages still in the Balsamiq trash.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Controls</th>
-                  <td>Total imported controls across pages and Alternate versions.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Symbols</th>
-                  <td>Symbol definitions and instances, plus any Symbol that required a fallback.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Alternates</th>
-                  <td>Alternate versions per page, carried into the preview.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Assets</th>
-                  <td>Images and other project resources recovered from the file.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Unsupported types</th>
-                  <td>Any control type WireMagic cannot map yet, listed by name with counts &mdash; flagged, never silently dropped.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <section class="section section-alt" id="import-report">
+        <div class="container"><div class="section-heading">
+          <p class="section-label">Import report</p>
+          <h2 class="section-title">See what came across.</h2>
+          <p class="section-copy">Pages, controls and resources, in one clear report. <a href="../help/open-bmpr-files/#import-report">Read the import guide</a>.</p>
+        </div></div>
       </section>
 
       <section class="section section-white">
@@ -360,21 +385,17 @@
             <h2 class="section-title">Your BMPR file stays yours.</h2>
             <ul class="check-list">
               <li>Processed locally on your machine &mdash; never uploaded.</li>
-              <li>Opened read-only &mdash; WireMagic never writes to a .bmpr.</li>
-              <li>Conversion creates a separate .wiremagic file; the original remains as a backup.</li>
+
+              <li>Your original BMPR stays intact. Keep working in a separate .wiremagic project.</li>
               <li>No Balsamiq installation or account required.</li>
             </ul>
           </div>
           <figure class="product-frame">
-            <div class="product-preview">
-              <img
-                src="../assets/product-screenshot.png"
-                alt="WireMagic desktop app showing an imported wireframe project."
-              />
-              <span class="preview-badge">Local BMPR import</span>
-            </div>
+            <a class="migration-image" href="../assets/bmpr-migration/wiremagic-team.png">
+              <img src="../assets/bmpr-migration/wiremagic-team.png" width="4080" height="4080" loading="lazy" alt="The Team members page exported from the converted WireMagic sample. View the full original export." />
+            </a>
             <figcaption>
-              BMPR projects continue as local, editable wireframes.
+              The Team members sample after conversion. Open the image for the full export.
             </figcaption>
           </figure>
         </div>
@@ -388,26 +409,16 @@
           </div>
           <div class="faq-grid">
             <article>
-              <h3>Is opening BMPR files free?</h3>
-              <p>
-                Yes. Free Basic opens .bmpr files in a read-only preview with
-                the full import report. Editable conversion requires Classic,
-                Plus, or Pro.
-              </p>
+              <h3>How do I get started?</h3>
+              <p>Download WireMagic and open your BMPR file. See the <a href="../help/open-bmpr-files/">import guide</a> for steps and compatibility, or <a href="../pricing/">compare plans</a>.</p>
             </article>
             <article>
               <h3>Does WireMagic modify my original BMPR file?</h3>
-              <p>
-                No. BMPR files are opened read-only and never written to.
-                Conversion writes a separate native .wiremagic project.
-              </p>
+              <p>No. Your original file stays intact. Conversion creates a separate .wiremagic project.</p>
             </article>
             <article>
               <h3>Are Symbols and Alternate versions imported?</h3>
-              <p>
-                Yes. Both are imported and counted in the report, including any
-                Symbol that required a fallback, so nothing disappears silently.
-              </p>
+              <p>Yes. Symbols and Alternate versions come across with your project. The import report shows the result.</p>
             </article>
             <article>
               <h3>Do I need Balsamiq installed?</h3>
@@ -426,10 +437,7 @@
           <div class="section-heading">
             <p class="section-label">Get started</p>
             <h2 class="section-title">Open your first BMPR file in minutes.</h2>
-            <p class="section-copy">
-              Download WireMagic free, open a .bmpr file, and see the import
-              report for yourself. Compare plans when you are ready to convert.
-            </p>
+            <p class="section-copy">Download WireMagic and see your own project on the canvas.</p>
             <div class="hero-actions">
               <a
                 class="button button-primary"
@@ -442,7 +450,7 @@
                 >Download free</a
               >
               <a class="button button-secondary" href="../pricing/"
-                >Compare paid plans</a
+                >Compare plans</a
               >
             </div>
           </div>
@@ -454,10 +462,7 @@
       <div class="container footer-grid">
         <div>
           <h2 class="footer-title">WireMagic</h2>
-          <p>
-            AI-assisted desktop wireframing for product makers &mdash; solo or
-            on a team.
-          </p>
+          <p>One canvas for you and your AI agent.</p>
         </div>
         <div>
           <h3 class="footer-title">Product</h3>
@@ -471,6 +476,7 @@
         <div>
           <h3 class="footer-title">Resources</h3>
           <ul class="footer-links">
+            <li><a href="../gallery/">Gallery</a></li>
             <li><a href="../ai-wireframe-tool/">AI wireframe tool</a></li>
             <li>
               <a href="../balsamiq-desktop-replacement/"
@@ -511,8 +517,10 @@
         </div>
       </div>
     </footer>
+    <script src="/assets/site-language.js?v=20261013b"></script>
     <script src="../assets/site-config.js"></script>
-    <script src="../assets/analytics.js"></script>
-    <script src="../assets/site.js"></script>
+    <script src="../assets/analytics.js?v=20261120a"></script>
+    <script src="../assets/purchase-pricing.js"></script>
+    <script src="../assets/site.js?v=20261013m"></script>
   </body>
 </html>

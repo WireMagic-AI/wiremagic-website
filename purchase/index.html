@@ -18,7 +18,7 @@
     <meta property="og:title" content="WireMagic Checkout" />
     <meta
       property="og:description"
-      content="Choose Classic, Plus, or Pro for WireMagic desktop wireframing."
+      content="Confirm your WireMagic plan and continue to secure checkout."
     />
     <meta
       property="og:image"
@@ -32,9 +32,12 @@
       name="twitter:image"
       content="https://wiremagic.ai/assets/social-preview.png?v=20260807"
     />
-    <link rel="stylesheet" href="../assets/styles.css?v=20260807f" />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261120a" />
+    <link rel="stylesheet" href="../assets/brand-refresh.css?v=20261124a" />
+    <link rel="stylesheet" href="../assets/checkout.css" />
+      <link rel="stylesheet" href="../assets/purchase-flow.css?v=20260920a" />
   </head>
-  <body>
+  <body class="checkout-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" data-site-header data-open="false">
       <div class="header-inner">
@@ -46,12 +49,27 @@
         </a>
         <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
           <a href="../">Home</a>
+          <a href="../gallery/">Gallery</a>
           <a href="../pricing/">Pricing</a>
           <a href="../help/">Help</a>
           <a href="../about/">About</a>
           <a href="../account/">Account</a>
         </nav>
         <div class="header-actions">
+          <details class="language-menu">
+            <summary aria-label="Language"><svg class="language-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></svg><span>English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3"/></svg></summary>
+            <nav class="language-options" aria-label="Language">
+              <p>Language homepages</p>
+              <a href="/" lang="en" hreflang="en">English</a>
+              <a href="/zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+              <a href="/zh-TW/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+              <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+              <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+              <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+              <a href="/es/" lang="es" hreflang="es">Español</a>
+              <a href="/pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+            </nav>
+          </details>
           <a
             class="button button-primary button-small header-cta"
             href="mailto:support@wiremagic.ai?subject=WireMagic%20purchase"
@@ -75,18 +93,29 @@
       <section class="section purchase-section purchase-section-top">
         <form class="purchase-form container" data-purchase-form novalidate>
           <div class="purchase-intro">
-            <p class="section-label">Checkout</p>
-            <h1>Confirm your plan</h1>
+            <p class="section-label">Secure checkout</p>
+            <h1>Confirm your plan.</h1>
             <p>
-              Review the selected single-user plan, confirm your purchase
-              email, then continue to secure Stripe Checkout.
+              Confirm your plan and purchase email. You’ll review the final
+              total and pay securely with Stripe.
             </p>
-            <ul class="trust-strip" aria-label="Purchase assurances">
-              <li>Payments handled by Stripe</li>
-              <li>Your card never touches our servers</li>
-              <li>7-day first-purchase guarantee</li>
-            </ul>
           </div>
+
+          <section class="purchase-flow-panel" data-purchase-flow-panel aria-live="polite">
+            <p class="section-label">Your purchase</p>
+            <h2 data-flow-title>Checking your purchase</h2>
+            <p data-flow-copy>We’re checking this browser for an existing checkout before starting another.</p>
+            <div class="purchase-flow-order" data-flow-order hidden><strong data-flow-plan></strong><p data-flow-billing></p><p data-flow-expiry></p></div>
+            <div class="purchase-flow-actions">
+              <button class="button button-primary" type="button" data-flow-resume hidden>Continue original checkout</button>
+              <button class="button button-secondary" type="button" data-flow-change-plan hidden>Change plan</button>
+              <button class="button button-secondary" type="button" data-flow-retry hidden>Check again</button>
+              <button class="button button-secondary" type="button" data-flow-review hidden>Review a new purchase</button>
+              <a href="../pricing/">View current plans</a>
+              <a href="../account/">My account</a>
+            </div>
+          </section>
+          <div data-purchase-editor hidden>
           <div class="purchase-grid">
             <section class="plan-column" aria-labelledby="plan-heading">
               <article class="selected-plan-panel">
@@ -97,44 +126,13 @@
                   data-purchase-plan-input
                   disabled
                 />
+                <div class="selected-plan-topline">
+                  <p class="section-label">Your single-user plan</p>
+                  <a class="selected-plan-change" href="../pricing/">Change plan</a>
+                </div>
                 <div class="selected-plan-head">
-                  <p class="section-label">Selected plan</p>
                   <h2 id="plan-heading" data-selected-plan-name>Plus</h2>
                   <p data-selected-plan-tagline>AI-assisted wireframing</p>
-                </div>
-
-                <div class="selected-plan-price">
-                  <strong data-selected-plan-price>USD $10/mo</strong>
-                  <span data-selected-plan-billing>Billed USD $120 annually</span>
-                </div>
-
-                <ul class="selected-plan-list" data-selected-plan-points>
-                  <li>200 standard AI credits per month</li>
-                  <li>BMPR conversion and clean export</li>
-                  <li>20 active Share Preview Links</li>
-                  <li>Use on up to 2 devices</li>
-                </ul>
-
-                <a class="selected-plan-change" href="../pricing/"
-                  >Change plan</a
-                >
-              </article>
-            </section>
-
-            <section class="checkout-column" aria-labelledby="checkout-heading">
-              <div class="checkout-panel">
-                <div class="checkout-panel-head">
-                  <p class="section-label">Checkout</p>
-                  <h2 id="checkout-heading">Purchase email</h2>
-                  <p>
-                    This email owns the purchase. Sign in to WireMagic with the
-                    same email to activate the desktop app.
-                  </p>
-                </div>
-
-                <div class="purchase-disabled" data-purchase-disabled>
-                  Online purchases and downloads are not open yet. No payment
-                  will be collected.
                 </div>
 
                 <fieldset
@@ -166,7 +164,69 @@
                   </div>
                 </fieldset>
 
-                <div class="field-stack">
+                <div class="selected-plan-price">
+                  <strong data-selected-plan-price>USD $90</strong>
+                  <span data-selected-plan-billing>Billed yearly · equivalent to USD $7.50/month</span>
+                </div>
+
+                <details class="purchase-offer-details" data-purchase-offer-details hidden>
+                  <summary>Offer eligibility and dates</summary>
+                  <p class="purchase-offer-note" data-purchase-offer-note></p>
+                </details>
+                <ul class="selected-plan-list" data-selected-plan-points>
+                  <li>200 standard AI credits per month</li>
+                  <li>Export without the WireMagic mark</li>
+                  <li>20 active Share Preview Links</li>
+                  <li>Use on up to 2 devices</li>
+                </ul>
+
+                <div class="checkout-summary">
+                  <span>Selected</span>
+                  <strong data-purchase-summary>Plus annual subscription</strong>
+                </div>
+                <p class="checkout-note" data-purchase-renewal>
+                  Renews annually at the then-current price until canceled.
+                  Cancel anytime; an ordinary cancellation normally takes effect
+                  at the end of the current billing period. A refund, dispute,
+                  Link data deletion, or legal requirement may end access earlier.
+                </p>
+              </article>
+
+              <div class="checkout-reassurance">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.5 7.5 9.5 4.5-2 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+                <p class="checkout-note">
+                  Your first qualifying paid-plan purchase is covered by our
+                  <a href="../refund/">7-day money-back guarantee</a>.
+                </p>
+              </div>
+            </section>
+
+            <section class="checkout-column" aria-labelledby="checkout-heading">
+              <div class="checkout-panel">
+                <div class="checkout-panel-head">
+                  <p class="section-label">Your account</p>
+                  <h2 id="checkout-heading">Purchase email</h2>
+                  <p>
+                    This email owns the purchase. Sign in to WireMagic with the
+                    same email to activate the desktop app.
+                  </p>
+                </div>
+
+                <div class="purchase-disabled" data-purchase-disabled>
+                  Online purchases are temporarily unavailable. No payment
+                  will be collected.
+                </div>
+
+                <fieldset class="purchase-offer-options" data-offer-options hidden><legend>Choose your monthly offer</legend>
+                  <label data-intro-option><input type="radio" name="offer" value="plus_intro" disabled /><span>First month USD $3, then USD $9/month. First paid subscription only.</span></label>
+                  <label><input type="radio" name="offer" value="standard" disabled /><span>Regular Plus — USD $9/month.</span></label>
+                </fieldset>
+                <a class="google-sign-in" data-purchase-google-login href="#" hidden><img src="../assets/google-sign-in.png" width="180" height="40" alt="Sign in with Google" /></a>
+                <p class="purchase-account-email" data-purchase-account-email hidden>
+                  Purchasing as <strong data-purchase-account-address></strong>
+                  <a href="../account/">Switch account</a>
+                </p>
+                <div class="field-stack" data-purchase-email-fields>
                   <label class="form-field">
                     <span>Email</span>
                     <input
@@ -193,46 +253,31 @@
                   </label>
                 </div>
 
-                <label class="terms-check">
-                  <input type="checkbox" name="terms" required disabled />
-                  <span>
-                    I agree to the <a href="../terms/">Terms</a> and
-                    <a href="../refund/">Refund &amp; Cancellation Policy</a>,
-                    and understand the final currency, tax, and total are shown
-                    at Checkout.
-                  </span>
-                </label>
+                <div class="checkout-consents">
+                  <label class="terms-check">
+                    <input type="checkbox" name="terms" required disabled />
+                    <span>
+                      I agree to the <a href="../terms/">Terms</a> and
+                      <a href="../refund/">Refund &amp; Cancellation Policy</a>,
+                      and understand the final currency, tax, and total are shown
+                      at Checkout.
+                    </span>
+                  </label>
 
-                <label class="terms-check">
-                  <input
-                    type="checkbox"
-                    name="digitalDelivery"
-                    required
-                    disabled
-                  />
-                  <span>
-                    I expressly request immediate digital delivery after
-                    payment and understand that starting delivery may reduce or
-                    end a statutory withdrawal right where permitted by law.
-                  </span>
-                </label>
-
-                <div class="checkout-summary">
-                  <span>Selected</span>
-                  <strong data-purchase-summary>Plus annual subscription</strong>
+                  <label class="terms-check">
+                    <input
+                      type="checkbox"
+                      name="digitalDelivery"
+                      required
+                      disabled
+                    />
+                    <span>
+                      I expressly request immediate digital delivery after
+                      payment and understand that starting delivery may reduce or
+                      end a statutory withdrawal right where permitted by law.
+                    </span>
+                  </label>
                 </div>
-
-                <p class="checkout-note" data-purchase-renewal>
-                  Renews annually at the then-current price until canceled.
-                  Cancel anytime; an ordinary cancellation normally takes effect
-                  at the end of the current billing period. A refund, dispute,
-                  Link data deletion, or legal requirement may end access earlier.
-                </p>
-
-                <p class="checkout-note">
-                  Your first qualifying paid-plan purchase is covered by our
-                  <a href="../refund/">7-day money-back guarantee</a>.
-                </p>
 
                 <button
                   class="button button-primary checkout-submit"
@@ -243,20 +288,39 @@
                   Continue to secure checkout
                 </button>
                 <p class="form-message" role="status" data-purchase-message hidden></p>
-                <p class="checkout-note">
-                  WireMagic is provided by Yibi AI LLC. Eligible payments and
-                  recurring subscription charges are processed by Sold through
-                  Link, LLC as merchant of record. Your card number is not
-                  stored by Yibi AI LLC, and your statement may show
-                  <strong>LINK.COM* WIREMAGIC</strong> or a similar Link
-                  descriptor.
+                <p class="checkout-payment-note">
+                  Payments handled by Stripe. Your card never touches our servers.
                 </p>
-                <p class="checkout-note">
-                  Buying for someone else, a team, or more than one user?
-                  <a href="../contact/">Contact us</a>.
-                </p>
+
+                <div class="checkout-next-step">
+                  <span aria-hidden="true">↳</span>
+                  <div>
+                    <h3>After payment, open WireMagic.</h3>
+                    <p>Sign in with your purchase email to start using your plan.</p>
+                  </div>
+                </div>
               </div>
+              <p class="checkout-help">
+                Need a hand?
+                <a href="mailto:support@wiremagic.ai">support@wiremagic.ai</a>
+              </p>
             </section>
+          </div>
+
+          <div class="checkout-disclosures">
+            <p class="checkout-note">
+              WireMagic is provided by Yibi AI LLC. Eligible payments and
+              recurring subscription charges are processed by Sold through
+              Link, LLC as merchant of record. Your card number is not
+              stored by Yibi AI LLC, and your statement may show
+              <strong>LINK.COM* WIREMAGIC</strong> or a similar Link
+              descriptor.
+            </p>
+            <p class="checkout-note">
+              Buying for someone else, a team, or more than one user?
+              <a href="../contact/">Contact us</a>.
+            </p>
+          </div>
           </div>
         </form>
       </section>
@@ -266,10 +330,7 @@
       <div class="container footer-grid">
         <div>
           <h2 class="footer-title">WireMagic</h2>
-          <p>
-            AI-assisted desktop wireframing for product makers &mdash; solo or
-            on a team.
-          </p>
+          <p>One canvas for you and your AI agent.</p>
         </div>
         <div>
           <h3 class="footer-title">Product</h3>
@@ -283,6 +344,7 @@
         <div>
           <h3 class="footer-title">Resources</h3>
           <ul class="footer-links">
+            <li><a href="../gallery/">Gallery</a></li>
             <li><a href="../ai-wireframe-tool/">AI wireframe tool</a></li>
             <li>
               <a href="../balsamiq-desktop-replacement/"
@@ -323,8 +385,13 @@
         </div>
       </div>
     </footer>
+    <script src="/assets/site-language.js?v=20261013b"></script>
     <script src="../assets/site-config.js"></script>
-    <script src="../assets/analytics.js"></script>
-    <script src="../assets/site.js"></script>
+    <script src="/assets/commerce-messages.js?v=20261124c"></script>
+    <script src="/assets/commerce-locale.js?v=20261013a"></script>
+    <script src="../assets/analytics.js?v=20261120a"></script>
+    <script src="../assets/purchase-pricing.js?v=20261124c"></script>
+    <script src="../assets/purchase-flow.js"></script>
+    <script src="../assets/site.js?v=20261013m"></script>
   </body>
 </html>

@@ -1,0 +1,173 @@
+{
+  "title": "WireMagic: one canvas for you and your AI agent",
+  "description": "A free desktop canvas for wireframes and diagrams that your AI agent can draw on and read. Sketch a screen and your agent builds from it. Ask for a diagram and it draws real, editable objects. Your files stay on your disk.",
+  "hero": {
+    "heading": "One canvas for you and {your AI agent.}",
+    "lede": "Sketch a screen, or ask your agent to draw it. What you draw does not stay a drawing.",
+    "download": "Download free",
+    "connect": "Connect your agent",
+    "verse": [
+      "逸笔草草",
+      "不求形似"
+    ],
+    "cards": {
+      "revenue": "Revenue",
+      "hike": "Weekend hike",
+      "hikeMeta": "12.4 km · Mist Ridge",
+      "start": "Start"
+    }
+  },
+  "sketch": {
+    "kicker": "Wireframes",
+    "heading": "Sketch the product {before you build it.}",
+    "body": "A real wireframing tool, not a whiteboard. Its 93 controls look like a draft on purpose, so the talk stays on the product and not on the pixels.",
+    "points": [
+      "Windows, forms, tables, navigation, phone and tablet frames",
+      "Pages, links between them, and alternative designs of a page",
+      "Opens Balsamiq .bmpr files and converts them",
+      "Export PNG and PDF, or share a preview link"
+    ],
+    "alt": "A product sketch made in WireMagic: a weekend-hike planner drawn as a web page and as a phone screen, with a sticky note beside them."
+  },
+  "both": {
+    "kicker": "It goes both ways",
+    "heading": "The same page, {read and written} by both of you.",
+    "sub": "Most tools give an agent somewhere to paste a picture. WireMagic gives it a canvas of real objects, and gives you a way to answer back.",
+    "agent": {
+      "tag": "Agent → you",
+      "title": "Your agent draws for you",
+      "body": "The architecture of a codebase, a user flow, a first pass at a screen. Drawn from what the code shows, then replayed stroke by stroke.",
+      "points": [
+        "93 native controls: wireframes, flow shapes, architecture nodes",
+        "Connections that stay attached when you move things",
+        "Replay the drawing and save it as a video"
+      ],
+      "videoLabel": "A recording of WireMagic replaying an agent's drawing of Redis, stroke by stroke",
+      "videoNote": "A real recording: an agent's drawing of Redis, replayed.",
+      "videoLink": "See every arrow checked against the source"
+    },
+    "you": {
+      "tag": "You → agent",
+      "title": "You draw for your agent",
+      "body": "Sketch the screen you want. Your agent reads it as structure, not pixels, and builds from it. Change the sketch and it sees what changed.",
+      "points": [
+        "No guessing from a screenshot: controls, text and links arrive as data",
+        "Your edits come back as a list of changes the agent can act on",
+        "Low fidelity on purpose: decide the product before the pixels"
+      ]
+    }
+  },
+  "why": {
+    "kicker": "Why a canvas",
+    "heading": "Not a picture of a diagram. {The diagram.}",
+    "sub": "A Mermaid block or a generated image only goes one way. This goes back and forth.",
+    "items": [
+      [
+        "You can edit the result",
+        "Every box, label and line is an object. Drag it, restyle it, delete it."
+      ],
+      [
+        "It reads your changes",
+        "The agent asks what changed since its last write and carries on from your version."
+      ],
+      [
+        "Structure, not screenshots",
+        "Pages, controls, text, what flows to what. Nothing is guessed from pixels."
+      ],
+      [
+        "Hand-drawn by default",
+        "It looks like a draft, which is what a design discussion needs."
+      ]
+    ]
+  },
+  "steps": {
+    "kicker": "Two minutes",
+    "heading": "Install, connect, {ask.}",
+    "items": [
+      [
+        "Install the app",
+        "macOS and Windows. No account, no card. Your projects are local .wiremagic files."
+      ],
+      [
+        "Connect your agent",
+        "Settings, Agent Bridge, pick your client, Configure. It writes the MCP entry for you."
+      ],
+      [
+        "Ask for a drawing",
+        "In a repository you know well, say:"
+      ]
+    ],
+    "say": "Draw the architecture of this repository in WireMagic.",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "gallery": {
+    "kicker": "Gallery",
+    "heading": "Projects you know, {drawn by an agent.}",
+    "sub": "Every arrow is a call, checked against the source at a pinned commit. Watch one being drawn, download the file, then try it on your own repository.",
+    "watch": "Watch it being drawn",
+    "all": "See the whole gallery",
+    "items": {
+      "sqlite": "How one SQL statement runs, from the compiler to the file",
+      "redis": "What one SET command touches on its way through",
+      "kubernetes": "From kubectl apply to a running container"
+    }
+  },
+  "local": {
+    "kicker": "Local and private",
+    "heading": "Your work stays {where you put it.}",
+    "items": [
+      [
+        "Files on your disk",
+        "Projects are ordinary local files. Open them, copy them, back them up. There is no cloud workspace to sign in to."
+      ],
+      [
+        "A connection that never leaves your machine",
+        "The agent bridge listens on 127.0.0.1, needs a token the app generates, and refuses requests from web pages."
+      ],
+      [
+        "No model of ours in the loop",
+        "WireMagic does not call an AI model for any of this. The agent you already use does the thinking."
+      ]
+    ]
+  },
+  "plans": {
+    "kicker": "Pricing",
+    "heading": "Every idea {deserves a page.}",
+    "free": {
+      "name": "Free",
+      "price": "$0",
+      "note": "no account needed",
+      "body": "The whole editor, for personal and commercial work.",
+      "points": [
+        "Unlimited pages and projects",
+        "Agent connection over MCP, without limits",
+        "Opens and converts Balsamiq .bmpr files",
+        "Replay and video export",
+        "Exports carry a small WireMagic mark"
+      ]
+    },
+    "signature": {
+      "name": "Signature",
+      "soon": "coming soon",
+      "big": "Your name on your work",
+      "body": "A one-time purchase. Exports will carry your own signature and seal instead of ours.",
+      "sample": "Your name"
+    },
+    "paid": {
+      "name": "Plus and Pro",
+      "price": "$9",
+      "note": "a month for Plus",
+      "body": "For WireMagic's built-in AI, exports without the mark and more sharing.",
+      "points": [
+        "Built-in AI credits every month",
+        "More share links, with passwords",
+        "Exports without the mark"
+      ]
+    },
+    "link": "Compare plans"
+  },
+  "close": {
+    "heading": "Put a canvas between you {and your agent.}"
+  }
+}

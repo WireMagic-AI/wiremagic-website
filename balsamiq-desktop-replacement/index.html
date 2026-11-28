@@ -6,7 +6,7 @@
     <title>Balsamiq Desktop Replacement for Modern Wireframing - WireMagic</title>
     <meta
       name="description"
-      content="Looking for a Balsamiq alternative? WireMagic opens BMPR files free, converts them into fully editable local projects, and adds AI drafts when you're ready."
+      content="Switch tools. Keep your work. Import Balsamiq BMPR files into WireMagic and keep creating on Mac and Windows."
     />
     <meta name="author" content="Yibi AI LLC" />
     <link
@@ -23,7 +23,7 @@
     />
     <meta
       property="og:description"
-      content="Open BMPR files free, convert them into fully editable local projects, and add AI drafts when you're ready. Your Balsamiq work keeps growing."
+      content="Your Balsamiq projects have more to give. Import BMPR files into WireMagic and keep creating on Mac and Windows."
     />
     <meta
       property="og:image"
@@ -37,67 +37,77 @@
       name="twitter:image"
       content="https://wiremagic.ai/assets/social-preview.png?v=20260807"
     />
-    <link rel="stylesheet" href="../assets/styles.css?v=20260807f" />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261120a" />
+    <link rel="stylesheet" href="../assets/brand-refresh.css?v=20261124a" />
+    <link rel="stylesheet" href="../assets/bmpr-migration.css?v=20260920" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebPage",
-            "@id": "https://wiremagic.ai/balsamiq-desktop-replacement/#webpage",
-            "name": "Balsamiq Desktop Replacement",
-            "url": "https://wiremagic.ai/balsamiq-desktop-replacement/",
-            "description": "WireMagic is a modern Balsamiq Desktop replacement and BMPR viewer for local wireframing.",
-            "isPartOf": {
-              "@id": "https://wiremagic.ai/#website"
-            }
-          },
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://wiremagic.ai/#software",
-            "name": "WireMagic",
-            "applicationCategory": "DesignApplication",
-            "operatingSystem": "macOS, Windows",
-            "isAccessibleForFree": true,
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "https://wiremagic.ai/balsamiq-desktop-replacement/#faq",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Can WireMagic open BMPR files?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "WireMagic Free Basic can open BMPR files in a read-only preview so you can inspect pages and migration results before upgrading to editable conversion."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is WireMagic a Balsamiq alternative?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "WireMagic is built as a modern desktop wireframing app for product makers who want local files, BMPR migration, AI-assisted first drafts, and simple shareable previews."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does Free Basic convert BMPR to editable projects?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Free Basic previews BMPR files. Editable BMPR conversion is included in Classic, Plus, and Pro."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://wiremagic.ai/balsamiq-desktop-replacement/#webpage",
+      "name": "Balsamiq Desktop Replacement",
+      "url": "https://wiremagic.ai/balsamiq-desktop-replacement/",
+      "description": "WireMagic is a modern Balsamiq Desktop replacement and BMPR viewer for local wireframing.",
+      "isPartOf": {
+        "@id": "https://wiremagic.ai/#website"
       }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://wiremagic.ai/#software",
+      "name": "WireMagic",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "macOS, Windows",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wiremagic.ai/balsamiq-desktop-replacement/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can WireMagic open BMPR files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Open your existing BMPR project in WireMagic and explore its pages on the canvas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is WireMagic affiliated with Balsamiq?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WireMagic is an independent product from Yibi AI LLC. Balsamiq is a trademark of its owner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I find import details?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The import guide covers conversion and compatibility. See pricing for plan features."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep using local files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Your .wiremagic projects live on your device, ready to open, edit and back up."
+          }
+        }
+      ]
+    }
+  ]
+}
     </script>
     <script type="application/ld+json">
       {
@@ -137,12 +147,27 @@
         </a>
         <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
           <a href="../">Home</a>
+          <a href="../gallery/">Gallery</a>
           <a href="../pricing/">Pricing</a>
           <a href="../help/">Help</a>
           <a href="../about/">About</a>
           <a href="../account/">Account</a>
         </nav>
         <div class="header-actions">
+          <details class="language-menu">
+            <summary aria-label="Language"><svg class="language-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></svg><span>English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3"/></svg></summary>
+            <nav class="language-options" aria-label="Language">
+              <p>Language homepages</p>
+              <a href="/" lang="en" hreflang="en">English</a>
+              <a href="/zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+              <a href="/zh-TW/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+              <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+              <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+              <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+              <a href="/es/" lang="es" hreflang="es">Español</a>
+              <a href="/pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+            </nav>
+          </details>
           <a
             class="button button-primary button-small header-cta"
             href="../download/"
@@ -168,116 +193,108 @@
     </header>
 
     <main id="main">
-      <section class="hero seo-hero">
-        <div class="hero-media" aria-hidden="true">
-          <img src="../assets/product-screenshot.png" alt="" />
-        </div>
+      <section class="hero">
         <div class="hero-inner">
           <div class="hero-copy-wrap">
-            <p class="eyebrow">BMPR viewer / local wireframe editor</p>
-            <h1>Balsamiq Desktop replacement for modern wireframing</h1>
+            <p class="eyebrow">For Balsamiq Desktop users</p>
+            <h1>Switch tools. Keep your Balsamiq work.</h1>
             <p class="hero-kicker">
-              Open BMPR and sketch locally for free. Upgrade only
-              when you need editable migration, clean export, AI, or shareable
-              handoff.
+              Import your BMPR files. Keep creating.
             </p>
             <p class="hero-copy">
-              WireMagic is a desktop wireframing app for makers carrying existing
-              Balsamiq work forward. It keeps the low-fidelity feel, adds local
-              files, and gives product makers a clearer path from old BMPR files
-              to new editable projects.
+              You built those wireframes. Bring them with you. WireMagic imports
+              your Balsamiq pages, controls, Symbols, and images into a fast
+              desktop editor for Mac and Windows.
             </p>
+            <ul class="trust-strip" aria-label="Product assurances">
+              <li>Bring your existing BMPR projects</li>
+              <li>Code-signed &amp; notarized installers</li>
+              <li>Projects stored locally on your machine</li>
+            </ul>
             <div class="hero-actions">
               <a
                 class="button button-primary"
                 href="../download/"
                 data-purchase-cta
                 data-purchase-href="../download/"
-                data-purchase-label="Download free"
+                data-purchase-label="Download WireMagic"
                 data-early-access-href="../download/"
-                data-early-access-label="Download free"
-                >Download free</a
+                data-early-access-label="Download WireMagic"
+                >Download WireMagic</a
               >
-              <a class="button button-secondary" href="../pricing/"
-                >Compare paid plans</a
+              <a class="button button-secondary" href="../bmpr-import/#example"
+                >See a real BMPR migration</a
               >
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="section section-tight section-white">
-        <div class="container">
-          <div class="keyword-strip" aria-label="Covered search intents">
-            <span>Balsamiq Desktop replacement</span>
-            <span>Balsamiq alternative</span>
-            <span>BMPR viewer</span>
-            <span>Open BMPR file</span>
-            <span>BMPR converter</span>
-            <span>Offline wireframing tool</span>
-          </div>
+          <figure class="migration-demo">
+            <video
+              width="1920"
+              height="1080"
+              controls
+              playsinline
+              preload="none"
+              poster="../assets/bmpr-migration/poster.png"
+              aria-label="BMPR migration walkthrough: preview three pages, convert, edit, save, and reopen in WireMagic."
+              aria-describedby="migration-demo-caption"
+            >
+              <source src="../assets/bmpr-migration/migration-demo.mp4" type="video/mp4" />
+              <track kind="subtitles" src="../assets/bmpr-migration/migration-demo.en.vtt" srclang="en" label="English" default />
+              <p><a href="../assets/bmpr-migration/migration-demo.mp4">Download the migration walkthrough</a>.</p>
+            </video>
+            <figcaption id="migration-demo-caption">
+              Actual captures from Balsamiq 4.8.6 and WireMagic 1.0.2,
+              arranged as a step-by-step walkthrough. In 1.0.2 converting needed a paid plan; it is free now.
+              <a href="../bmpr-import/#example">Compare three pages and download the sample files</a>.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
           <div class="section-heading">
-            <p class="section-label">BMPR migration</p>
-            <h2 class="section-title">See the import result before you pay.</h2>
-            <p class="section-copy">
-              The migration decision should be visible. WireMagic separates BMPR
-              preview from editable conversion so you can inspect existing
-              projects first.
-            </p>
+            <p class="section-label">Beyond parity</p>
+            <h2 class="section-title">
+              A familiar workflow, with room for new ideas.
+            </h2>
+            <p class="section-copy">Keep the desktop workflow you know, with editable AI drafts and easier ways to share your thinking.</p>
           </div>
-          <div class="feature-grid">
-            <article class="feature-card">
-              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-              <h3>Open BMPR files</h3>
-              <p>
-                Free Basic can open BMPR files in a read-only preview with
-                pages, resources, warnings, and an import report. See
-                <a href="../bmpr-import/">how BMPR import works</a>.
-              </p>
-            </article>
-            <article class="feature-card">
-              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>
-              <h3>Sketch locally</h3>
-              <p>
-                Create, edit, and save native .wiremagic files locally for free, up
-                to 3 pages per project.
-              </p>
-            </article>
-            <article class="feature-card">
-              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
-              <h3>Convert when ready</h3>
-              <p>
-                Classic, Plus, and Pro unlock editable BMPR conversion,
-                Alternative Versions, and clean PNG / PDF export.
-              </p>
-            </article>
+          <div class="feature-grid feature-grid--two">
             <article class="feature-card">
               <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>
-              <h3>Add AI drafts</h3>
+              <h3>AI first drafts</h3>
               <p>
-                Plus and Pro add AI-assisted first drafts for makers who want
-                faster screen exploration after migration.
+                Describe a screen and get an editable wireframe in native
+                controls &mdash; not an image. You refine it by hand; the AI
+                never takes the pen away.
               </p>
             </article>
             <article class="feature-card">
-              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="18" height="8" rx="2"/><path d="M5.5 12L8 5a1 1 0 0 1 1-.7h6a1 1 0 0 1 1 .7l2.5 7"/><path d="M7 16h.01"/><path d="M11 16h6"/></svg>
-              <h3>Keep local files</h3>
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h5v5H6z"/><path d="M13 15h5v5h-5z"/><path d="M13 4h5v5h-5z"/><path d="M8.5 9v8.5a1 1 0 0 0 1 1H13"/><path d="M8.5 6.5H13"/></svg>
+              <h3>Structure tree for every screen</h3>
               <p>
-                Local files are not held hostage. If a subscription ends,
-                existing pages remain editable under Free Basic rules.
+                A searchable panel shows the full control hierarchy of the
+                page &mdash; find, select, and reorganize elements even in
+                large wireframes.
+              </p>
+            </article>
+            <article class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 11l10-4"/><path d="M7 13l10 4"/></svg>
+              <h3>Works with AI agents (Beta)</h3>
+              <p>
+                Connect coding or design agents over MCP: they read the same
+                structured wireframe you see and can draft, arrange, and
+                comment alongside you.
               </p>
             </article>
             <article class="feature-card">
               <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13 13 0 0 1 0 18"/><path d="M12 3a13 13 0 0 0 0 18"/></svg>
-              <h3>Share lightweight previews</h3>
+              <h3>Share without uploading your work</h3>
               <p>
-                Share Preview Links publish a static current-page snapshot for
-                review and handoff without uploading editable project data.
+                Share Preview Links publish a static snapshot for review and
+                handoff &mdash; the editable project never leaves your
+                machine.
               </p>
             </article>
           </div>
@@ -285,106 +302,43 @@
       </section>
 
       <section class="section section-alt">
-        <div class="container visual-layout">
+        <div class="container">
           <div class="section-heading">
-            <p class="section-label">Replacement workflow</p>
-            <h2 class="section-title">
-              A desktop wireframing path for old projects and new screens.
-            </h2>
-            <p class="section-copy">
-              WireMagic is designed for makers who liked the speed of classic
-              low-fidelity wireframes but need a current desktop app, local
-              project files, AI assistance, and a practical handoff path.
-            </p>
-            <ul class="check-list">
-              <li>Use Free Basic as a real editor, not only a viewer.</li>
-              <li>Preview BMPR migration before choosing a paid plan.</li>
-              <li>Buy Classic once for local professional wireframing.</li>
-              <li>Add Plus or Pro when AI and larger Share limits matter.</li>
-            </ul>
+            <p class="section-label">BMPR migration</p>
+            <h2 class="section-title">Your Balsamiq work comes with you.</h2>
+            <p class="section-copy">Bring a project you know, or <a href="../bmpr-import/#example">try our three-page example</a>. Compare the original and the import for yourself.</p>
           </div>
-          <figure class="product-frame">
-            <div class="hero-shot-frame">
-              <video
-                data-hero-demo
-                width="1600"
-                height="950"
-                autoplay
-                muted
-                loop
-                playsinline
-                controls
-                controlslist="nodownload noplaybackrate noremoteplayback"
-                disablepictureinpicture
-                preload="metadata"
-                poster="../assets/wiremagic-homepage-poster.png"
-                aria-label="WireMagic turning an AI request into an editable mobile login wireframe, then continuing with comments, controls, and properties."
-              >
-                <source
-                  src="../assets/wiremagic-homepage-ai-demo.mp4"
-                  type="video/mp4"
-                />
-              </video>
-              <img
-                class="hero-demo-poster"
-                src="../assets/wiremagic-homepage-poster.png"
-                alt="WireMagic editing an AI-generated mobile login wireframe with controls, comments, and properties visible."
-              />
-            </div>
-            <figcaption>
-              Real capture: an AI request becomes an editable wireframe you
-              keep refining locally &mdash; the same editor your BMPR projects
-              open into.
-            </figcaption>
-          </figure>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <h3>1. Open your .bmpr</h3>
+              <p>Open your existing BMPR file in WireMagic. Your original stays intact.</p>
+            </article>
+            <article class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+              <h3>2. Read the import report</h3>
+              <p>See what came across, from pages to controls and images. <a href="../help/open-bmpr-files/#import-report">Read the import guide</a>.</p>
+            </article>
+            <article class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+              <h3>3. Keep working</h3>
+              <p>It is already an editable project. Save it as a .wiremagic file and continue refining your screens.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="section section-white">
         <div class="container">
           <div class="section-heading">
-            <p class="section-label">Use case fit</p>
-            <h2 class="section-title">
-              What WireMagic covers for Balsamiq migration searches.
-            </h2>
-          </div>
-          <div class="compare-table-wrap">
-            <table class="compare-table">
-              <thead>
-                <tr>
-                  <th scope="col">Search intent</th>
-                  <th scope="col">WireMagic path</th>
-                  <th scope="col">Best plan</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Balsamiq Desktop replacement</th>
-                  <td>Local desktop wireframing with native project files.</td>
-                  <td>Free Basic or Classic</td>
-                </tr>
-                <tr>
-                  <th scope="row">Balsamiq alternative</th>
-                  <td>Low-fidelity editor, BMPR migration, AI, and sharing.</td>
-                  <td>Classic, Plus, or Pro</td>
-                </tr>
-                <tr>
-                  <th scope="row">BMPR viewer</th>
-                  <td>Open BMPR files in read-only preview before migrating.</td>
-                  <td>Free Basic</td>
-                </tr>
-                <tr>
-                  <th scope="row">BMPR converter</th>
-                  <td>Convert BMPR into editable WireMagic projects.</td>
-                  <td>Classic, Plus, or Pro</td>
-                </tr>
-                <tr>
-                  <th scope="row">Offline wireframing tool</th>
-                  <td>Keep local .wiremagic files and continue editing locally.</td>
-                  <td>Free Basic or Classic</td>
-                </tr>
-              </tbody>
-            </table>
+            <p class="section-label">Get started</p>
+            <h2 class="section-title">Start with your next idea.</h2>
+            <p class="section-copy">Download WireMagic and try it with your own project. Find the right fit on the plans page.</p>
+            <div class="hero-actions">
+              <a class="button button-secondary" href="../pricing/"
+                >Compare plans</a
+              >
+            </div>
           </div>
         </div>
       </section>
@@ -398,10 +352,7 @@
           <div class="faq-grid">
             <article>
               <h3>Can WireMagic open BMPR files?</h3>
-              <p>
-                Yes. Free Basic can preview BMPR files so you can inspect the
-                migration result before upgrading to editable conversion.
-              </p>
+              <p>Yes. Open your existing BMPR project in WireMagic and explore its pages on the canvas.</p>
             </article>
             <article>
               <h3>Is WireMagic affiliated with Balsamiq?</h3>
@@ -411,19 +362,12 @@
               </p>
             </article>
             <article>
-              <h3>Can I edit converted BMPR projects for free?</h3>
-              <p>
-                Free Basic previews BMPR. Editable BMPR conversion requires
-                Classic, Plus, or Pro.
-              </p>
+              <h3>Where can I find import details?</h3>
+              <p>The <a href="../help/open-bmpr-files/">import guide</a> covers conversion and compatibility. See <a href="../pricing/">pricing</a> for plan features.</p>
             </article>
             <article>
               <h3>Can I keep using local files?</h3>
-              <p>
-                Yes. WireMagic is local-first. Native .wiremagic projects live on
-                your device, and subscription expiry does not lock existing
-                local pages.
-              </p>
+              <p>Yes. Your .wiremagic projects live on your device, ready to open, edit and back up.</p>
             </article>
           </div>
         </div>
@@ -433,14 +377,18 @@
         <div class="container cta-inner">
           <div>
             <p class="section-label">Next step</p>
-            <h2>Bring a BMPR file into WireMagic.</h2>
-            <p>
-              Start with a free preview, then choose Classic, Plus, or Pro
-              only when editable migration or professional handoff is worth it.
-            </p>
+            <h2>Open your BMPR file today.</h2>
+            <p>Download WireMagic, open your BMPR file and keep the idea moving.</p>
           </div>
-          <a class="button button-primary" href="../pricing/#free-basic"
-            >Preview BMPR for free</a
+          <a
+            class="button button-primary"
+            href="../download/"
+            data-purchase-cta
+            data-purchase-href="../download/"
+            data-purchase-label="Download free"
+            data-early-access-href="../download/"
+            data-early-access-label="Download free"
+            >Download free</a
           >
         </div>
       </section>
@@ -450,10 +398,7 @@
       <div class="container footer-grid">
         <div>
           <h2 class="footer-title">WireMagic</h2>
-          <p>
-            AI-assisted desktop wireframing for product makers &mdash; solo or
-            on a team.
-          </p>
+          <p>One canvas for you and your AI agent.</p>
         </div>
         <div>
           <h3 class="footer-title">Product</h3>
@@ -467,6 +412,7 @@
         <div>
           <h3 class="footer-title">Resources</h3>
           <ul class="footer-links">
+            <li><a href="../gallery/">Gallery</a></li>
             <li><a href="../ai-wireframe-tool/">AI wireframe tool</a></li>
             <li>
               <a href="../balsamiq-desktop-replacement/"
@@ -507,8 +453,10 @@
         </div>
       </div>
     </footer>
+    <script src="/assets/site-language.js?v=20261013b"></script>
     <script src="../assets/site-config.js"></script>
-    <script src="../assets/analytics.js"></script>
-    <script src="../assets/site.js"></script>
+    <script src="../assets/analytics.js?v=20261120a"></script>
+    <script src="../assets/purchase-pricing.js"></script>
+    <script src="../assets/site.js?v=20261013m"></script>
   </body>
 </html>

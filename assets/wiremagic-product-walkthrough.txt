@@ -1,0 +1,16 @@
+WireMagic product walkthrough — 22 seconds
+
+Recorded app walkthrough, featuring the built-in AI demo.
+The AI response shown is prerecorded. Editing and comments are shown in the
+WireMagic interface. This edited video does not measure live generation speed.
+
+1. Start with an AI first draft.
+A request for a mobile login screen produces a wireframe of native controls.
+
+2. Refine with native controls.
+The interface shows editing with the control library and property inspector.
+
+3. Keep decisions with the sketch.
+A contextual comment and a sticky note record details beside the wireframe.
+
+The video has no narration. Its three chapter captions are included above.

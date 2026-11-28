@@ -1,0 +1,173 @@
+{
+  "title": "WireMagic: eine Leinwand für dich und deinen KI-Agenten",
+  "description": "Eine kostenlose Desktop-Leinwand für Wireframes und Diagramme, auf der dein KI-Agent zeichnen und lesen kann. Skizziere einen Bildschirm, und dein Agent baut danach. Bitte um ein Diagramm, und er zeichnet echte, bearbeitbare Objekte. Deine Dateien bleiben auf deiner Festplatte.",
+  "hero": {
+    "heading": "Eine Leinwand für dich {und deinen KI-Agenten.}",
+    "lede": "Skizziere einen Bildschirm oder lass deinen Agenten ihn zeichnen. Was du zeichnest, bleibt keine Zeichnung.",
+    "download": "Kostenlos herunterladen",
+    "connect": "Agenten verbinden",
+    "verse": [
+      "逸笔草草",
+      "不求形似"
+    ],
+    "cards": {
+      "revenue": "Umsatz",
+      "hike": "Wochenendtour",
+      "hikeMeta": "12,4 km · Nebelkamm",
+      "start": "Start"
+    }
+  },
+  "sketch": {
+    "kicker": "Wireframes",
+    "heading": "Skizziere das Produkt, {bevor du es baust.}",
+    "body": "Ein echtes Wireframing-Werkzeug, kein Whiteboard. Die 93 Steuerelemente sehen absichtlich wie ein Entwurf aus, damit das Gespräch beim Produkt bleibt und nicht bei den Pixeln.",
+    "points": [
+      "Fenster, Formulare, Tabellen, Navigation, Rahmen für Smartphone und Tablet",
+      "Seiten, Links zwischen ihnen und alternative Entwürfe einer Seite",
+      "Öffnet Balsamiq-Dateien (.bmpr) und konvertiert sie",
+      "Export als PNG und PDF oder Teilen per Vorschau-Link"
+    ],
+    "alt": "Eine in WireMagic gezeichnete Produktskizze: ein Planer für Wochenendtouren als Webseite und als Smartphone-Ansicht, daneben eine Haftnotiz."
+  },
+  "both": {
+    "kicker": "In beide Richtungen",
+    "heading": "Dieselbe Seite, {gelesen und geschrieben} von euch beiden.",
+    "sub": "Die meisten Tools geben einem Agenten nur einen Ort, um ein Bild einzufügen. WireMagic gibt ihm eine Leinwand aus echten Objekten und dir einen Weg, darauf zu antworten.",
+    "agent": {
+      "tag": "Agent → du",
+      "title": "Dein Agent zeichnet für dich",
+      "body": "Die Architektur einer Codebasis, ein Nutzerfluss, ein erster Entwurf für einen Bildschirm. Gezeichnet nach dem, was der Code zeigt, und danach Strich für Strich abspielbar.",
+      "points": [
+        "93 native Steuerelemente: Wireframes, Flussformen, Architekturknoten",
+        "Verbindungen, die beim Verschieben verbunden bleiben",
+        "Die Zeichnung abspielen und als Video speichern"
+      ],
+      "videoLabel": "Aufnahme: WireMagic spielt die Redis-Zeichnung eines Agenten Strich für Strich ab",
+      "videoNote": "Eine echte Aufnahme: die Redis-Zeichnung eines Agenten, wieder abgespielt.",
+      "videoLink": "Jeden Pfeil am Quelltext geprüft ansehen"
+    },
+    "you": {
+      "tag": "Du → Agent",
+      "title": "Du zeichnest für deinen Agenten",
+      "body": "Skizziere den Bildschirm, den du willst. Dein Agent liest ihn als Struktur, nicht als Pixel, und baut danach. Ändere die Skizze, und er sieht, was sich geändert hat.",
+      "points": [
+        "Kein Raten aus einem Screenshot: Steuerelemente, Text und Verbindungen kommen als Daten an",
+        "Deine Änderungen kommen als Liste zurück, mit der der Agent arbeiten kann",
+        "Bewusst grob gehalten: erst das Produkt klären, dann die Pixel"
+      ]
+    }
+  },
+  "why": {
+    "kicker": "Warum eine Leinwand",
+    "heading": "Kein Bild von einem Diagramm. {Das Diagramm.}",
+    "sub": "Ein Mermaid-Block oder ein generiertes Bild geht nur in eine Richtung. Das hier geht hin und zurück.",
+    "items": [
+      [
+        "Du kannst das Ergebnis bearbeiten",
+        "Jeder Kasten, jede Beschriftung und jede Linie ist ein Objekt. Verschieben, umgestalten, löschen."
+      ],
+      [
+        "Er liest deine Änderungen",
+        "Der Agent fragt, was sich seit seinem letzten Schreiben geändert hat, und macht mit deiner Fassung weiter."
+      ],
+      [
+        "Struktur statt Screenshots",
+        "Seiten, Steuerelemente, Text, was wohin führt. Nichts wird aus Pixeln erraten."
+      ],
+      [
+        "Standardmäßig handgezeichnet",
+        "Es sieht aus wie ein Entwurf, und genau das braucht ein Gespräch über Design."
+      ]
+    ]
+  },
+  "steps": {
+    "kicker": "Zwei Minuten",
+    "heading": "Installieren, verbinden, {fragen.}",
+    "items": [
+      [
+        "App installieren",
+        "macOS und Windows. Kein Konto, keine Karte. Deine Projekte sind lokale .wiremagic-Dateien."
+      ],
+      [
+        "Agenten verbinden",
+        "Unter Settings → Agent Bridge deinen Client wählen und auf Configure klicken. Die App schreibt den MCP-Eintrag für dich."
+      ],
+      [
+        "Um eine Zeichnung bitten",
+        "In einem Repository, das du gut kennst, sagst du:"
+      ]
+    ],
+    "say": "Zeichne die Architektur dieses Repositorys in WireMagic.",
+    "copy": "Kopieren",
+    "copied": "Kopiert"
+  },
+  "gallery": {
+    "kicker": "Galerie",
+    "heading": "Projekte, die du kennst, {von einem Agenten gezeichnet.}",
+    "sub": "Jeder Pfeil ist ein Aufruf, geprüft am Quelltext eines festen Commits. Sieh zu, wie eine Zeichnung entsteht, lade die Datei herunter und probiere es dann an deinem eigenen Repository.",
+    "watch": "Beim Zeichnen zusehen",
+    "all": "Die ganze Galerie ansehen",
+    "items": {
+      "sqlite": "Wie eine SQL-Anweisung läuft, vom Compiler bis zur Datei",
+      "redis": "Was ein SET-Befehl auf seinem Weg berührt",
+      "kubernetes": "Von kubectl apply bis zum laufenden Container"
+    }
+  },
+  "local": {
+    "kicker": "Lokal und privat",
+    "heading": "Deine Arbeit bleibt, {wo du sie ablegst.}",
+    "items": [
+      [
+        "Dateien auf deiner Festplatte",
+        "Projekte sind gewöhnliche lokale Dateien. Öffnen, kopieren, sichern. Es gibt keinen Cloud-Arbeitsbereich, bei dem du dich anmelden musst."
+      ],
+      [
+        "Eine Verbindung, die deinen Rechner nie verlässt",
+        "Die Agent Bridge lauscht nur auf 127.0.0.1, verlangt ein Token, das die App erzeugt, und weist Anfragen von Webseiten ab."
+      ],
+      [
+        "Kein Modell von uns dazwischen",
+        "Für nichts davon ruft WireMagic ein KI-Modell auf. Das Denken übernimmt der Agent, den du schon nutzt."
+      ]
+    ]
+  },
+  "plans": {
+    "kicker": "Preise",
+    "heading": "Jede Idee {verdient ein Blatt.}",
+    "free": {
+      "name": "Free",
+      "price": "$0",
+      "note": "kein Konto nötig",
+      "body": "Der ganze Editor, für private und kommerzielle Arbeit.",
+      "points": [
+        "Unbegrenzt viele Seiten und Projekte",
+        "Agentenverbindung über MCP, ohne Limits",
+        "Öffnet und konvertiert Balsamiq-Dateien (.bmpr)",
+        "Wiedergabe und Videoexport",
+        "Exporte tragen ein kleines WireMagic-Zeichen"
+      ]
+    },
+    "signature": {
+      "name": "Signature",
+      "soon": "kommt bald",
+      "big": "Dein Name auf deiner Arbeit",
+      "body": "Ein einmaliger Kauf. Exporte werden deine eigene Signatur und dein Siegel statt unserer tragen.",
+      "sample": "Dein Name"
+    },
+    "paid": {
+      "name": "Plus und Pro",
+      "price": "$9",
+      "note": "pro Monat für Plus",
+      "body": "Für die eingebaute KI von WireMagic, Exporte ohne das Zeichen und mehr Freigaben.",
+      "points": [
+        "Jeden Monat Guthaben für die eingebaute KI",
+        "Mehr Share-Links, mit Passwort",
+        "Exporte ohne das Zeichen"
+      ]
+    },
+    "link": "Pläne vergleichen"
+  },
+  "close": {
+    "heading": "Stell eine Leinwand zwischen dich {und deinen Agenten.}"
+  }
+}

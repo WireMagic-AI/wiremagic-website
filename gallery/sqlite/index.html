@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQLite: how one SQL statement runs · WireMagic gallery</title>
+    <meta name="description" content="An architecture diagram of SQLite drawn by an AI agent from the source code. Every box is a source file and every arrow is a call, checked against a pinned commit." />
+    <meta name="author" content="Yibi AI LLC" />
+    <link rel="canonical" href="https://wiremagic.ai/gallery/sqlite/" />
+    <link rel="icon" href="../../assets/search-favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="../../assets/search-favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="WireMagic" />
+    <meta property="og:title" content="SQLite: how one SQL statement runs · WireMagic gallery" />
+    <meta property="og:description" content="An architecture diagram of SQLite drawn by an AI agent from the source code. Every box is a source file and every arrow is a call, checked against a pinned commit." />
+    <meta property="og:image" content="https://wiremagic.ai/gallery/sqlite/poster.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@WireMagic_AI" />
+    <meta name="twitter:image" content="https://wiremagic.ai/gallery/sqlite/poster.jpg" />
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261120a" />
+    <link rel="stylesheet" href="../../assets/brand-refresh.css?v=20261124a" />
+    <link rel="stylesheet" href="../../assets/gallery.css?v=20261120a" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://wiremagic.ai/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Gallery",
+                "item": "https://wiremagic.ai/gallery/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "SQLite",
+                "item": "https://wiremagic.ai/gallery/sqlite/"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "https://wiremagic.ai/gallery/sqlite/#diagram",
+            "name": "SQLite: how one SQL statement runs",
+            "description": "An architecture diagram of SQLite drawn by an AI agent from the source code. Every box is a source file and every arrow is a call, checked against a pinned commit.",
+            "url": "https://wiremagic.ai/gallery/sqlite/",
+            "image": "https://wiremagic.ai/gallery/sqlite/diagram.png",
+            "dateCreated": "2026-11-20",
+            "isBasedOn": "https://github.com/sqlite/sqlite/tree/77c6cc66ae7bae539113f795f9bb16e3d1be4bde",
+            "creator": {
+              "@type": "Organization",
+              "name": "WireMagic",
+              "url": "https://wiremagic.ai/"
+            },
+            "video": {
+              "@type": "VideoObject",
+              "name": "SQLite: how one SQL statement runs: the page being drawn",
+              "description": "From sqlite3_prepare_v2 to bytes on disk: the compiler, the virtual machine and the storage engine underneath.",
+              "thumbnailUrl": "https://wiremagic.ai/gallery/sqlite/poster.jpg",
+              "contentUrl": "https://wiremagic.ai/gallery/sqlite/replay.mp4",
+              "uploadDate": "2026-11-20T00:00:00Z"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header data-open="false">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="WireMagic home">
+          <span class="brand-icon" aria-hidden="true"
+            ><img src="../../assets/wiremagic-mark.svg" alt=""
+          /></span>
+          <span class="brand-word">WireMagic</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
+          <a href="../../">Home</a>
+          <a href="../" aria-current="page">Gallery</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../help/">Help</a>
+          <a href="../../about/">About</a>
+          <a href="../../account/">Account</a>
+        </nav>
+        <div class="header-actions">
+          <details class="language-menu">
+            <summary aria-label="Language"><svg class="language-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></svg><span>English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3"/></svg></summary>
+            <nav class="language-options" aria-label="Language">
+              <p>Language homepages</p>
+              <a href="/" lang="en" hreflang="en">English</a>
+              <a href="/zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+              <a href="/zh-TW/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+              <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+              <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+              <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+              <a href="/es/" lang="es" hreflang="es">Español</a>
+              <a href="/pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+            </nav>
+          </details>
+          <a
+            class="button button-primary button-small header-cta"
+            href="../../download/"
+            data-purchase-cta
+            data-purchase-href="../../download/"
+            data-purchase-label="Download"
+            data-early-access-href="../../download/"
+            data-early-access-label="Download"
+            >Download</a
+          >
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <article class="piece">
+        <header class="piece-head">
+          <nav class="piece-crumbs" aria-label="Breadcrumb"><a href="../">Gallery</a><span aria-hidden="true">/</span><span>SQLite</span></nav>
+          <h1>SQLite: how one SQL statement runs</h1>
+          <p class="piece-lead">From sqlite3_prepare_v2 to bytes on disk: the compiler, the virtual machine and the storage engine underneath.</p>
+          <dl class="piece-facts">
+            <div><dt>Source</dt><dd><a href="https://github.com/sqlite/sqlite/tree/77c6cc66ae7bae539113f795f9bb16e3d1be4bde" rel="noopener">sqlite/sqlite @ 77c6cc6</a></dd></div>
+            <div><dt>Checked</dt><dd><a href="#evidence">11 boxes, 12 arrows, 28 source lines</a></dd></div>
+            <div><dt>Drawn</dt><dd><time datetime="2026-11-20">20 November 2026</time>, by an AI agent</dd></div>
+          </dl>
+        </header>
+
+        <section class="piece-stage" aria-label="The diagram">
+          <figure class="piece-media">
+            <video controls muted playsinline preload="none" poster="./poster.jpg" width="1920" height="1080">
+              <source src="./replay.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Press play to watch the page being drawn. The video has no sound.</figcaption>
+          </figure>
+          <div class="piece-actions">
+            <a class="button button-primary" href="./sqlite-architecture.wiremagic" download>Download the WireMagic file</a>
+            <a class="button button-secondary" href="./diagram.png">Open the full image</a>
+          </div>
+        </section>
+
+        <section class="piece-body">
+          <h2>What it shows</h2>
+          <p>SQLite does not interpret SQL. It compiles each statement into a small program and then runs that program on a virtual machine. The diagram follows one statement through both halves, and then down to the file.</p>
+          <p><strong>Compiling.</strong> <code>sqlite3_prepare_v2</code> hands the SQL text to the tokenizer, which feeds tokens one at a time to a parser generated from <code>parse.y</code>. When the grammar rule for a whole statement completes, its action hands the finished parse tree straight to the code generator: <code>sqlite3Select</code> for a SELECT. The code generator appends instructions to a program, one <code>sqlite3VdbeAddOp</code> call at a time.</p>
+          <p><strong>Running.</strong> <code>sqlite3_step</code> runs that program in <code>sqlite3VdbeExec</code>, a single loop over instructions. The instructions that touch data open cursors on B-trees.</p>
+          <p><strong>Storing.</strong> The B-tree layer never touches a file. It asks the pager for pages by number. The pager owns the cache and the transaction, and reads or writes through an OS layer with one implementation per platform; on Unix a read ends in <code>pread</code>. In write-ahead-log mode, changed pages are appended to the log as frames instead of being written in place, and the log is itself a file written through the same OS layer.</p>
+        </section>
+
+        <section class="piece-evidence" id="evidence">
+          <h2>Where every box and arrow comes from</h2>
+          <p>
+            Before this drawing was accepted, a script looked up each box and each arrow in
+            <a href="https://github.com/sqlite/sqlite/tree/77c6cc66ae7bae539113f795f9bb16e3d1be4bde" rel="noopener">sqlite/sqlite at commit 77c6cc6</a>
+            (20 November 2026) and failed if one was missing. These are the lines it found.
+          </p>
+          <div class="table-scroll">
+            <table class="evidence">
+              <caption>Arrows</caption>
+              <thead><tr><th scope="col">From, to</th><th scope="col">Proof in the source</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Your application → SQL interface<span class="arrow-label">SQL</span></th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/sqlite.h.in#L4670" rel="noopener">src/sqlite.h.in:4670</a><span>the public call an application makes with its SQL text</span><code>int sqlite3_prepare_v2(</code></li></ul></td></tr>
+              <tr><th scope="row">SQL interface → Tokenizer<span class="arrow-label">prepare</span></th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/prepare.c#L814" rel="noopener">src/prepare.c:814</a><span>prepare hands the SQL text to the tokenizer</span><code>sqlite3RunParser(&amp;sParse, zSqlCopy);</code></li></ul></td></tr>
+              <tr><th scope="row">Tokenizer → Parser<span class="arrow-label">tokens</span></th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/tokenize.c#L713" rel="noopener">src/tokenize.c:713</a><span>each token is fed to the parser</span><code>sqlite3Parser(pEngine, tokenType, pParse-&gt;sLastToken);</code></li></ul></td></tr>
+              <tr><th scope="row">Parser → Code generator<span class="arrow-label">parse tree</span></th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/parse.y#L525" rel="noopener">src/parse.y:525</a><span>a finished SELECT is passed to the code generator</span><code>sqlite3Select(pParse, X, &amp;dest);</code></li></ul></td></tr>
+              <tr><th scope="row">Code generator → Virtual machine<span class="arrow-label">bytecode</span></th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/select.c#L766" rel="noopener">src/select.c:766</a><span>the generator appends instructions to the program</span><code>sqlite3VdbeAddOp3(v, OP_MakeRecord, regBase+nOBSat, nBase-nOBSat, regOut);</code></li><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/vdbeaux.c#L274" rel="noopener">src/vdbeaux.c:274</a><span>adds one instruction to a virtual machine program</span><code>int sqlite3VdbeAddOp3(Vdbe *p, int op, int p1, int p2, int p3){</code></li></ul></td></tr>
+              <tr><th scope="row">SQL interface → Virtual machine<span class="arrow-label">step</span></th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/vdbeapi.c#L940" rel="noopener">src/vdbeapi.c:940</a><span>stepping a statement runs the virtual machine</span><code>rc = sqlite3VdbeExec(p);</code></li></ul></td></tr>
+              <tr><th scope="row">Virtual machine → B-tree<span class="arrow-label">cursors</span></th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/vdbe.c#L4612" rel="noopener">src/vdbe.c:4612</a><span>the OpenRead and OpenWrite instructions open a B-tree cursor</span><code>rc = sqlite3BtreeCursor(pX, p2, wrFlag, pKeyInfo, pCur-&gt;uc.pCursor);</code></li></ul></td></tr>
+              <tr><th scope="row">B-tree → Pager<span class="arrow-label">pages</span></th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/btree.c#L2376" rel="noopener">src/btree.c:2376</a><span>the B-tree asks the pager for a page</span><code>rc = sqlite3PagerGet(pBt-&gt;pPager, pgno, (DbPage**)&amp;pDbPage, flags);</code></li></ul></td></tr>
+              <tr><th scope="row">Pager → OS interface<span class="arrow-label">read / write</span></th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/pager.c#L3102" rel="noopener">src/pager.c:3102</a><span>a page missing from the cache is read from the file</span><code>rc = sqlite3OsRead(pPager-&gt;fd, pPg-&gt;pData, pPager-&gt;pageSize, iOffset);</code></li><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/pager.c#L4542" rel="noopener">src/pager.c:4542</a><span>changed pages are written back</span><code>rc = sqlite3OsWrite(pPager-&gt;fd, pData, pPager-&gt;pageSize, offset);</code></li></ul></td></tr>
+              <tr><th scope="row">OS interface → Database file</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/os.c#L90" rel="noopener">src/os.c:90</a><span>the call is passed to the implementation for this operating system</span><code>return id-&gt;pMethods-&gt;xRead(id, pBuf, amt, offset);</code></li><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/os_unix.c#L3474" rel="noopener">src/os_unix.c:3474</a><span>which reads the bytes with pread()</span><code>got = osPread(id-&gt;h, pBuf, cnt, offset);</code></li></ul></td></tr>
+              <tr><th scope="row">Pager → Write-ahead log<span class="arrow-label">frames</span></th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/pager.c#L3280" rel="noopener">src/pager.c:3280</a><span>in WAL mode, changed pages go to the log instead</span><code>rc = sqlite3WalFrames(pPager-&gt;pWal,</code></li></ul></td></tr>
+              <tr><th scope="row">Write-ahead log → OS interface</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/wal.c#L4048" rel="noopener">src/wal.c:4048</a><span>the log is itself a file written through the OS interface</span><code>rc = sqlite3OsWrite(p-&gt;pFd, pContent, iFirstAmt, iOffset);</code></li></ul></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table class="evidence">
+              <caption>Boxes</caption>
+              <thead><tr><th scope="col">Box</th><th scope="col">Proof in the source</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Your application</th><td><p class="outside">Your own program: it is not part of SQLite&#39;s source.</p></td></tr>
+              <tr><th scope="row">SQL interface</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/prepare.c#L972" rel="noopener">src/prepare.c:972</a><span>compiles SQL text into a prepared statement</span><code>int sqlite3_prepare_v2(</code></li><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/vdbeapi.c#L990" rel="noopener">src/vdbeapi.c:990</a><span>runs a prepared statement</span><code>int sqlite3_step(sqlite3_stmt *pStmt){</code></li></ul></td></tr>
+              <tr><th scope="row">Tokenizer</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/tokenize.c#L273" rel="noopener">src/tokenize.c:273</a><span>returns the next token of the SQL text</span><code>i64 sqlite3GetToken(const unsigned char *z, int *tokenType){</code></li></ul></td></tr>
+              <tr><th scope="row">Parser</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/parse.y#L59" rel="noopener">src/parse.y:59</a><span>the grammar the parser is generated from</span><code>%name sqlite3Parser</code></li></ul></td></tr>
+              <tr><th scope="row">Code generator</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/select.c#L7988" rel="noopener">src/select.c:7988</a><span>generates the program for a SELECT</span><code>int sqlite3Select(</code></li><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/where.c#L7005" rel="noopener">src/where.c:7005</a><span>generates the loops for a WHERE clause</span><code>WhereInfo *sqlite3WhereBegin(</code></li><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/expr.c#L5252" rel="noopener">src/expr.c:5252</a><span>generates the code that evaluates an expression</span><code>int sqlite3ExprCodeTarget(Parse *pParse, Expr *pExpr, int target){</code></li></ul></td></tr>
+              <tr><th scope="row">Virtual machine</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/vdbe.c#L903" rel="noopener">src/vdbe.c:903</a><span>the loop that executes the bytecode program</span><code>int sqlite3VdbeExec(</code></li></ul></td></tr>
+              <tr><th scope="row">B-tree</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/btree.c#L2565" rel="noopener">src/btree.c:2565</a><span>opens a database file as a set of B-trees</span><code>int sqlite3BtreeOpen(</code></li></ul></td></tr>
+              <tr><th scope="row">Pager</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/pager.c#L4796" rel="noopener">src/pager.c:4796</a><span>the page cache with transactions and rollback</span><code>int sqlite3PagerOpen(</code></li></ul></td></tr>
+              <tr><th scope="row">OS interface</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/os_unix.c#L3512" rel="noopener">src/os_unix.c:3512</a><span>reads from a file on Unix systems</span><code>static int unixRead(</code></li><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/os_win.c#L1820" rel="noopener">src/os_win.c:1820</a><span>reads from a file on Windows</span><code>static int winRead(</code></li></ul></td></tr>
+              <tr><th scope="row">Database file</th><td><p class="outside">The database file on disk.</p></td></tr>
+              <tr><th scope="row">Write-ahead log</th><td><ul class="proofs"><li><a href="https://github.com/sqlite/sqlite/blob/77c6cc66ae7bae539113f795f9bb16e3d1be4bde/src/wal.c#L4376" rel="noopener">src/wal.c:4376</a><span>appends changed pages to the log as frames</span><code>int sqlite3WalFrames(</code></li></ul></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="piece-made">
+          <h2>How it was made</h2>
+          <p>
+            An AI agent read the project's source at the commit above and drew this page on a WireMagic canvas
+            through Agent Bridge, the same tools any agent gets when you connect it to the app. The result is an
+            ordinary WireMagic file: download it, open it, and move things around.
+          </p>
+          <p>
+            You can have your own agent do this for a codebase you know.
+            <a href="../../help/agent-bridge/">Connect it</a>, then ask it to draw the architecture of the repository.
+          </p>
+          <div class="hero-actions"><a class="button button-primary" href="../../download/" data-purchase-cta data-purchase-href="../../download/" data-purchase-label="Download for free" data-early-access-href="../../download/" data-early-access-label="Download for free">Download for free</a></div>
+        </section>
+
+        <nav class="piece-more" aria-label="More from the gallery">
+          <a href="../kubernetes/"><span>Previous</span>Kubernetes: from kubectl apply to a running container</a>
+          <a href="../redis/"><span>Next</span>Redis: what one SET command touches</a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h2 class="footer-title">WireMagic</h2>
+          <p>One canvas for you and your AI agent.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Product</h3>
+          <ul class="footer-links">
+            <li><a href="../../download/">Download</a></li>
+            <li><a href="../../pricing/">Pricing</a></li>
+            <li><a href="../../help/">Help</a></li>
+            <li><a href="../../changelog/">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="../../gallery/">Gallery</a></li>
+            <li><a href="../../ai-wireframe-tool/">AI wireframe tool</a></li>
+            <li>
+              <a href="../../balsamiq-desktop-replacement/"
+                >Balsamiq alternative</a
+              >
+            </li>
+            <li><a href="../../bmpr-import/">Open BMPR files</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="../../about/">About</a></li>
+            <li><a href="../../contact/">Contact</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="../../terms/">Terms</a></li>
+            <li><a href="../../refund/">Refund &amp; Cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Yibi AI LLC. All rights reserved.</p>
+        <div class="footer-social-group">
+          <a
+            class="footer-social"
+            href="https://www.youtube.com/@WireMagicAI"
+            rel="noopener"
+            aria-label="WireMagic on YouTube"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.49-5.7a3.02 3.02 0 0 0-2.12-2.13C18.53 3.67 12 3.67 12 3.67s-6.53 0-8.39.5A3.02 3.02 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a3.02 3.02 0 0 0 2.12 2.13c1.86.5 8.39.5 8.39.5s6.53 0 8.39-.5a3.02 3.02 0 0 0 2.12-2.13C23 15.85 23 12 23 12Zm-13.2 3.27V8.73L15.8 12l-6 3.27Z"/></svg></a
+          >
+          <a
+            class="footer-social footer-social--x"
+            href="https://x.com/WireMagic_AI"
+            rel="noopener"
+            aria-label="WireMagic on X"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site-language.js?v=20261013b"></script>
+    <script src="../../assets/site-config.js"></script>
+    <script src="../../assets/analytics.js?v=20261120a"></script>
+    <script src="../../assets/purchase-pricing.js"></script>
+    <script src="../../assets/site.js?v=20261013m"></script>
+  </body>
+</html>

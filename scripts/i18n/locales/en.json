@@ -1,0 +1,319 @@
+{
+  "common": {
+    "home": "Home",
+    "gallery": "Gallery",
+    "download": "Download",
+    "free": "Download for free",
+    "about": "About",
+    "ai": "AI wireframing",
+    "bmpr": "Open BMPR files",
+    "pricing": "Pricing",
+    "help": "Help",
+    "account": "Account",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "refund": "Refund & cancellation",
+    "changelog": "Changelog",
+    "english": "English",
+    "language": "Language",
+    "languageHomes": "Language homepages",
+    "navigation": "Primary navigation",
+    "menu": "Open navigation",
+    "skip": "Skip to content",
+    "product": "Product",
+    "resources": "Resources",
+    "company": "Company",
+    "footer": "One canvas for you and your AI agent.",
+    "rights": "All rights reserved.",
+    "plans": "Pricing",
+    "data": "How AI uses your data (English)",
+    "support": "Have a question? Get in touch.",
+    "demo": "22-second app walkthrough · English interface",
+    "transcript": "Read the transcript (English)",
+    "screenshot": "An editable wireframe in WireMagic.",
+    "art": "Illustration of a rough sketch becoming a structured wireframe.",
+    "local": "Keep your projects on your own computer. Open, edit and back them up whenever you need.",
+    "alternative": "Balsamiq alternative",
+    "youtube": "WireMagic on YouTube",
+    "x": "WireMagic on X"
+  },
+  "home": {
+    "evidence": "See the three-page migration example",
+    "closeTitle": "Your next idea starts here.",
+    "closeIntro": "Download WireMagic and put your next idea on the canvas.",
+    "closePlans": "Find your plan"
+  },
+  "ai": {
+    "title": "Editable AI wireframes for desktop — WireMagic",
+    "description": "Describe a screen and get editable wireframe controls in WireMagic. Review the draft and refine it by hand or with AI.",
+    "heading": "A first draft from AI. The next decision is yours.",
+    "intro": "Describe a screen and get a wireframe you can edit right on the canvas.",
+    "steps": [
+      [
+        "Start with a specific screen",
+        "Start with a sign-in screen, a dashboard or a new flow. Describe what you have in mind."
+      ],
+      [
+        "Edit the actual controls",
+        "Move controls, change labels and adjust the layout, just as if you drew it yourself."
+      ],
+      [
+        "Try the next version",
+        "Ask AI for a revision or make it yourself. Every change can be undone."
+      ]
+    ],
+    "detailsTitle": "Keep working your way",
+    "details": "Sketch by hand, revise with AI and share with your team. Keep the idea and its changes on one canvas.",
+    "bridge": "Connect your preferred AI agent to help work on the sketch, too.",
+    "bridgeLink": "Agent Bridge guide (English)"
+  },
+  "bmpr": {
+    "title": "Open and convert BMPR files — WireMagic",
+    "description": "Bring Balsamiq BMPR projects into WireMagic and keep drawing on macOS and Windows. Explore a real migration example and try the original files yourself.",
+    "heading": "Bring your old wireframes into your next project.",
+    "intro": "Bring your Balsamiq projects along. Refine screens and add new ideas without starting over. Your original files stay intact.",
+    "steps": [
+      [
+        "Open the BMPR file",
+        "Bring an existing Balsamiq project into WireMagic."
+      ],
+      [
+        "Check the result",
+        "Explore the pages on the canvas. The import report shows what came across."
+      ],
+      [
+        "Keep the idea moving",
+        "It is already an editable project. Save it as a .wiremagic file, then keep editing controls and adding pages."
+      ]
+    ],
+    "exampleTitle": "A migration you can inspect",
+    "example": "This account-settings example contains three pages: profile, team members and notifications. Download the original BMPR and the converted project to compare them yourself.",
+    "original": "Original BMPR file",
+    "converted": "Converted WireMagic project",
+    "image": "Team members page from the three-page BMPR example, after import into WireMagic.",
+    "limitsTitle": "Try it with your own project",
+    "limits": "Download WireMagic and open your BMPR file. The import guide covers the steps and compatibility details.",
+    "guide": "Read the import guide (English)",
+    "proof": "Test project · September 20, 2026 · macOS · Balsamiq 4.8.6 → WireMagic 1.0.2."
+  },
+  "about": {
+    "title": "About WireMagic — Yibi AI LLC",
+    "description": "WireMagic is a local-first desktop wireframing tool made by Yibi AI LLC for people turning product ideas into clear, editable sketches.",
+    "heading": "A practical tool for thinking on the page.",
+    "intro": "We’re Yibi AI LLC, the independent team behind WireMagic.",
+    "sections": [
+      [
+        "Make ideas easier to discuss",
+        "Put the screen on the page so your team has something clear to discuss."
+      ],
+      [
+        "Respect the work you already have",
+        "Keep projects on your own computer and bring your Balsamiq work along."
+      ],
+      [
+        "Use AI where it helps",
+        "Let AI help with drafts and revisions. You decide what the screen becomes."
+      ]
+    ],
+    "contactTitle": "Talk to us"
+  },
+  "download": {
+    "title": "Download WireMagic for macOS and Windows",
+    "description": "Download WireMagic for macOS and Windows. Start wireframing for free and put your product ideas on the canvas.",
+    "heading": "Download WireMagic. Start sketching.",
+    "intro": "Free to start, on macOS and Windows.",
+    "release": "Stable release",
+    "version": "Version",
+    "macRequirement": "macOS 12 or later",
+    "winRequirement": "Windows 10 or later",
+    "apple": "For Macs with an Apple M-series chip",
+    "intel": "For Macs with an Intel processor",
+    "windows": "For 64-bit Windows PCs",
+    "recommended": "Recommended for this device",
+    "upgradeTitle": "Updating an older Mac version?",
+    "upgrade": "Mac 1.0 / 1.0.1 users: save your work, quit WireMagic, then replace the app with the download above. Your projects and settings are kept.",
+    "installTitle": "Install, then start sketching",
+    "install": "On Mac, open the DMG and drag WireMagic to Applications. On Windows, run the installer and follow the prompts.",
+    "chooseTitle": "Which Mac build do I need?",
+    "choose": "Open the Apple menu and choose About This Mac. An Apple M-series chip needs the Apple silicon build; an Intel processor needs the Intel build.",
+    "signedTitle": "Signed installers",
+    "signed": "Signed by Yibi AI LLC. Notarized by Apple on macOS; Authenticode-signed on Windows.",
+    "eyebrow": "WireMagic for desktop",
+    "assurancesLabel": "Download assurances",
+    "trustSigned": "Signed installers for Mac & Windows",
+    "trustFree": "Free plan, no card required",
+    "trustLocal": "Local project files",
+    "whatsNew": "What’s new",
+    "afterDownload": "After the download",
+    "installStepTitle": "Install WireMagic",
+    "startStepTitle": "Start with your own idea",
+    "startStep": "Open the app, create a project, and start sketching your idea.",
+    "guides": "Explore the getting-started guides"
+  },
+  "marketing": {
+    "exploreAi": "Explore AI wireframing",
+    "dataLink": "How your data is used",
+    "aiLabel": "AI wireframing, on your canvas",
+    "how": "How it works",
+    "aiHowTitle": "From a sentence to an editable screen.",
+    "aiHowIntro": "Start with a draft, work through the details and try the next version.",
+    "aiFeatures": [
+      [
+        "Drafts live in your files",
+        "Keep projects on your computer, ready for the next edit."
+      ],
+      [
+        "Works with AI agents",
+        "Connect your preferred AI agent to work on the sketch, too."
+      ],
+      [
+        "From draft to handoff",
+        "Share a preview link for feedback, or export PNG and PDF for your next discussion."
+      ]
+    ],
+    "bridgeLink": "Explore the bridge",
+    "compareLabel": "Compare approaches",
+    "compareTitle": "AI image mockups vs. editable wireframes.",
+    "compareHeaders": [
+      "What you need",
+      "Image-based AI mockups",
+      "WireMagic"
+    ],
+    "compareRows": [
+      [
+        "Output",
+        "A static picture of a screen.",
+        "Native, editable wireframe controls."
+      ],
+      [
+        "Revisions",
+        "Regenerate or edit the image.",
+        "Edit directly or ask AI to change one part."
+      ],
+      [
+        "Files",
+        "An image file or hosted gallery.",
+        "Local .wiremagic projects on your disk."
+      ],
+      [
+        "Handoff",
+        "A screenshot.",
+        "Editable projects, preview links, PNG and PDF."
+      ]
+    ],
+    "faqLabel": "FAQ",
+    "aiFaqTitle": "Questions about AI wireframing.",
+    "aiFaq": [
+      [
+        "Is the output really editable?",
+        "Yes. Buttons, inputs, tables and navigation arrive as native controls, ready to edit."
+      ],
+      [
+        "Where can I learn more?",
+        "Read the AI guide to get started, or compare plans to find what fits."
+      ],
+      [
+        "Can AI revise existing screens?",
+        "Yes. Ask for a revision or edit the screen yourself. Every change can be undone."
+      ],
+      [
+        "Do I have to use AI?",
+        "No. Draw by hand and import BMPR projects. AI is there when you want help with a first draft."
+      ]
+    ],
+    "guideLink": "Read the guide",
+    "next": "Get started",
+    "aboutSections": [
+      [
+        "What we are building",
+        "A focused desktop canvas for product ideas. Sketch screens, discuss details and move the work forward.",
+        "Draw by hand, start with AI or bring your Balsamiq projects along."
+      ],
+      [
+        "What we believe",
+        "A clear sketch gives your team a shared starting point.",
+        "AI can help with drafts and revisions. You decide what the screen becomes."
+      ],
+      [
+        "Why desktop wireframing",
+        "Keep projects on your own computer. Open, edit and back them up whenever you need."
+      ]
+    ],
+    "getTitle": "Get WireMagic",
+    "getIntro": "Download WireMagic for macOS or Windows.",
+    "bmprKicker": "Your Balsamiq projects have more to give. Bring them with you.",
+    "onPage": "On this page",
+    "jump": [
+      "How import works",
+      "Compare a real project",
+      "Download the sample files",
+      "Read the import report"
+    ],
+    "bmprHowTitle": "From BMPR to an editable project in three steps.",
+    "exampleLabel": "A real file, from preview to the next edit",
+    "migrationVideo": "BMPR migration walkthrough",
+    "captureNote": "Actual captures from Balsamiq 4.8.6 and WireMagic 1.0.2, arranged as a step-by-step walkthrough. In 1.0.2 converting needed a paid plan; it is free now.",
+    "comparisonTitle": "The original beside the unedited import",
+    "comparisonNote": "Direct exports from both apps. The cropped views omit only empty lower canvas; open an image to inspect the full export.",
+    "compareImages": "Compare before and after",
+    "samplePages": [
+      [
+        "Team members",
+        "Six member rows with roles, activity and account navigation."
+      ],
+      [
+        "User profile",
+        "Profile fields, language and date settings, and a timezone toggle."
+      ],
+      [
+        "Notifications",
+        "Seven notification settings with toggles and descriptive labels."
+      ]
+    ],
+    "originalLabel": "Original",
+    "importedLabel": "As imported",
+    "nextEditTitle": "Then make the next edit.",
+    "nextEdit": "We changed the team heading and description in a separate copy, saved it and reopened it. All three pages and both edits remained.",
+    "filesTitle": "Open the same files",
+    "editedFile": "Edited and reopened project",
+    "fileNotes": [
+      "Open it in WireMagic.",
+      "The unedited import shown above.",
+      "A separate copy with the two text changes."
+    ],
+    "testNotes": "Test notes and compatibility",
+    "reportTitle": "See what came across.",
+    "reportIntro": "Pages, controls and resources, in one clear report.",
+    "safetyLabel": "Safety and privacy",
+    "safetyTitle": "Your BMPR file stays yours.",
+    "safety": [
+      "Processed locally on your computer; never uploaded.",
+      "Your original BMPR stays intact. Continue in a separate .wiremagic project.",
+      "No Balsamiq installation or account required."
+    ],
+    "bmprFaqTitle": "Opening BMPR files, answered.",
+    "bmprFaq": [
+      [
+        "Does WireMagic change my original file?",
+        "No. Conversion creates a separate .wiremagic project and leaves your original intact."
+      ],
+      [
+        "How do I get started?",
+        "Download WireMagic and open your BMPR file. The import guide covers steps and compatibility."
+      ],
+      [
+        "Are Symbols and Alternate versions imported?",
+        "Yes. They come across with your project. The import report shows the result."
+      ],
+      [
+        "Do I need Balsamiq installed?",
+        "No. WireMagic reads BMPR directly on macOS and Windows. WireMagic is an independent product of Yibi AI LLC; Balsamiq is a trademark of its owner."
+      ]
+    ],
+    "bmprClose": "Download WireMagic and see your own project on the canvas.",
+    "beliefLead": "Think it through before you build.",
+    "proofDate": "September 20, 2026",
+    "fullImage": "Open full image: {page}"
+  }
+}

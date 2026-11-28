@@ -3,6 +3,7 @@
  * @module website/scripts
  */
 
+import { LOCALES, TRANSLATED_ROUTES, pagePath } from "./i18n/manifest.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -12,6 +13,7 @@ import vm from "node:vm";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = await readFile(resolve(ROOT, "assets/analytics.js"), "utf8");
+const SITEMAP = await readFile(resolve(ROOT, "sitemap.xml"), "utf8");
 const API_KEY = "0123456789abcdef0123456789abcdef";
 const SITE_RELEASE = "a".repeat(40);
 const ACCOUNT_A = "acct_11111111-1111-4111-8111-111111111111";
@@ -24,6 +26,115 @@ test("disabled local analytics neither loads the SDK nor accepts events", () => 
   assert.equal(harness.window.WireMagicAnalytics.track("website.page_viewed", {
     pageSurface: "home"
   }), false);
+});
+
+test("Production Google Ads measurement stays off for direct visits", () => {
+  const harness = createHarness(
+    {
+      analyticsEnabled: false,
+      amplitudeApiKey: "",
+      googleAdsEnabled: true,
+      googleAdsConversionId: "AW-18371310833",
+      googleAdsDownloadLabel: "IeHMCNiTjt4cEPHpj7hE"
+    }
+  );
+
+  assert.equal(harness.scripts.length, 0);
+  assert.equal(harness.window.WireMagicAnalytics.reportInstallerDownloadConversion(), false);
+});
+
+test("Production Google Ads measurement loads for an attributed session and reports installer clicks", () => {
+  const harness = createHarness(
+    {
+      analyticsEnabled: false,
+      amplitudeApiKey: "",
+      googleAdsEnabled: true,
+      googleAdsConversionId: "AW-18371310833",
+      googleAdsDownloadLabel: "IeHMCNiTjt4cEPHpj7hE"
+    },
+    { href: "https://wiremagic.ai/?gclid=raw-secret" }
+  );
+
+  assert.equal(harness.scripts.length, 1);
+  assert.equal(
+    harness.scripts[0].src,
+    "https://www.googletagmanager.com/gtag/js?id=AW-18371310833"
+  );
+  assert.equal(harness.scripts[0].dataset.wiremagicGoogleAds, "true");
+  assert.equal(harness.window.dataLayer.length, 2);
+  assert.deepEqual(JSON.parse(JSON.stringify(Array.from(harness.window.dataLayer[1]))), [
+    "config",
+    "AW-18371310833",
+    { allow_enhanced_conversions: false }
+  ]);
+
+  assert.equal(harness.window.WireMagicAnalytics.reportInstallerDownloadConversion(), true);
+  assert.equal(harness.window.dataLayer.length, 3);
+  const conversion = Array.from(harness.window.dataLayer[2]);
+  assert.equal(conversion[0], "event");
+  assert.equal(conversion[1], "conversion");
+  assert.equal(
+    conversion[2].send_to,
+    "AW-18371310833/IeHMCNiTjt4cEPHpj7hE"
+  );
+  assert.deepEqual(Object.keys(conversion[2]), ["send_to"]);
+  assert.equal(
+    harness.sessionStorage.getItem("wiremagic.googleAdsAttributedSession.v1"),
+    "true"
+  );
+  assert.doesNotMatch(
+    JSON.stringify(harness.sessionStorage.entries()),
+    /raw-secret/u
+  );
+});
+
+test("Google CPC UTM and the fixed session marker preserve attribution across pages", () => {
+  const config = {
+    analyticsEnabled: false,
+    amplitudeApiKey: "",
+    googleAdsEnabled: true,
+    googleAdsConversionId: "AW-18371310833",
+    googleAdsDownloadLabel: "IeHMCNiTjt4cEPHpj7hE"
+  };
+  const entry = createHarness(config, {
+    href: "https://wiremagic.ai/balsamiq-desktop-replacement/?utm_source=Google&utm_medium=CPC"
+  });
+  assert.equal(entry.scripts.length, 1);
+
+  const followup = createHarness(config, {
+    href: "https://wiremagic.ai/download/",
+    sessionEntries: [["wiremagic.googleAdsAttributedSession.v1", "true"]]
+  });
+  assert.equal(followup.scripts.length, 1);
+  assert.equal(followup.window.WireMagicAnalytics.reportInstallerDownloadConversion(), true);
+
+  const unrelated = createHarness(config, {
+    href: "https://wiremagic.ai/?utm_source=newsletter&utm_medium=email"
+  });
+  assert.equal(unrelated.scripts.length, 0);
+});
+
+test("Google Ads measurement stays off outside Production and with incomplete config", () => {
+  for (const config of [
+    {
+      environment: "staging",
+      googleAdsEnabled: true,
+      googleAdsConversionId: "AW-18371310833",
+      googleAdsDownloadLabel: "IeHMCNiTjt4cEPHpj7hE"
+    },
+    {
+      googleAdsEnabled: true,
+      googleAdsConversionId: "AW-18371310833",
+      googleAdsDownloadLabel: ""
+    }
+  ]) {
+    const harness = createHarness({ analyticsEnabled: false, amplitudeApiKey: "", ...config });
+    assert.equal(harness.scripts.length, 0);
+    assert.equal(
+      harness.window.WireMagicAnalytics.reportInstallerDownloadConversion(),
+      false
+    );
+  }
 });
 
 test("EU SDK initializes once with SRI, no autocapture, and bounded attribution", () => {
@@ -102,6 +213,74 @@ test("registry rebuilds known events and rejects unknown or incomplete events", 
   assert.equal("arbitrary" in event.properties, false);
 });
 
+test("every sitemap landing page retains its bounded surface through page and CTA delivery", () => {
+  const urls = [...SITEMAP.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => match[1]);
+  assert.ok(urls.length > 0, "the sitemap must contain public landing pages");
+  const surfaces = new Set();
+
+  for (const url of urls) {
+    const harness = createReadyHarness({ href: `${url}?email=private@example.com#private-section` });
+    const api = harness.window.WireMagicAnalytics;
+    const surface = api.currentPageSurface();
+    assert.notEqual(surface, "not_found", `${url} must not be reported as a missing page`);
+    assert.match(surface, /^[a-z][a-z0-9_]*$/u);
+    const localized = LOCALES.filter(l => l.code !== "en").find(l => new URL(url).pathname.startsWith(`/${l.code}/`));
+    if (localized) {
+      const route = new URL(url).pathname.slice(localized.code.length + 2).replace(/\/$/, "");
+      assert.ok(TRANSLATED_ROUTES.includes(route));
+      assert.equal(surface, api.surfaceForUrl(pagePath("en", route)), "translations retain the original surface");
+    } else {
+      assert.equal(surfaces.has(surface), false, `${url} must have its own reporting surface`);
+      surfaces.add(surface);
+    }
+
+    const path = new URL(url).pathname;
+    assert.equal(api.surfaceForUrl(url), surface);
+    assert.equal(api.surfaceForUrl(`${path}?email=private@example.com#private-section`), surface);
+    if (path !== "/") {
+      assert.equal(api.surfaceForUrl(path.slice(0, -1)), surface);
+    }
+
+    const pageView = harness.sdk.tracks[0];
+    assert.equal(pageView.eventName, "website.page_viewed");
+    assert.equal(pageView.properties.pageSurface, surface);
+    assert.equal(api.track("website.cta_clicked", {
+      sourceSurface: surface,
+      targetSurface: api.surfaceForUrl("/download/"),
+      ctaAction: "download",
+      purchaseEnabled: true
+    }), true);
+    assert.equal(harness.sdk.tracks.length, 2);
+    const cta = harness.sdk.tracks[1];
+    assert.equal(cta.eventName, "website.cta_clicked");
+    assert.equal(cta.properties.sourceSurface, surface);
+    assert.equal(cta.properties.targetSurface, "download");
+    assert.doesNotMatch(JSON.stringify(harness.sdk.tracks), /private|example\.com|https:\/\//u);
+  }
+});
+
+test("missing pages and unrecognized targets keep bounded labels without exposing paths", () => {
+  const harness = createReadyHarness({
+    href: "https://wiremagic.ai/private-document-missing/?email=private@example.com"
+  });
+  const api = harness.window.WireMagicAnalytics;
+  assert.equal(api.currentPageSurface(), "not_found");
+  assert.equal(harness.sdk.tracks[0].properties.pageSurface, "not_found");
+  for (const target of [
+    "/404.html",
+    "/private-document-missing/",
+    "https://external.example/ai-wireframe-tool/",
+    "http://[invalid"
+  ]) {
+    assert.equal(api.surfaceForUrl(target), "not_found");
+  }
+  assert.equal(api.track("website.page_viewed", {
+    pageSurface: "/private-document-missing/"
+  }), false);
+  assert.equal(harness.sdk.tracks.length, 1);
+  assert.doesNotMatch(JSON.stringify(harness.sdk.tracks), /private|example\.com/u);
+});
+
 test("registry enforces conditional event semantics", () => {
   const harness = createReadyHarness();
   const api = harness.window.WireMagicAnalytics;
@@ -147,6 +326,35 @@ test("registry enforces conditional event semantics", () => {
     }),
     true
   );
+  assert.equal(
+    api.track("website.purchase_quote_viewed", {
+      plan: "plus", billingInterval: "monthly", offer: "plus_intro",
+      purchaseEntrySurface: "desktop_handoff",
+      email: "private@example.com", handoffToken: "wm_handoff_private"
+    }), true
+  );
+  assert.equal(harness.sdk.tracks.at(-1).eventName, "website.purchase_quote_viewed");
+  assert.equal(harness.sdk.tracks.at(-1).properties.purchaseEntrySurface, "desktop_handoff");
+  assert.doesNotMatch(JSON.stringify(harness.sdk.tracks.at(-1)), /private@example|wm_handoff_private/u);
+  assert.equal(api.track("website.purchase_quote_viewed", {
+    plan: "plus", billingInterval: "annual", offer: "plus_intro",
+    purchaseEntrySurface: "pricing"
+  }), false);
+  assert.equal(api.track("website.purchase_quote_viewed", {
+    plan: "plus", billingInterval: "monthly", billingKind: "classic_addon", offer: "plus_intro",
+    purchaseEntrySurface: "pricing"
+  }), false);
+  assert.equal(api.track("website.purchase_quote_viewed", {
+    plan: "plus", billingInterval: "monthly", billingKind: "classic_addon", offer: "standard",
+    purchaseEntrySurface: "pricing"
+  }), true);
+  assert.equal(api.track("website.purchase_submit_clicked", {
+    plan: "classic", offer: "classic_launch"
+  }), true);
+  assert.equal(api.track("website.purchase_flow_failed", {
+    failureStage: "checkout_abandon", failureCategory: "provider",
+    plan: "plus", billingInterval: "monthly", offer: "plus_intro"
+  }), true);
   assert.equal(
     api.track("website.account_action_completed", {
       accountAction: "billing_portal",
@@ -309,8 +517,8 @@ test("expired identity resets before the first page event while transient storag
   });
 });
 
-function createReadyHarness() {
-  const harness = createHarness({ analyticsEnabled: true, amplitudeApiKey: API_KEY });
+function createReadyHarness(options = {}) {
+  const harness = createHarness({ analyticsEnabled: true, amplitudeApiKey: API_KEY }, options);
   const sdk = createAmplitudeSdk();
   harness.window.amplitude = sdk.api;
   harness.scripts[0].dispatch("load");
@@ -367,6 +575,7 @@ function createHarness(config, options = {}) {
     Set,
     URL,
     URLSearchParams,
+    encodeURIComponent,
     document,
     window
   });
@@ -428,6 +637,9 @@ function createAmplitudeSdk(initialUserId = "") {
 function createStorage(entries = []) {
   const values = new Map(entries);
   return {
+    entries() {
+      return [...values.entries()];
+    },
     getItem(key) {
       return values.get(key) ?? null;
     },

@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-// Single source of truth for the shared site footer.
+/**
+ * @file sync-footers — Synchronize English and localized public footers.
+ * @module website/scripts
+ */
 //
 // The site intentionally has no build step, so every page carries its own
 // copy of the footer markup. This script keeps those copies identical:
@@ -10,6 +13,9 @@
 // Edit the template below, run the script, and every page is updated with
 // depth-appropriate relative links.
 
+import { localizedPage } from "./i18n/manifest.mjs";
+import { localizedFooter } from "./i18n/render.mjs";
+
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,15 +24,12 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const EXCLUDED_DIRS = new Set([".site-dist", "node_modules", ".git", ".wrangler"]);
 const FOOTER_PATTERN = /<footer class="site-footer">[\s\S]*?<\/footer>/;
 
-function buildFooter(p) {
+export function buildFooter(p) {
   return `<footer class="site-footer">
       <div class="container footer-grid">
         <div>
           <h2 class="footer-title">WireMagic</h2>
-          <p>
-            AI-assisted desktop wireframing for product makers &mdash; solo or
-            on a team.
-          </p>
+          <p>One canvas for you and your AI agent.</p>
         </div>
         <div>
           <h3 class="footer-title">Product</h3>
@@ -40,6 +43,7 @@ function buildFooter(p) {
         <div>
           <h3 class="footer-title">Resources</h3>
           <ul class="footer-links">
+            <li><a href="${p}gallery/">Gallery</a></li>
             <li><a href="${p}ai-wireframe-tool/">AI wireframe tool</a></li>
             <li>
               <a href="${p}balsamiq-desktop-replacement/"
@@ -93,6 +97,7 @@ function collectPages(dir, pages = []) {
   return pages;
 }
 
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
 const checkMode = process.argv.includes("--check");
 const drifted = [];
 const skipped = [];
@@ -106,7 +111,8 @@ for (const page of collectPages(ROOT).sort()) {
   }
   const depth = rel.split(sep).length - 1;
   const prefix = depth === 0 ? "./" : "../".repeat(depth);
-  const expected = buildFooter(prefix);
+  const localized = localizedPage(dirname(rel).split(sep).join("/"));
+  const expected = localized ? localizedFooter(localized.code) : buildFooter(prefix);
   const updated = html.replace(FOOTER_PATTERN, expected);
   if (updated !== html) {
     drifted.push(rel);
@@ -132,4 +138,6 @@ if (checkMode) {
 }
 if (skipped.length > 0) {
   console.log(`Pages without a site footer (skipped): ${skipped.join(", ")}`);
+}
+
 }

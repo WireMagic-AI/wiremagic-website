@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redis: what one SET command touches · WireMagic gallery</title>
+    <meta name="description" content="An architecture diagram of Redis drawn by an AI agent from the source code. Every box is a source file and every arrow is a call, checked against a pinned commit." />
+    <meta name="author" content="Yibi AI LLC" />
+    <link rel="canonical" href="https://wiremagic.ai/gallery/redis/" />
+    <link rel="icon" href="../../assets/search-favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="../../assets/search-favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="WireMagic" />
+    <meta property="og:title" content="Redis: what one SET command touches · WireMagic gallery" />
+    <meta property="og:description" content="An architecture diagram of Redis drawn by an AI agent from the source code. Every box is a source file and every arrow is a call, checked against a pinned commit." />
+    <meta property="og:image" content="https://wiremagic.ai/gallery/redis/poster.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@WireMagic_AI" />
+    <meta name="twitter:image" content="https://wiremagic.ai/gallery/redis/poster.jpg" />
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261120a" />
+    <link rel="stylesheet" href="../../assets/brand-refresh.css?v=20261124a" />
+    <link rel="stylesheet" href="../../assets/gallery.css?v=20261120a" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://wiremagic.ai/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Gallery",
+                "item": "https://wiremagic.ai/gallery/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Redis",
+                "item": "https://wiremagic.ai/gallery/redis/"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "https://wiremagic.ai/gallery/redis/#diagram",
+            "name": "Redis: what one SET command touches",
+            "description": "An architecture diagram of Redis drawn by an AI agent from the source code. Every box is a source file and every arrow is a call, checked against a pinned commit.",
+            "url": "https://wiremagic.ai/gallery/redis/",
+            "image": "https://wiremagic.ai/gallery/redis/diagram.png",
+            "dateCreated": "2026-11-20",
+            "isBasedOn": "https://github.com/redis/redis/tree/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2",
+            "creator": {
+              "@type": "Organization",
+              "name": "WireMagic",
+              "url": "https://wiremagic.ai/"
+            },
+            "video": {
+              "@type": "VideoObject",
+              "name": "Redis: what one SET command touches: the page being drawn",
+              "description": "One thread, one event loop: how a command gets in, does its work, and reaches the disk and the replicas afterwards.",
+              "thumbnailUrl": "https://wiremagic.ai/gallery/redis/poster.jpg",
+              "contentUrl": "https://wiremagic.ai/gallery/redis/replay.mp4",
+              "uploadDate": "2026-11-20T00:00:00Z"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header data-open="false">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="WireMagic home">
+          <span class="brand-icon" aria-hidden="true"
+            ><img src="../../assets/wiremagic-mark.svg" alt=""
+          /></span>
+          <span class="brand-word">WireMagic</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
+          <a href="../../">Home</a>
+          <a href="../" aria-current="page">Gallery</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../help/">Help</a>
+          <a href="../../about/">About</a>
+          <a href="../../account/">Account</a>
+        </nav>
+        <div class="header-actions">
+          <details class="language-menu">
+            <summary aria-label="Language"><svg class="language-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></svg><span>English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3"/></svg></summary>
+            <nav class="language-options" aria-label="Language">
+              <p>Language homepages</p>
+              <a href="/" lang="en" hreflang="en">English</a>
+              <a href="/zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+              <a href="/zh-TW/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+              <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+              <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+              <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+              <a href="/es/" lang="es" hreflang="es">Español</a>
+              <a href="/pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+            </nav>
+          </details>
+          <a
+            class="button button-primary button-small header-cta"
+            href="../../download/"
+            data-purchase-cta
+            data-purchase-href="../../download/"
+            data-purchase-label="Download"
+            data-early-access-href="../../download/"
+            data-early-access-label="Download"
+            >Download</a
+          >
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <article class="piece">
+        <header class="piece-head">
+          <nav class="piece-crumbs" aria-label="Breadcrumb"><a href="../">Gallery</a><span aria-hidden="true">/</span><span>Redis</span></nav>
+          <h1>Redis: what one SET command touches</h1>
+          <p class="piece-lead">One thread, one event loop: how a command gets in, does its work, and reaches the disk and the replicas afterwards.</p>
+          <dl class="piece-facts">
+            <div><dt>Source</dt><dd><a href="https://github.com/redis/redis/tree/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2" rel="noopener">redis/redis @ fd7710c</a></dd></div>
+            <div><dt>Checked</dt><dd><a href="#evidence">12 boxes, 14 arrows, 31 source lines</a></dd></div>
+            <div><dt>Drawn</dt><dd><time datetime="2026-11-20">20 November 2026</time>, by an AI agent</dd></div>
+          </dl>
+        </header>
+
+        <section class="piece-stage" aria-label="The diagram">
+          <figure class="piece-media">
+            <video controls muted playsinline preload="none" poster="./poster.jpg" width="1920" height="1080">
+              <source src="./replay.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Press play to watch the page being drawn. The video has no sound.</figcaption>
+          </figure>
+          <div class="piece-actions">
+            <a class="button button-primary" href="./redis-architecture.wiremagic" download>Download the WireMagic file</a>
+            <a class="button button-secondary" href="./diagram.png">Open the full image</a>
+          </div>
+        </section>
+
+        <section class="piece-body">
+          <h2>What it shows</h2>
+          <p>Redis runs commands on one thread. The diagram shows why that is enough: what a command does is short, and what is slow happens somewhere else.</p>
+          <p><strong>In.</strong> The event loop in <code>ae.c</code> waits until a socket is readable, then calls the handler registered for it. For a client connection that handler is <code>readQueryFromClient</code>, which reads the bytes and parses them into commands. A complete command goes to <code>processCommand</code> in <code>server.c</code>, which checks it and calls the command&#39;s own function: <code>setCommand</code> for SET.</p>
+          <p><strong>The work.</strong> SET stores the value in the keyspace with <code>setKeyByLink</code> and queues <code>+OK</code> with <code>addReply</code>. Nothing is written to the socket at that moment. The reply is queued on the client and written out later by <code>writeToClient</code>.</p>
+          <p><strong>After.</strong> A command that changed data is passed on to two places: the buffer of the append-only file and the stream that replicas read. Snapshots take another route. A periodic task decides one is due and forks. The child process writes <code>dump.rdb</code> from the memory it inherited at that instant, so the parent keeps serving.</p>
+        </section>
+
+        <section class="piece-evidence" id="evidence">
+          <h2>Where every box and arrow comes from</h2>
+          <p>
+            Before this drawing was accepted, a script looked up each box and each arrow in
+            <a href="https://github.com/redis/redis/tree/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2" rel="noopener">redis/redis at commit fd7710c</a>
+            (19 November 2026) and failed if one was missing. These are the lines it found.
+          </p>
+          <div class="table-scroll">
+            <table class="evidence">
+              <caption>Arrows</caption>
+              <thead><tr><th scope="col">From, to</th><th scope="col">Proof in the source</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Client → Event loop<span class="arrow-label">request</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/ae.c#L403" rel="noopener">src/ae.c:403</a><span>the loop waits until a socket has something to read</span><code>numevents = aeApiPoll(eventLoop, tvp);</code></li><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/ae.c#L440" rel="noopener">src/ae.c:440</a><span>then calls the handler registered for that socket</span><code>fe-&gt;rfileProc(eventLoop,fd,fe-&gt;clientData,mask);</code></li></ul></td></tr>
+              <tr><th scope="row">Event loop → Networking<span class="arrow-label">readable</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/socket.c#L288" rel="noopener">src/socket.c:288</a><span>a readable socket runs the connection&#39;s read handler</span><code>if (!callHandler(conn, conn-&gt;read_handler)) return;</code></li><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/networking.c#L137" rel="noopener">src/networking.c:137</a><span>which for a client connection is readQueryFromClient</span><code>connSetReadHandler(conn, readQueryFromClient);</code></li></ul></td></tr>
+              <tr><th scope="row">Networking → Server core<span class="arrow-label">command</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/networking.c#L4188" rel="noopener">src/networking.c:4188</a><span>the bytes read are parsed into commands</span><code>if (processInputBuffer(c) == C_ERR)</code></li><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/networking.c#L3691" rel="noopener">src/networking.c:3691</a><span>each complete command is handed to the server core</span><code>if (processCommand(c) == C_OK) {</code></li></ul></td></tr>
+              <tr><th scope="row">Server core → String commands<span class="arrow-label">call</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/server.c#L5137" rel="noopener">src/server.c:5137</a><span>a command that may run is executed</span><code>call(c,flags);</code></li><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/server.c#L4321" rel="noopener">src/server.c:4321</a><span>by calling the function of that command, here setCommand</span><code>c-&gt;cmd-&gt;proc(c);</code></li></ul></td></tr>
+              <tr><th scope="row">String commands → Keyspace<span class="arrow-label">set key</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/t_string.c#L183" rel="noopener">src/t_string.c:183</a><span>SET stores the value in the keyspace</span><code>setKeyByLink(c, c-&gt;db, key, valref, setkey_flags, &amp;link);</code></li></ul></td></tr>
+              <tr><th scope="row">String commands → Networking<span class="arrow-label">addReply</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/t_string.c#L219" rel="noopener">src/t_string.c:219</a><span>then queues the +OK reply for the client</span><code>addReply(c, ok_reply ? ok_reply : shared.ok);</code></li></ul></td></tr>
+              <tr><th scope="row">Networking → Client<span class="arrow-label">reply</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/networking.c#L2994" rel="noopener">src/networking.c:2994</a><span>queued replies are sent when the socket can take them</span><code>int ret = _writeToClientNonSlave(c, &amp;nwritten);</code></li><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/networking.c#L2868" rel="noopener">src/networking.c:2868</a><span>by writing them to the client&#39;s connection</span><code>*nwritten = connWrite(c-&gt;conn, c-&gt;buf + c-&gt;sentlen, c-&gt;bufpos - c-&gt;sentlen);</code></li></ul></td></tr>
+              <tr><th scope="row">Server core → Snapshot<span class="arrow-label">save point</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/server.c#L1767" rel="noopener">src/server.c:1767</a><span>the periodic task starts a snapshot once enough keys have changed</span><code>rdbSaveBackground(SLAVE_REQ_NONE,server.rdb_filename,rsiptr,RDBFLAGS_NONE);</code></li></ul></td></tr>
+              <tr><th scope="row">Server core → Append-only file<span class="arrow-label">propagate</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/server.c#L3881" rel="noopener">src/server.c:3881</a><span>a command that changed data is passed to the append-only file</span><code>feedAppendOnlyFile(dbid,argv,argc,duration);</code></li></ul></td></tr>
+              <tr><th scope="row">Server core → Replication</th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/server.c#L3883" rel="noopener">src/server.c:3883</a><span>and to replication</span><code>replicationFeedSlaves(server.slaves,dbid,argv,argc);</code></li></ul></td></tr>
+              <tr><th scope="row">Keyspace → Snapshot<span class="arrow-label">fork</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/rdb.c#L2361" rel="noopener">src/rdb.c:2361</a><span>the snapshot is written by a forked child, which sees the keyspace as it was at that instant</span><code>if ((childpid = redisFork(CHILD_TYPE_RDB)) == 0) {</code></li><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/rdb.c#L2367" rel="noopener">src/rdb.c:2367</a><span>the child saves every key</span><code>retval = rdbSave(req, filename,rsi,rdbflags);</code></li></ul></td></tr>
+              <tr><th scope="row">Snapshot → dump.rdb<span class="arrow-label">write</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/rdb.c#L2245" rel="noopener">src/rdb.c:2245</a><span>the snapshot is written to a file</span><code>FILE *fp = fopen(filename,&quot;w&quot;);</code></li></ul></td></tr>
+              <tr><th scope="row">Append-only file → appendonly.aof<span class="arrow-label">append</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/aof.c#L1514" rel="noopener">src/aof.c:1514</a><span>queued commands are appended to the file</span><code>nwritten = aofWrite(server.aof_fd,server.aof_buf,sdslen(server.aof_buf));</code></li></ul></td></tr>
+              <tr><th scope="row">Replication → Replica<span class="arrow-label">stream</span></th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/replication.c#L730" rel="noopener">src/replication.c:730</a><span>the command is added to the buffer streamed to replicas</span><code>feedReplicationBuffer(selectcmd-&gt;ptr, sdslen(selectcmd-&gt;ptr));</code></li></ul></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table class="evidence">
+              <caption>Boxes</caption>
+              <thead><tr><th scope="col">Box</th><th scope="col">Proof in the source</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Client</th><td><p class="outside">Any Redis client: it is not part of the server&#39;s source.</p></td></tr>
+              <tr><th scope="row">Event loop</th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/ae.c#L497" rel="noopener">src/ae.c:497</a><span>the loop that waits for events and handles them one at a time</span><code>void aeMain(aeEventLoop *eventLoop) {</code></li></ul></td></tr>
+              <tr><th scope="row">Networking</th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/networking.c#L4032" rel="noopener">src/networking.c:4032</a><span>reads what a client sent</span><code>void readQueryFromClient(connection *conn) {</code></li><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/networking.c#L649" rel="noopener">src/networking.c:649</a><span>queues a reply for a client</span><code>void addReply(client *c, robj *obj) {</code></li></ul></td></tr>
+              <tr><th scope="row">Server core</th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/server.c#L4760" rel="noopener">src/server.c:4760</a><span>checks a command and decides whether it may run</span><code>int processCommand(client *c) {</code></li><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/server.c#L4222" rel="noopener">src/server.c:4222</a><span>runs one command</span><code>void call(client *c, int flags) {</code></li></ul></td></tr>
+              <tr><th scope="row">String commands</th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/t_string.c#L436" rel="noopener">src/t_string.c:436</a><span>the SET command</span><code>void setCommand(client *c) {</code></li></ul></td></tr>
+              <tr><th scope="row">Replica</th><td><p class="outside">Another Redis server that follows this one.</p></td></tr>
+              <tr><th scope="row">Replication</th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/replication.c#L673" rel="noopener">src/replication.c:673</a><span>sends a write command to every replica</span><code>void replicationFeedSlaves(list *slaves, int dictid, robj **argv, int argc) {</code></li></ul></td></tr>
+              <tr><th scope="row">Append-only file</th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/aof.c#L1705" rel="noopener">src/aof.c:1705</a><span>queues a write command for the append-only file</span><code>void feedAppendOnlyFile(int dictid, robj **argv, int argc, long long duration) {</code></li></ul></td></tr>
+              <tr><th scope="row">Snapshot</th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/rdb.c#L2352" rel="noopener">src/rdb.c:2352</a><span>saves a snapshot from a forked child process</span><code>int rdbSaveBackground(int req, char *filename, rdbSaveInfo *rsi, int rdbflags) {</code></li></ul></td></tr>
+              <tr><th scope="row">Keyspace</th><td><ul class="proofs"><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/db.c#L807" rel="noopener">src/db.c:807</a><span>stores a value under a key</span><code>void setKeyByLink(client *c, redisDb *db, robj *key, robj **valref, int flags, dictEntryLink *plink) {</code></li><li><a href="https://github.com/redis/redis/blob/fd7710ca2bf6ff025aedb3cf1d5da146854a6db2/src/db.c#L480" rel="noopener">src/db.c:480</a><span>adds a new key to the database</span><code>kvobj *dbAdd(redisDb *db, robj *key, robj **valref) {</code></li></ul></td></tr>
+              <tr><th scope="row">appendonly.aof</th><td><p class="outside">The append-only file on disk.</p></td></tr>
+              <tr><th scope="row">dump.rdb</th><td><p class="outside">The snapshot file on disk.</p></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="piece-made">
+          <h2>How it was made</h2>
+          <p>
+            An AI agent read the project's source at the commit above and drew this page on a WireMagic canvas
+            through Agent Bridge, the same tools any agent gets when you connect it to the app. The result is an
+            ordinary WireMagic file: download it, open it, and move things around.
+          </p>
+          <p>
+            You can have your own agent do this for a codebase you know.
+            <a href="../../help/agent-bridge/">Connect it</a>, then ask it to draw the architecture of the repository.
+          </p>
+          <div class="hero-actions"><a class="button button-primary" href="../../download/" data-purchase-cta data-purchase-href="../../download/" data-purchase-label="Download for free" data-early-access-href="../../download/" data-early-access-label="Download for free">Download for free</a></div>
+        </section>
+
+        <nav class="piece-more" aria-label="More from the gallery">
+          <a href="../sqlite/"><span>Previous</span>SQLite: how one SQL statement runs</a>
+          <a href="../kubernetes/"><span>Next</span>Kubernetes: from kubectl apply to a running container</a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h2 class="footer-title">WireMagic</h2>
+          <p>One canvas for you and your AI agent.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Product</h3>
+          <ul class="footer-links">
+            <li><a href="../../download/">Download</a></li>
+            <li><a href="../../pricing/">Pricing</a></li>
+            <li><a href="../../help/">Help</a></li>
+            <li><a href="../../changelog/">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="../../gallery/">Gallery</a></li>
+            <li><a href="../../ai-wireframe-tool/">AI wireframe tool</a></li>
+            <li>
+              <a href="../../balsamiq-desktop-replacement/"
+                >Balsamiq alternative</a
+              >
+            </li>
+            <li><a href="../../bmpr-import/">Open BMPR files</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="../../about/">About</a></li>
+            <li><a href="../../contact/">Contact</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="../../terms/">Terms</a></li>
+            <li><a href="../../refund/">Refund &amp; Cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Yibi AI LLC. All rights reserved.</p>
+        <div class="footer-social-group">
+          <a
+            class="footer-social"
+            href="https://www.youtube.com/@WireMagicAI"
+            rel="noopener"
+            aria-label="WireMagic on YouTube"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.49-5.7a3.02 3.02 0 0 0-2.12-2.13C18.53 3.67 12 3.67 12 3.67s-6.53 0-8.39.5A3.02 3.02 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a3.02 3.02 0 0 0 2.12 2.13c1.86.5 8.39.5 8.39.5s6.53 0 8.39-.5a3.02 3.02 0 0 0 2.12-2.13C23 15.85 23 12 23 12Zm-13.2 3.27V8.73L15.8 12l-6 3.27Z"/></svg></a
+          >
+          <a
+            class="footer-social footer-social--x"
+            href="https://x.com/WireMagic_AI"
+            rel="noopener"
+            aria-label="WireMagic on X"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site-language.js?v=20261013b"></script>
+    <script src="../../assets/site-config.js"></script>
+    <script src="../../assets/analytics.js?v=20261120a"></script>
+    <script src="../../assets/purchase-pricing.js"></script>
+    <script src="../../assets/site.js?v=20261013m"></script>
+  </body>
+</html>

@@ -6,6 +6,9 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertPublicSiteTree, shouldExcludeRootEntry } from "./assert-public-site-tree.mjs";
+
+import { validateAnnouncements } from "./announcements-contract.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_OUTPUT_DIR = ".site-dist";
@@ -15,36 +18,25 @@ const DEFAULTS = {
     baseUrl: "https://staging.wiremagic.ai",
     apiBaseUrl: "https://staging-api.wiremagic.ai",
     purchaseEnabled: true,
+    googleLoginEnabled: false,
     purchaseMode: "sandbox",
-    noindex: true
+    noindex: true,
+    googleAdsEnabled: false,
+    googleAdsConversionId: "",
+    googleAdsDownloadLabel: ""
   },
   production: {
     baseUrl: "https://wiremagic.ai",
     apiBaseUrl: "https://api.wiremagic.ai",
     purchaseEnabled: true,
+    googleLoginEnabled: false,
     purchaseMode: "live",
-    noindex: false
+    noindex: false,
+    googleAdsEnabled: true,
+    googleAdsConversionId: "AW-18371310833",
+    googleAdsDownloadLabel: "IeHMCNiTjt4cEPHpj7hE"
   }
 };
-
-const EXCLUDED_ROOT_ENTRIES = new Set([
-  ".DS_Store",
-  ".dev.vars",
-  ".env",
-  ".git",
-  ".gitignore",
-  ".github",
-  ".githooks",
-  ".site-dist",
-  ".wrangler",
-  "brand.md",
-  "docs",
-  "node_modules",
-  "package-lock.json",
-  "package.json",
-  "README.md",
-  "scripts"
-]);
 
 const args = parseArgs(process.argv.slice(2));
 const environment = args.environment ?? process.env.WIREMAGIC_SITE_ENVIRONMENT ?? "";
@@ -79,10 +71,17 @@ const config = {
   ),
   analyticsEnabled,
   amplitudeApiKey,
+  googleAdsEnabled: defaults.googleAdsEnabled,
+  googleAdsConversionId: defaults.googleAdsConversionId,
+  googleAdsDownloadLabel: defaults.googleAdsDownloadLabel,
   siteRelease,
   purchaseEnabled: parseBoolean(
     args["purchase-enabled"] ?? process.env.WIREMAGIC_SITE_PURCHASE_ENABLED,
     defaults.purchaseEnabled
+  ),
+  googleLoginEnabled: parseBoolean(
+    args["google-login-enabled"] ?? process.env.WIREMAGIC_SITE_GOOGLE_LOGIN_ENABLED,
+    defaults.googleLoginEnabled
   ),
   purchaseMode:
     args["purchase-mode"] ?? process.env.WIREMAGIC_SITE_PURCHASE_MODE ?? defaults.purchaseMode,
@@ -115,17 +114,26 @@ if (config.environment === "production" && config.purchaseMode === "sandbox") {
   throw new Error("Production purchase mode must not be sandbox.");
 }
 
+const announcementPreview = parseBoolean(args["announcements-preview"], false);
+if (announcementPreview && environment !== "staging") throw new Error("Announcement previews are staging-only.");
+const announcementSource = join(ROOT, announcementPreview ? "scripts/fixtures/announcements-preview.json" : "app-content/announcements.v1.json");
+const announcementBytes = await readFile(announcementSource);
+validateAnnouncements(announcementBytes);
+
 const outputDir = resolve(ROOT, args.output ?? process.env.WIREMAGIC_SITE_OUTPUT_DIR ?? DEFAULT_OUTPUT_DIR);
+await assertPublicSiteTree(ROOT, shouldExcludeRootEntry);
 await rm(outputDir, { force: true, recursive: true });
 await mkdir(outputDir, { recursive: true });
 
 await copyPublicSite(ROOT, outputDir);
-await versionSiteConfigReferences(outputDir, config.siteRelease);
+await writeFile(join(outputDir, "app-content/announcements.v1.json"), announcementBytes);
+await versionWebsiteRuntimeReferences(outputDir, config.siteRelease);
 await writeSiteConfig(outputDir, config);
 if (config.noindex) {
   await applyNoindexHeaders(outputDir);
   await writeFile(join(outputDir, "robots.txt"), "User-agent: *\nDisallow: /\n", "utf8");
 }
+await assertPublicSiteTree(outputDir);
 
 console.log(
   JSON.stringify({
@@ -135,6 +143,7 @@ console.log(
     baseUrl: config.baseUrl,
     apiBaseUrl: config.apiBaseUrl,
     analyticsEnabled: config.analyticsEnabled,
+    googleAdsEnabled: config.googleAdsEnabled,
     siteRelease: config.siteRelease,
     purchaseEnabled: config.purchaseEnabled,
     purchaseMode: config.purchaseMode,
@@ -156,31 +165,30 @@ async function copyPublicSite(sourceDir, outputDir) {
   );
 }
 
-async function versionSiteConfigReferences(directory, siteRelease) {
+async function versionWebsiteRuntimeReferences(directory, siteRelease) {
   const entries = await readdir(directory, { withFileTypes: true });
   await Promise.all(
     entries.map(async (entry) => {
       const path = join(directory, entry.name);
       if (entry.isDirectory()) {
-        await versionSiteConfigReferences(path, siteRelease);
+        await versionWebsiteRuntimeReferences(path, siteRelease);
         return;
       }
       if (!entry.isFile() || !entry.name.endsWith(".html")) return;
       const html = await readFile(path, "utf8");
       await writeFile(
         path,
-        html.replaceAll(
-          "assets/site-config.js",
-          `assets/site-config.js?v=${encodeURIComponent(siteRelease)}`
+        html.replace(
+          /assets\/(site-config|analytics|site|purchase-pricing|purchase-flow|pricing-locale|account-devices|site-language|commerce-locale|commerce-messages)\.js(?:\?v=[^"'\s<>]*)?/gu,
+          (_match, asset) => `assets/${asset}.js?v=${encodeURIComponent(siteRelease)}`
+        ).replace(
+          /assets\/([\w-]+)\.css(?:\?v=[^"'\s<>]*)?/gu,
+          (_match, asset) => `assets/${asset}.css?v=${encodeURIComponent(siteRelease)}`
         ),
         "utf8"
       );
     })
   );
-}
-
-function shouldExcludeRootEntry(name) {
-  return EXCLUDED_ROOT_ENTRIES.has(name) || name.startsWith(".env.");
 }
 
 async function writeSiteConfig(outputDir, config) {

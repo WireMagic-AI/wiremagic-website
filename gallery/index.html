@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery: real codebases, drawn by an AI agent · WireMagic</title>
+    <meta name="description" content="Architecture diagrams of well-known open-source projects, drawn by an AI agent on a WireMagic canvas. Every arrow is a call checked against the source at a pinned commit." />
+    <meta name="author" content="Yibi AI LLC" />
+    <link rel="canonical" href="https://wiremagic.ai/gallery/" />
+    <link rel="icon" href="../assets/search-favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="../assets/search-favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="WireMagic" />
+    <meta property="og:title" content="Gallery: real codebases, drawn by an AI agent · WireMagic" />
+    <meta property="og:description" content="Architecture diagrams of well-known open-source projects, drawn by an AI agent on a WireMagic canvas. Every arrow is a call checked against the source at a pinned commit." />
+    <meta property="og:image" content="https://wiremagic.ai/gallery/sqlite/poster.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@WireMagic_AI" />
+    <meta name="twitter:image" content="https://wiremagic.ai/gallery/sqlite/poster.jpg" />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261120a" />
+    <link rel="stylesheet" href="../assets/brand-refresh.css?v=20261124a" />
+    <link rel="stylesheet" href="../assets/gallery.css?v=20261120a" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://wiremagic.ai/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Gallery",
+                "item": "https://wiremagic.ai/gallery/"
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://wiremagic.ai/gallery/#collection",
+            "name": "WireMagic gallery",
+            "description": "Architecture diagrams of well-known open-source projects, drawn by an AI agent on a WireMagic canvas. Every arrow is a call checked against the source at a pinned commit.",
+            "url": "https://wiremagic.ai/gallery/",
+            "hasPart": [
+              {
+                "@type": "CreativeWork",
+                "name": "SQLite: how one SQL statement runs",
+                "url": "https://wiremagic.ai/gallery/sqlite/"
+              },
+              {
+                "@type": "CreativeWork",
+                "name": "Redis: what one SET command touches",
+                "url": "https://wiremagic.ai/gallery/redis/"
+              },
+              {
+                "@type": "CreativeWork",
+                "name": "Kubernetes: from kubectl apply to a running container",
+                "url": "https://wiremagic.ai/gallery/kubernetes/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header data-open="false">
+      <div class="header-inner">
+        <a class="brand" href="../" aria-label="WireMagic home">
+          <span class="brand-icon" aria-hidden="true"
+            ><img src="../assets/wiremagic-mark.svg" alt=""
+          /></span>
+          <span class="brand-word">WireMagic</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
+          <a href="../">Home</a>
+          <a href="./" aria-current="page">Gallery</a>
+          <a href="../pricing/">Pricing</a>
+          <a href="../help/">Help</a>
+          <a href="../about/">About</a>
+          <a href="../account/">Account</a>
+        </nav>
+        <div class="header-actions">
+          <details class="language-menu">
+            <summary aria-label="Language"><svg class="language-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></svg><span>English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3"/></svg></summary>
+            <nav class="language-options" aria-label="Language">
+              <p>Language homepages</p>
+              <a href="/" lang="en" hreflang="en">English</a>
+              <a href="/zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+              <a href="/zh-TW/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+              <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+              <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+              <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+              <a href="/es/" lang="es" hreflang="es">Español</a>
+              <a href="/pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+            </nav>
+          </details>
+          <a
+            class="button button-primary button-small header-cta"
+            href="../download/"
+            data-purchase-cta
+            data-purchase-href="../download/"
+            data-purchase-label="Download"
+            data-early-access-href="../download/"
+            data-early-access-label="Download"
+            >Download</a
+          >
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="page-hero-inner">
+          <p class="section-label">Gallery</p>
+          <h1>Real codebases, drawn by an AI agent</h1>
+          <p>
+            Each picture here was drawn on a WireMagic canvas by an agent that read the source first. Every box is
+            real code and every arrow is a call, checked against a pinned commit. Open one to watch it being drawn
+            and to see the lines behind it.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <ul class="piece-grid">
+          <li>
+            <a class="piece-card" href="./sqlite/">
+              <img src="./sqlite/poster.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+              <span class="piece-card-project">SQLite</span>
+              <strong>SQLite: how one SQL statement runs</strong>
+              <span class="piece-card-summary">From sqlite3_prepare_v2 to bytes on disk: the compiler, the virtual machine and the storage engine underneath.</span>
+              <span class="piece-card-counts">11 boxes, 12 arrows, 28 source lines · sqlite/sqlite @ 77c6cc6</span>
+            </a>
+          </li>
+          <li>
+            <a class="piece-card" href="./redis/">
+              <img src="./redis/poster.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+              <span class="piece-card-project">Redis</span>
+              <strong>Redis: what one SET command touches</strong>
+              <span class="piece-card-summary">One thread, one event loop: how a command gets in, does its work, and reaches the disk and the replicas afterwards.</span>
+              <span class="piece-card-counts">12 boxes, 14 arrows, 31 source lines · redis/redis @ fd7710c</span>
+            </a>
+          </li>
+          <li>
+            <a class="piece-card" href="./kubernetes/">
+              <img src="./kubernetes/poster.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+              <span class="piece-card-project">Kubernetes</span>
+              <strong>Kubernetes: from kubectl apply to a running container</strong>
+              <span class="piece-card-summary">Nothing calls the next step. Every component watches the API server and writes back what it did.</span>
+              <span class="piece-card-counts">8 boxes, 11 arrows, 24 source lines · kubernetes/kubernetes @ 22faa13</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="content prose">
+          <section>
+            <h2>How these are made</h2>
+            <p>
+              An agent reads a project at one commit and drafts the picture: which parts exist and what calls what.
+              A script then looks up every box and every arrow in that commit. If one cannot be found the drawing is
+              rejected, so a wrong arrow is caught before anyone sees it. What passes is drawn through
+              <a href="../help/agent-bridge/">Agent Bridge</a> as an ordinary WireMagic file that you can download and edit.
+            </p>
+            <p>
+              Found a mistake in one? Write to <a href="mailto:support@wiremagic.ai?subject=WireMagic%20gallery">support@wiremagic.ai</a>.
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h2 class="footer-title">WireMagic</h2>
+          <p>One canvas for you and your AI agent.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Product</h3>
+          <ul class="footer-links">
+            <li><a href="../download/">Download</a></li>
+            <li><a href="../pricing/">Pricing</a></li>
+            <li><a href="../help/">Help</a></li>
+            <li><a href="../changelog/">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="../gallery/">Gallery</a></li>
+            <li><a href="../ai-wireframe-tool/">AI wireframe tool</a></li>
+            <li>
+              <a href="../balsamiq-desktop-replacement/"
+                >Balsamiq alternative</a
+              >
+            </li>
+            <li><a href="../bmpr-import/">Open BMPR files</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="../about/">About</a></li>
+            <li><a href="../contact/">Contact</a></li>
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="../terms/">Terms</a></li>
+            <li><a href="../refund/">Refund &amp; Cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Yibi AI LLC. All rights reserved.</p>
+        <div class="footer-social-group">
+          <a
+            class="footer-social"
+            href="https://www.youtube.com/@WireMagicAI"
+            rel="noopener"
+            aria-label="WireMagic on YouTube"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.49-5.7a3.02 3.02 0 0 0-2.12-2.13C18.53 3.67 12 3.67 12 3.67s-6.53 0-8.39.5A3.02 3.02 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a3.02 3.02 0 0 0 2.12 2.13c1.86.5 8.39.5 8.39.5s6.53 0 8.39-.5a3.02 3.02 0 0 0 2.12-2.13C23 15.85 23 12 23 12Zm-13.2 3.27V8.73L15.8 12l-6 3.27Z"/></svg></a
+          >
+          <a
+            class="footer-social footer-social--x"
+            href="https://x.com/WireMagic_AI"
+            rel="noopener"
+            aria-label="WireMagic on X"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site-language.js?v=20261013b"></script>
+    <script src="../assets/site-config.js"></script>
+    <script src="../assets/analytics.js?v=20261120a"></script>
+    <script src="../assets/purchase-pricing.js"></script>
+    <script src="../assets/site.js?v=20261013m"></script>
+  </body>
+</html>

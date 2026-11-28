@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kubernetes: from kubectl apply to a running container · WireMagic gallery</title>
+    <meta name="description" content="An architecture diagram of Kubernetes drawn by an AI agent from the source code. Every box is real code and every arrow is a call, checked against a pinned commit." />
+    <meta name="author" content="Yibi AI LLC" />
+    <link rel="canonical" href="https://wiremagic.ai/gallery/kubernetes/" />
+    <link rel="icon" href="../../assets/search-favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="../../assets/search-favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="WireMagic" />
+    <meta property="og:title" content="Kubernetes: from kubectl apply to a running container · WireMagic gallery" />
+    <meta property="og:description" content="An architecture diagram of Kubernetes drawn by an AI agent from the source code. Every box is real code and every arrow is a call, checked against a pinned commit." />
+    <meta property="og:image" content="https://wiremagic.ai/gallery/kubernetes/poster.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@WireMagic_AI" />
+    <meta name="twitter:image" content="https://wiremagic.ai/gallery/kubernetes/poster.jpg" />
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261120a" />
+    <link rel="stylesheet" href="../../assets/brand-refresh.css?v=20261124a" />
+    <link rel="stylesheet" href="../../assets/gallery.css?v=20261120a" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://wiremagic.ai/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Gallery",
+                "item": "https://wiremagic.ai/gallery/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Kubernetes",
+                "item": "https://wiremagic.ai/gallery/kubernetes/"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "https://wiremagic.ai/gallery/kubernetes/#diagram",
+            "name": "Kubernetes: from kubectl apply to a running container",
+            "description": "An architecture diagram of Kubernetes drawn by an AI agent from the source code. Every box is real code and every arrow is a call, checked against a pinned commit.",
+            "url": "https://wiremagic.ai/gallery/kubernetes/",
+            "image": "https://wiremagic.ai/gallery/kubernetes/diagram.png",
+            "dateCreated": "2026-11-20",
+            "isBasedOn": "https://github.com/kubernetes/kubernetes/tree/22faa13ad67e6d20270977dd8e2c2da54ee992e9",
+            "creator": {
+              "@type": "Organization",
+              "name": "WireMagic",
+              "url": "https://wiremagic.ai/"
+            },
+            "video": {
+              "@type": "VideoObject",
+              "name": "Kubernetes: from kubectl apply to a running container: the page being drawn",
+              "description": "Nothing calls the next step. Every component watches the API server and writes back what it did.",
+              "thumbnailUrl": "https://wiremagic.ai/gallery/kubernetes/poster.jpg",
+              "contentUrl": "https://wiremagic.ai/gallery/kubernetes/replay.mp4",
+              "uploadDate": "2026-11-20T00:00:00Z"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header data-open="false">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="WireMagic home">
+          <span class="brand-icon" aria-hidden="true"
+            ><img src="../../assets/wiremagic-mark.svg" alt=""
+          /></span>
+          <span class="brand-word">WireMagic</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
+          <a href="../../">Home</a>
+          <a href="../" aria-current="page">Gallery</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../help/">Help</a>
+          <a href="../../about/">About</a>
+          <a href="../../account/">Account</a>
+        </nav>
+        <div class="header-actions">
+          <details class="language-menu">
+            <summary aria-label="Language"><svg class="language-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></svg><span>English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3"/></svg></summary>
+            <nav class="language-options" aria-label="Language">
+              <p>Language homepages</p>
+              <a href="/" lang="en" hreflang="en">English</a>
+              <a href="/zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+              <a href="/zh-TW/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+              <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+              <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+              <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+              <a href="/es/" lang="es" hreflang="es">Español</a>
+              <a href="/pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+            </nav>
+          </details>
+          <a
+            class="button button-primary button-small header-cta"
+            href="../../download/"
+            data-purchase-cta
+            data-purchase-href="../../download/"
+            data-purchase-label="Download"
+            data-early-access-href="../../download/"
+            data-early-access-label="Download"
+            >Download</a
+          >
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open navigation"
+            data-nav-toggle
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <article class="piece">
+        <header class="piece-head">
+          <nav class="piece-crumbs" aria-label="Breadcrumb"><a href="../">Gallery</a><span aria-hidden="true">/</span><span>Kubernetes</span></nav>
+          <h1>Kubernetes: from kubectl apply to a running container</h1>
+          <p class="piece-lead">Nothing calls the next step. Every component watches the API server and writes back what it did.</p>
+          <dl class="piece-facts">
+            <div><dt>Source</dt><dd><a href="https://github.com/kubernetes/kubernetes/tree/22faa13ad67e6d20270977dd8e2c2da54ee992e9" rel="noopener">kubernetes/kubernetes @ 22faa13</a></dd></div>
+            <div><dt>Checked</dt><dd><a href="#evidence">8 boxes, 11 arrows, 24 source lines</a></dd></div>
+            <div><dt>Drawn</dt><dd><time datetime="2026-11-20">20 November 2026</time>, by an AI agent</dd></div>
+          </dl>
+        </header>
+
+        <section class="piece-stage" aria-label="The diagram">
+          <figure class="piece-media">
+            <video controls muted playsinline preload="none" poster="./poster.jpg" width="1920" height="1080">
+              <source src="./replay.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Press play to watch the page being drawn. The video has no sound.</figcaption>
+          </figure>
+          <div class="piece-actions">
+            <a class="button button-primary" href="./kubernetes-architecture.wiremagic" download>Download the WireMagic file</a>
+            <a class="button button-secondary" href="./diagram.png">Open the full image</a>
+          </div>
+        </section>
+
+        <section class="piece-body">
+          <h2>What it shows</h2>
+          <p>Nothing in Kubernetes tells anything else what to do. Every component watches the API server for the objects it cares about and writes back what it did. The diagram follows one <code>kubectl apply</code> of a Deployment through that loop.</p>
+          <ol><li><code>kubectl apply</code> sends the Deployment to the API server, which stores it in etcd. The API server is the only component that talks to etcd.</li><li>The Deployment controller is watching Deployments. It sees the new one and creates a ReplicaSet for it.</li><li>The ReplicaSet controller is watching ReplicaSets. It finds one with fewer Pods than it should have and creates the missing Pods.</li><li>The scheduler is watching Pods. It picks a node for each Pod that has none and records the choice as a binding.</li><li>The kubelet on that node is watching the Pods assigned to it. Through the Container Runtime Interface it asks the container runtime to create the Pod&#39;s sandbox and start its containers, then reports the Pod&#39;s status.</li></ol>
+          <p>No step calls the next. Each one is a separate loop that would do the same whoever created the object. That is why you can create a ReplicaSet by hand, or run a different scheduler, and the rest keeps working.</p>
+        </section>
+
+        <section class="piece-evidence" id="evidence">
+          <h2>Where every box and arrow comes from</h2>
+          <p>
+            Before this drawing was accepted, a script looked up each box and each arrow in
+            <a href="https://github.com/kubernetes/kubernetes/tree/22faa13ad67e6d20270977dd8e2c2da54ee992e9" rel="noopener">kubernetes/kubernetes at commit 22faa13</a>
+            (20 November 2026) and failed if one was missing. These are the lines it found.
+          </p>
+          <div class="table-scroll">
+            <table class="evidence">
+              <caption>Arrows</caption>
+              <thead><tr><th scope="col">From, to</th><th scope="col">Proof in the source</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">kubectl apply → API server<span class="arrow-label">1 apply</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/staging/src/k8s.io/kubectl/pkg/cmd/apply/apply.go#L696" rel="noopener">staging/src/k8s.io/kubectl/pkg/cmd/apply/apply.go:696</a><span>an object that does not exist yet is sent to the API server as a create request</span><code>obj, err := helper.Create(info.Namespace, true, info.Object)</code></li></ul></td></tr>
+              <tr><th scope="row">API server → etcd<span class="arrow-label">store</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/staging/src/k8s.io/apiserver/pkg/endpoints/handlers/create.go#L184" rel="noopener">staging/src/k8s.io/apiserver/pkg/endpoints/handlers/create.go:184</a><span>the handler passes the object to its storage</span><code>return r.Create(</code></li><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/staging/src/k8s.io/apiserver/pkg/registry/generic/registry/store.go#L644" rel="noopener">staging/src/k8s.io/apiserver/pkg/registry/generic/registry/store.go:644</a><span>the generic store saves it</span><code>if err := e.Storage.Create(ctx, key, obj, out, ttl, dryrun.IsDryRun(options.DryRun)); err != nil {</code></li><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/staging/src/k8s.io/apiserver/pkg/storage/etcd3/store.go#L336" rel="noopener">staging/src/k8s.io/apiserver/pkg/storage/etcd3/store.go:336</a><span>as a write to etcd</span><code>txnResp, err := s.client.Kubernetes.OptimisticPut(ctx, preparedKey, newData, 0, kubernetes.PutOptions{LeaseID: lease})</code></li></ul></td></tr>
+              <tr><th scope="row">API server → Deployment controller<span class="arrow-label">watch</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/controller/deployment/deployment_controller.go#L135" rel="noopener">pkg/controller/deployment/deployment_controller.go:135</a><span>the controller is told whenever a Deployment is added or changed</span><code>_, _ = dInformer.Informer().AddEventHandlerWithOptions(cache.ResourceEventHandlerFuncs{</code></li></ul></td></tr>
+              <tr><th scope="row">Deployment controller → API server<span class="arrow-label">2 create ReplicaSet</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/controller/deployment/sync.go#L245" rel="noopener">pkg/controller/deployment/sync.go:245</a><span>it creates the ReplicaSet for the new version</span><code>createdRS, err := dc.client.AppsV1().ReplicaSets(d.Namespace).Create(ctx, &amp;newRS, metav1.CreateOptions{})</code></li></ul></td></tr>
+              <tr><th scope="row">API server → ReplicaSet controller<span class="arrow-label">watch</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/controller/replicaset/replica_set.go#L250" rel="noopener">pkg/controller/replicaset/replica_set.go:250</a><span>the controller is told whenever a ReplicaSet is added or changed</span><code>_, _ = rsInformer.Informer().AddEventHandlerWithOptions(cache.ResourceEventHandlerFuncs{</code></li></ul></td></tr>
+              <tr><th scope="row">ReplicaSet controller → API server<span class="arrow-label">3 create Pods</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/controller/replicaset/replica_set.go#L731" rel="noopener">pkg/controller/replicaset/replica_set.go:731</a><span>it creates the Pods that are missing</span><code>err := rsc.podControl.CreatePods(ctx, rs.Namespace, podTemplate, rs, metav1.NewControllerRef(rs, rsc.GroupVersionKind))</code></li><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/controller/controller_utils.go#L606" rel="noopener">pkg/controller/controller_utils.go:606</a><span>each one as a create request to the API server</span><code>newPod, err := r.KubeClient.CoreV1().Pods(namespace).Create(ctx, pod, metav1.CreateOptions{})</code></li></ul></td></tr>
+              <tr><th scope="row">API server → Scheduler<span class="arrow-label">watch</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/scheduler/eventhandlers.go#L724" rel="noopener">pkg/scheduler/eventhandlers.go:724</a><span>the scheduler is told about Pods, including those that have no node yet</span><code>if handlerRegistration, err = informerFactory.Core().V1().Pods().Informer().AddEventHandlerWithOptions(cache.ResourceEventHandlerFuncs{</code></li></ul></td></tr>
+              <tr><th scope="row">Scheduler → API server<span class="arrow-label">4 bind to node</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/scheduler/schedule_one.go#L436" rel="noopener">pkg/scheduler/schedule_one.go:436</a><span>once a node is chosen the Pod is bound to it</span><code>if status := sched.bind(ctx, schedFramework, assumedPod, scheduleResult.SuggestedHost, state); !status.IsSuccess() {</code></li><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/scheduler/util/utils.go#L110" rel="noopener">pkg/scheduler/util/utils.go:110</a><span>by recording the choice through the API server</span><code>return cs.CoreV1().Pods(binding.Namespace).Bind(ctx, binding, metav1.CreateOptions{})</code></li></ul></td></tr>
+              <tr><th scope="row">API server → Kubelet<span class="arrow-label">watch</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/kubelet/config/apiserver.go#L37" rel="noopener">pkg/kubelet/config/apiserver.go:37</a><span>the kubelet watches the Pods assigned to its own node</span><code>lw := cache.NewListWatchFromClient(c.CoreV1().RESTClient(), &quot;pods&quot;, metav1.NamespaceAll, fields.OneTermEqualSelector(&quot;spec.nodeName&quot;, string(nodeName)))</code></li></ul></td></tr>
+              <tr><th scope="row">Kubelet → API server<span class="arrow-label">status</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/kubelet/status/status_manager.go#L1408" rel="noopener">pkg/kubelet/status/status_manager.go:1408</a><span>and reports the state of each Pod back</span><code>newPod, patchBytes, unchanged, err := statusutil.PatchPodStatus(ctx, m.kubeClient, pod.Namespace, pod.Name, pod.UID, pod.Status, mergedStatus)</code></li></ul></td></tr>
+              <tr><th scope="row">Kubelet → Container runtime<span class="arrow-label">5 start containers</span></th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/kubelet/kubelet.go#L2444" rel="noopener">pkg/kubelet/kubelet.go:2444</a><span>the kubelet asks its runtime manager to bring the Pod up</span><code>result := kl.containerRuntime.SyncPod(ctx, pod, podStatus, pullSecrets, kl.crashLoopBackOff, restartingAllContainers)</code></li><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/kubelet/kuberuntime/kuberuntime_sandbox.go#L72" rel="noopener">pkg/kubelet/kuberuntime/kuberuntime_sandbox.go:72</a><span>which creates the Pod&#39;s sandbox</span><code>podSandBoxID, err := m.runtimeService.RunPodSandbox(ctx, podSandboxConfig, runtimeHandler)</code></li><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/kubelet/kuberuntime/kuberuntime_container.go#L310" rel="noopener">pkg/kubelet/kuberuntime/kuberuntime_container.go:310</a><span>and starts each container</span><code>err = m.runtimeService.StartContainer(ctx, containerID)</code></li><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/staging/src/k8s.io/cri-client/pkg/remote_runtime.go#L320" rel="noopener">staging/src/k8s.io/cri-client/pkg/remote_runtime.go:320</a><span>as calls to the container runtime over its interface</span><code>resp, err := r.runtimeClient.RunPodSandbox(ctx, &amp;runtimeapi.RunPodSandboxRequest{</code></li></ul></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table class="evidence">
+              <caption>Boxes</caption>
+              <thead><tr><th scope="col">Box</th><th scope="col">Proof in the source</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">kubectl apply</th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/staging/src/k8s.io/kubectl/pkg/cmd/apply/apply.go#L552" rel="noopener">staging/src/k8s.io/kubectl/pkg/cmd/apply/apply.go:552</a><span>applies one object from the files it was given</span><code>func (o *ApplyOptions) applyOneObject(info *resource.Info) error {</code></li></ul></td></tr>
+              <tr><th scope="row">API server</th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/staging/src/k8s.io/apiserver/pkg/endpoints/handlers/create.go#L53" rel="noopener">staging/src/k8s.io/apiserver/pkg/endpoints/handlers/create.go:53</a><span>handles a request that creates an object</span><code>func createHandler(r rest.NamedCreater, scope *RequestScope, admit admission.Interface, includeName bool) http.HandlerFunc {</code></li></ul></td></tr>
+              <tr><th scope="row">etcd</th><td><p class="outside">A separate project. The API server is the only component that talks to it.</p></td></tr>
+              <tr><th scope="row">Deployment controller</th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/controller/deployment/deployment_controller.go#L596" rel="noopener">pkg/controller/deployment/deployment_controller.go:596</a><span>brings one Deployment to its desired state</span><code>func (dc *DeploymentController) syncDeployment(ctx context.Context, key string) error {</code></li></ul></td></tr>
+              <tr><th scope="row">ReplicaSet controller</th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/controller/replicaset/replica_set.go#L808" rel="noopener">pkg/controller/replicaset/replica_set.go:808</a><span>brings one ReplicaSet to its desired number of Pods</span><code>func (rsc *ReplicaSetController) syncReplicaSet(ctx context.Context, key string) error {</code></li></ul></td></tr>
+              <tr><th scope="row">Scheduler</th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/scheduler/schedule_one.go#L68" rel="noopener">pkg/scheduler/schedule_one.go:68</a><span>picks a node for one waiting Pod</span><code>func (sched *Scheduler) ScheduleOne(ctx context.Context) {</code></li></ul></td></tr>
+              <tr><th scope="row">Kubelet</th><td><ul class="proofs"><li><a href="https://github.com/kubernetes/kubernetes/blob/22faa13ad67e6d20270977dd8e2c2da54ee992e9/pkg/kubelet/kubelet.go#L2183" rel="noopener">pkg/kubelet/kubelet.go:2183</a><span>makes one Pod on this node match its description</span><code>func (kl *Kubelet) SyncPod(ctx context.Context, updateType kubetypes.SyncPodType, pod, mirrorPod *v1.Pod, podStatus *kubecontainer.PodStatus, allocatedGeneratio</code></li></ul></td></tr>
+              <tr><th scope="row">Container runtime</th><td><p class="outside">A separate program on the node, reached through the Container Runtime Interface.</p></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="piece-made">
+          <h2>How it was made</h2>
+          <p>
+            An AI agent read the project's source at the commit above and drew this page on a WireMagic canvas
+            through Agent Bridge, the same tools any agent gets when you connect it to the app. The result is an
+            ordinary WireMagic file: download it, open it, and move things around.
+          </p>
+          <p>
+            You can have your own agent do this for a codebase you know.
+            <a href="../../help/agent-bridge/">Connect it</a>, then ask it to draw the architecture of the repository.
+          </p>
+          <div class="hero-actions"><a class="button button-primary" href="../../download/" data-purchase-cta data-purchase-href="../../download/" data-purchase-label="Download for free" data-early-access-href="../../download/" data-early-access-label="Download for free">Download for free</a></div>
+        </section>
+
+        <nav class="piece-more" aria-label="More from the gallery">
+          <a href="../redis/"><span>Previous</span>Redis: what one SET command touches</a>
+          <a href="../sqlite/"><span>Next</span>SQLite: how one SQL statement runs</a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h2 class="footer-title">WireMagic</h2>
+          <p>One canvas for you and your AI agent.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Product</h3>
+          <ul class="footer-links">
+            <li><a href="../../download/">Download</a></li>
+            <li><a href="../../pricing/">Pricing</a></li>
+            <li><a href="../../help/">Help</a></li>
+            <li><a href="../../changelog/">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="../../gallery/">Gallery</a></li>
+            <li><a href="../../ai-wireframe-tool/">AI wireframe tool</a></li>
+            <li>
+              <a href="../../balsamiq-desktop-replacement/"
+                >Balsamiq alternative</a
+              >
+            </li>
+            <li><a href="../../bmpr-import/">Open BMPR files</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="../../about/">About</a></li>
+            <li><a href="../../contact/">Contact</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="../../terms/">Terms</a></li>
+            <li><a href="../../refund/">Refund &amp; Cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Yibi AI LLC. All rights reserved.</p>
+        <div class="footer-social-group">
+          <a
+            class="footer-social"
+            href="https://www.youtube.com/@WireMagicAI"
+            rel="noopener"
+            aria-label="WireMagic on YouTube"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.49-5.7a3.02 3.02 0 0 0-2.12-2.13C18.53 3.67 12 3.67 12 3.67s-6.53 0-8.39.5A3.02 3.02 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a3.02 3.02 0 0 0 2.12 2.13c1.86.5 8.39.5 8.39.5s6.53 0 8.39-.5a3.02 3.02 0 0 0 2.12-2.13C23 15.85 23 12 23 12Zm-13.2 3.27V8.73L15.8 12l-6 3.27Z"/></svg></a
+          >
+          <a
+            class="footer-social footer-social--x"
+            href="https://x.com/WireMagic_AI"
+            rel="noopener"
+            aria-label="WireMagic on X"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site-language.js?v=20261013b"></script>
+    <script src="../../assets/site-config.js"></script>
+    <script src="../../assets/analytics.js?v=20261120a"></script>
+    <script src="../../assets/purchase-pricing.js"></script>
+    <script src="../../assets/site.js?v=20261013m"></script>
+  </body>
+</html>

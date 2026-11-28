@@ -10,3 +10,6 @@
 
 /assets/site-config.js
   Cache-Control: no-store
+
+/app-content/announcements.v1.json
+  Cache-Control: no-store

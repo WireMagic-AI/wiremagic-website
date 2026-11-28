@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.700
+Sample project: three pages from a local BMPR test file,
+shown in Balsamiq 4.8.6.
+
+00:00:06.700 --> 00:00:14.000
+WireMagic 1.0.2 previews all three pages. Original BMPR unchanged.
+In 1.0.2 converting needed a paid plan; it is free now.
+
+00:00:14.000 --> 00:00:20.700
+Convert to an editable WireMagic project and save it.
+The current version opens the file as an editable project at once.
+
+00:00:20.700 --> 00:00:28.000
+Ungroup the imported page. Change the title to “Team directory”,
+update the subtitle, and save.
+
+00:00:28.000 --> 00:00:36.000
+Open the saved file again.
+Both text changes and all three pages are retained.
+
+00:00:36.000 --> 00:00:42.000
+Compare the original with the untouched import.
+Try the sample and check your own file for differences.

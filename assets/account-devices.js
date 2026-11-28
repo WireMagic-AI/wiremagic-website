@@ -5,6 +5,9 @@
 
 (function installAccountDevices(global) {
   "use strict";
+  function commerceText(key, values = {}) {
+    return global.WireMagicCommerceLocale?.text(key, values) ?? key.replace(/\{(\w+)\}/g, (match, name) => Object.hasOwn(values, name) ? String(values[name]) : match);
+  }
 
   function createController(options) {
     let refreshSequence = 0;
@@ -72,8 +75,8 @@
         const empty = options.document.createElement("p");
         empty.className = "account-device-empty";
         empty.textContent =
-          "No device is currently using Professional access. " +
-          "Free Basic sign-in does not use a Professional device slot.";
+          commerceText("No device is currently using Professional access. ") +
+          commerceText("Free sign-in does not use a Professional device slot.");
         options.list.append(empty);
       } else {
         devices.forEach((device) => {
@@ -82,8 +85,8 @@
       }
       const limitCopy =
         result.deviceLimit > 0
-          ? `${result.activeCount} active · plan limit ${result.deviceLimit}`
-          : `${result.activeCount} active Professional devices`;
+          ? commerceText("{count} active · plan limit {limit}", { count: result.activeCount, limit: result.deviceLimit })
+          : commerceText("{count} active Professional devices", { count: result.activeCount });
       options.count.textContent = limitCopy;
       renderStatus("", "neutral");
     }
@@ -97,28 +100,28 @@
       },
       renderLoading() {
         clearDeviceContent();
-        renderStatus("Loading devices…", "neutral");
+        renderStatus(commerceText("Loading devices…"), "neutral");
       },
       renderDevices,
       renderError() {
-        renderStatus("Devices are temporarily unavailable. Try again.", "error");
+        renderStatus(commerceText("Devices are temporarily unavailable. Try again."), "error");
       },
       renderReleasing(deviceRef) {
         options.list.querySelectorAll("button[data-device-ref]").forEach((button) => {
           button.disabled = true;
-          if (button.dataset.deviceRef === deviceRef) button.textContent = "Removing…";
+          if (button.dataset.deviceRef === deviceRef) button.textContent = commerceText("Removing…");
         });
-        renderStatus("Removing this device’s paid access…", "neutral");
+        renderStatus(commerceText("Removing this device’s paid access…"), "neutral");
       },
       renderReleaseError() {
         if (latestResult && latestRelease) renderDevices(latestResult, latestRelease);
-        renderStatus("This device could not be removed. Try again.", "error");
+        renderStatus(commerceText("This device could not be removed. Try again."), "error");
       },
       renderReleaseSuccess(refreshed) {
         renderStatus(
           refreshed
-            ? "Access removed. Return to WireMagic and choose “Recheck access”."
-            : "Access removed, but the list could not refresh. Return to WireMagic and choose “Recheck access”.",
+            ? commerceText("Access removed. Return to WireMagic and choose “Recheck access”.")
+            : commerceText("Access removed, but the list could not refresh. Return to WireMagic and choose “Recheck access”."),
           "success"
         );
       }
@@ -131,21 +134,21 @@
 
     const copy = options.document.createElement("div");
     const name = options.document.createElement("h3");
-    name.textContent = device.deviceName || `${options.platformLabel(device.platform)} device`;
+    name.textContent = device.deviceName || commerceText("{platform} device", { platform: options.platformLabel(device.platform) });
     const details = options.document.createElement("p");
     details.textContent =
       `${options.platformLabel(device.platform)} · WireMagic ${device.appVersion}`;
     const activity = options.document.createElement("p");
     activity.className = "account-device-activity";
-    activity.textContent = `Last used ${options.formatLastSeen(device.lastSeenAt)}`;
+    activity.textContent = commerceText("Last used {date}", { date: options.formatLastSeen(device.lastSeenAt) });
     copy.append(name, details, activity);
 
     const button = options.document.createElement("button");
     button.type = "button";
     button.className = "button button-secondary button-small";
     button.dataset.deviceRef = device.deviceRef;
-    button.textContent = "Remove access";
-    button.setAttribute("aria-label", `Remove access from ${name.textContent}`);
+    button.textContent = commerceText("Remove access");
+    button.setAttribute("aria-label", commerceText("Remove access from {name}", { name: name.textContent }));
     button.addEventListener("click", () => release(device));
     row.append(copy, button);
     return row;

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check:js": "node --check assets/site.js && node --check assets/account-devices.js && node --check assets/analytics.js",
+    "check:js": "node --check assets/site.js && node --check assets/account-devices.js && node --check assets/analytics.js && node --check assets/purchase-pricing.js && node --check assets/purchase-flow.js && node --check assets/pricing-locale.js && node --check assets/site-language.js && node --check assets/commerce-locale.js && node --check assets/commerce-messages.js && node --check assets/home.js && node --check assets/home-scene.js",
     "test": "node --test scripts/*.test.mjs"
   }
 }

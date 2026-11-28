@@ -2,78 +2,522 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://wiremagic.ai/</loc>
-    <lastmod>2026-08-07</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/about/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/ai-wireframe-tool/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/balsamiq-desktop-replacement/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/bmpr-import/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/changelog/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/contact/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/about/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/ai-wireframe-tool/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/bmpr-import/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/download/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/help/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/help/agent-bridge/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/help/ai-and-your-data/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/help/ai-basics/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/help/install-and-update/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/help/open-bmpr-files/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/help/plans-and-view-only/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/help/purchase-and-account/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/help/share-preview-links/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/de/pricing/</loc>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/download/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/about/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/ai-wireframe-tool/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/bmpr-import/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/download/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/help/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/help/agent-bridge/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/help/ai-and-your-data/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/help/ai-basics/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/help/install-and-update/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/help/open-bmpr-files/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/help/plans-and-view-only/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/help/purchase-and-account/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/help/share-preview-links/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/es/pricing/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/about/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/ai-wireframe-tool/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/bmpr-import/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/download/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/help/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/help/agent-bridge/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/help/ai-and-your-data/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/help/ai-basics/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/help/install-and-update/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/help/open-bmpr-files/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/help/plans-and-view-only/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/help/purchase-and-account/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/help/share-preview-links/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/fr/pricing/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/gallery/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/gallery/kubernetes/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/gallery/redis/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/gallery/sqlite/</loc>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/help/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/help/agent-bridge/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/help/ai-and-your-data/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/help/ai-basics/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/help/install-and-update/</loc>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/help/open-bmpr-files/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/help/plans-and-view-only/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/help/purchase-and-account/</loc>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/help/share-preview-links/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/about/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/ai-wireframe-tool/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/bmpr-import/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/download/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/help/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/help/agent-bridge/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/help/ai-and-your-data/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/help/ai-basics/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/help/install-and-update/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/help/open-bmpr-files/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/help/plans-and-view-only/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/help/purchase-and-account/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/help/share-preview-links/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/ja/pricing/</loc>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/pricing/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/privacy/</loc>
-    <lastmod>2026-08-07</lastmod>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/about/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/ai-wireframe-tool/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/bmpr-import/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/download/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/help/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/help/agent-bridge/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/help/ai-and-your-data/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/help/ai-basics/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/help/install-and-update/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/help/open-bmpr-files/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/help/plans-and-view-only/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/help/purchase-and-account/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/help/share-preview-links/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/pt-BR/pricing/</loc>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/refund/</loc>
-    <lastmod>2026-08-07</lastmod>
+    <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://wiremagic.ai/terms/</loc>
-    <lastmod>2026-08-07</lastmod>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/about/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/ai-wireframe-tool/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/bmpr-import/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/download/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/help/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/help/agent-bridge/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/help/ai-and-your-data/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/help/ai-basics/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/help/install-and-update/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/help/open-bmpr-files/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/help/plans-and-view-only/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/help/purchase-and-account/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/help/share-preview-links/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-CN/pricing/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/about/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/ai-wireframe-tool/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/bmpr-import/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/download/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/help/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/help/agent-bridge/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/help/ai-and-your-data/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/help/ai-basics/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/help/install-and-update/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/help/open-bmpr-files/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/help/plans-and-view-only/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/help/purchase-and-account/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/help/share-preview-links/</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://wiremagic.ai/zh-TW/pricing/</loc>
+    <lastmod>2026-11-24</lastmod>
   </url>
 </urlset>

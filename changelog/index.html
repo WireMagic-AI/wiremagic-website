@@ -31,7 +31,8 @@
       name="twitter:image"
       content="https://wiremagic.ai/assets/social-preview.png?v=20260807"
     />
-    <link rel="stylesheet" href="../assets/styles.css?v=20260807f" />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261120a" />
+    <link rel="stylesheet" href="../assets/brand-refresh.css?v=20261124a" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -70,12 +71,27 @@
         </a>
         <nav class="site-nav" id="site-nav" aria-label="Primary" data-site-nav>
           <a href="../">Home</a>
+          <a href="../gallery/">Gallery</a>
           <a href="../pricing/">Pricing</a>
           <a href="../help/">Help</a>
           <a href="../about/">About</a>
           <a href="../account/">Account</a>
         </nav>
         <div class="header-actions">
+          <details class="language-menu">
+            <summary aria-label="Language"><svg class="language-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></svg><span>English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3"/></svg></summary>
+            <nav class="language-options" aria-label="Language">
+              <p>Language homepages</p>
+              <a href="/" lang="en" hreflang="en">English</a>
+              <a href="/zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+              <a href="/zh-TW/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+              <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+              <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+              <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+              <a href="/es/" lang="es" hreflang="es">Español</a>
+              <a href="/pt-BR/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+            </nav>
+          </details>
           <a
             class="button button-primary button-small header-cta"
             href="../download/"
@@ -106,8 +122,8 @@
           <p class="section-label">Changelog</p>
           <h1>What's new in WireMagic</h1>
           <p>
-            Release notes for the desktop app on macOS and Windows. Updates
-            install automatically; here is what changed and why.
+            Release notes for the desktop app on macOS and Windows.
+            Here is what changed and why.
           </p>
         </div>
       </section>
@@ -115,8 +131,62 @@
       <section class="section">
         <div class="content prose">
           <section>
-            <h2>WireMagic 1.0 &mdash; August 2026</h2>
-            <p>The first public release. WireMagic 1.0 ships with:</p>
+            <h2>WireMagic 1.1.0</h2>
+            <p class="release-date"><time datetime="2026-11">November 2026</time></p>
+            <p>Share the canvas with your AI agent, and keep every local feature for free.</p>
+            <ul>
+              <li>Connect Claude Code, Codex, Cursor or another agent from the start panel, then ask it to draw. It reads your sketch and adds real, editable wireframes and diagrams, and you can see where it is working.</li>
+              <li>Every local feature is free: unlimited pages, Balsamiq conversion and alternative versions. Free exports carry a small WireMagic mark in the corner.</li>
+              <li>Replay any page as it was drawn, stroke by stroke, and save the replay as a video.</li>
+              <li>Export the current page, every page or the pages you choose, as PNG images, a PDF, or a separate editable project.</li>
+              <li>Text in new shapes wraps to fit, connectors take fewer turns, and multi-line labels keep their line breaks while you edit.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>WireMagic 1.0.5</h2>
+            <p class="release-date"><time datetime="2026-10">October 2026</time></p>
+            <p>Clearer diagrams, more reliable AI editing, and quieter updates.</p>
+            <ul>
+              <li>Create and edit flowcharts and architecture diagrams with clearer connections and labels.</li>
+              <li>Keep working more reliably through AI revisions, undo and redo, and project saves.</li>
+              <li>See downloaded updates and product messages when you are idle, and revisit them from Help.</li>
+            </ul>
+            <p>Existing local projects remain compatible. Projects saved with this version require WireMagic 1.0.5 or later.</p>
+          </section>
+
+          <section>
+            <h2>WireMagic 1.0.4</h2>
+            <p class="release-date"><time datetime="2026-09">September 2026</time></p>
+            <p>Smoother account access, editing, and project saves.</p>
+            <ul>
+              <li>Stay signed in more consistently when returning to the app or reconnecting.</li>
+              <li>Enjoy steadier canvas editing and project saves across common workflows.</li>
+              <li>Your last-used email is ready whenever you need to sign in.</li>
+            </ul>
+            <p>Your existing local project files remain compatible.</p>
+          </section>
+
+          <section>
+            <h2>WireMagic 1.0.2</h2>
+            <p class="release-date"><time datetime="2026-09">September 2026</time></p>
+            <p>A smoother AI workflow, from the first draft to the next edit.</p>
+            <ul>
+              <li>Start and stop AI tasks more reliably, and begin a new conversation after stopping.</li>
+              <li>Continue working more smoothly after an interrupted AI connection.</li>
+              <li>AI gathers canvas context before drafting, reducing unnecessary back-and-forth.</li>
+              <li>Better layout sizing and focused fixes help preserve your design while making changes.</li>
+              <li>Cleaner task history and improvements to project recovery.</li>
+            </ul>
+            <p>
+              This release improved built-in AI while keeping existing local project files compatible.
+            </p>
+          </section>
+
+          <section>
+            <h2>WireMagic 1.0.0</h2>
+            <p class="release-date"><time datetime="2026-08">August 2026</time></p>
+            <p>The first public release. WireMagic 1.0.0 ships with:</p>
             <ul>
               <li>
                 A fast low-fidelity wireframe editor with native local
@@ -161,10 +231,7 @@
       <div class="container footer-grid">
         <div>
           <h2 class="footer-title">WireMagic</h2>
-          <p>
-            AI-assisted desktop wireframing for product makers &mdash; solo or
-            on a team.
-          </p>
+          <p>One canvas for you and your AI agent.</p>
         </div>
         <div>
           <h3 class="footer-title">Product</h3>
@@ -178,6 +245,7 @@
         <div>
           <h3 class="footer-title">Resources</h3>
           <ul class="footer-links">
+            <li><a href="../gallery/">Gallery</a></li>
             <li><a href="../ai-wireframe-tool/">AI wireframe tool</a></li>
             <li>
               <a href="../balsamiq-desktop-replacement/"
@@ -218,8 +286,10 @@
         </div>
       </div>
     </footer>
+    <script src="/assets/site-language.js?v=20261013b"></script>
     <script src="../assets/site-config.js"></script>
-    <script src="../assets/analytics.js"></script>
-    <script src="../assets/site.js"></script>
+    <script src="../assets/analytics.js?v=20261120a"></script>
+    <script src="../assets/purchase-pricing.js"></script>
+    <script src="../assets/site.js?v=20261013m"></script>
   </body>
 </html>

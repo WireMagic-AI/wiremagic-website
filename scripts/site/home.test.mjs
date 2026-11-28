@@ -1,0 +1,114 @@
+/**
+ * @file home.test — The home page template holds for every language.
+ * @module website/scripts/site
+ */
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import test from 'node:test';
+
+import { LOCALES } from '../i18n/manifest.mjs';
+import { checkHandFont, homeCopy, renderHome } from './home.mjs';
+import { ROOT } from './page.mjs';
+
+const main = (html) => html.match(/<main\b[\s\S]*?<\/main>/)[0];
+
+test('every language renders one headline, both calls to action and no stray markers', () => {
+  for (const { code } of LOCALES) {
+    const html = renderHome(code);
+    const body = main(html);
+    assert.match(html, new RegExp(`<html lang="${code}">`), code);
+    assert.equal((body.match(/<h1\b/g) ?? []).length, 1, `${code}: one h1`);
+    assert.match(body, /<h1><em>|<h1>[^<]+<em>[^<]+<\/em>/, `${code}: the headline has its emphasised part`);
+    assert.equal((body.match(/data-purchase-cta\b/g) ?? []).length, 2, `${code}: download buttons`);
+    // A curly brace left in the text means an emphasis marker was not turned into markup.
+    const text = body.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(text, /[{}]/, `${code}: stray emphasis marker`);
+  }
+});
+
+test('every section stands once, in order, and the plans are the three in theirs', () => {
+  for (const { code } of LOCALES) {
+    const body = main(renderHome(code));
+    const t = homeCopy(code);
+    // One of each, top to bottom. A second copy of a section, or a section in the wrong place, is
+    // a broken template, however well-formed the markup is.
+    const order = ['data-scene="hero"', 'id="wireframes"', 'id="agents"', 'class="hm-night hm-why-band"', 'class="hm-sec hm-steps-band"', 'id="gallery"', 'class="hm-local"', 'id="pricing"', 'data-scene="close"'];
+    const positions = order.map((marker) => {
+      assert.equal(body.split(marker).length - 1, 1, `${code}: ${marker} appears once`);
+      return body.indexOf(marker);
+    });
+    assert.deepEqual(positions, [...positions].sort((a, b) => a - b), `${code}: section order`);
+    for (const once of ['class="hm-plans hm-reveal"', 'class="hm-gallery hm-reveal"', 'class="hm-cards"', 'class="hm-facts hm-reveal"']) {
+      assert.equal(body.split(once).length - 1, 1, `${code}: ${once} appears once`);
+    }
+    const plans = body.slice(body.indexOf('class="hm-plans hm-reveal"'), body.indexOf('data-scene="close"'));
+    const names = [...plans.matchAll(/<div class="hm-plan[^"]*">\s*<h3>([^<]*)/g)].map((match) => match[1].trim());
+    assert.deepEqual(names, [t.plans.free.name, t.plans.paid.name, t.plans.signature.name].map((name) => name.replace(/&/g, '&amp;')), `${code}: plans`);
+  }
+});
+
+test('English links are relative and the other languages stay inside their own tree', () => {
+  const english = main(renderHome('en'));
+  assert.match(english, /href="\.\/download\/"/);
+  assert.match(english, /href="\.\/gallery\/redis\/#evidence"/);
+  assert.match(english, /href="\.\/help\/agent-bridge\/"/);
+  const chinese = main(renderHome('zh-CN'));
+  assert.match(chinese, /href="\/zh-CN\/download\/"/);
+  assert.match(chinese, /href="\/zh-CN\/help\/agent-bridge\/"/);
+  // Gallery pages exist in English only, and say so to crawlers.
+  assert.match(chinese, /href="\/gallery\/redis\/" hreflang="en"/);
+});
+
+test('the replay and its poster are files the site publishes', () => {
+  const html = renderHome('en');
+  const poster = html.match(/<video[^>]+poster="\.\/([^"]+)"/)[1];
+  const source = html.match(/<source src="\.\/([^"]+)" type="video\/mp4"/)[1];
+  assert.ok(existsSync(resolve(ROOT, poster)), poster);
+  assert.ok(existsSync(resolve(ROOT, source)), source);
+});
+
+test('both painted screens carry their canvases and the text stays ordinary markup', () => {
+  for (const { code } of LOCALES) {
+    const body = main(renderHome(code));
+    assert.equal((body.match(/data-scene="(hero|close)"/g) ?? []).length, 2, `${code}: two scenes`);
+    assert.equal((body.match(/data-scene-paint\b/g) ?? []).length, 2, code);
+    assert.equal((body.match(/data-scene-brushes\b/g) ?? []).length, 2, code);
+    assert.equal((body.match(/data-scene-card="(win|phone)"/g) ?? []).length, 2, `${code}: two cards`);
+    // The inscription has one element per character, so the brush can reveal them one by one.
+    const verse = body.match(/data-scene-verse[^>]*>([\s\S]*?)<\/div>/)[1];
+    assert.equal((verse.match(/<span>/g) ?? []).length, homeCopy(code).hero.verse.join('').length, `${code}: verse`);
+  }
+});
+
+test('the cut-down hand font holds every character the copy sets in it', () => {
+  for (const { code } of LOCALES) assert.doesNotThrow(() => checkHandFont(code, homeCopy(code)), code);
+  const copy = structuredClone(homeCopy('zh-CN'));
+  copy.hero.heading = '一张画布，龘';
+  assert.throws(() => checkHandFont('zh-CN', copy), /龘.*subset-hand-font/);
+  // Latin headings are set in the serif, so the same character is fine there...
+  const english = structuredClone(homeCopy('en'));
+  english.hero.heading = 'One 龘';
+  assert.doesNotThrow(() => checkHandFont('en', english));
+  // ...but the name on the Signature card is written by hand in every language.
+  english.plans.signature.sample = '龘';
+  assert.throws(() => checkHandFont('en', english), /龘/);
+});
+
+test('the product sketch is a real export, published once per language at its stated size', () => {
+  for (const { code } of LOCALES) {
+    const body = main(renderHome(code));
+    const [, source, width, height, alt] = body.match(/<a class="hm-sheet[^>]*>\s*<img src="[./]*([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]+)"/);
+    assert.equal(source, `assets/home/sketch/weekend-hikes.${code}.png`, code);
+    assert.ok(alt.length > 40, `${code}: the picture is described`);
+    // The PNG header holds the pixel size; a redrawn picture of another size must be stated anew.
+    const header = readFileSync(resolve(ROOT, source));
+    assert.equal(header.readUInt32BE(16), Number(width), `${code}: width`);
+    assert.equal(header.readUInt32BE(20), Number(height), `${code}: height`);
+    // The same sketch stands beside the page an agent built from it, in the same language.
+    const [, pair, built] = body.match(/class="hm-built-sketch fl" src="[./]*([^"]+)"[\s\S]*?class="hm-built-page rl" src="[./]*([^"]+)"/);
+    assert.equal(pair, source, `${code}: the built page is shown with this language's sketch`);
+    assert.equal(built, `assets/home/built/weekend-hikes.${code}.jpg`, code);
+    assert.ok(existsSync(resolve(ROOT, built)), built);
+  }
+});

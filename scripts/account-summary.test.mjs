@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 const siteRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const EXPORTED = [
+  "commerceText",
   "accountPlanLabel",
   "accountStatusLabel",
   "accountStatusTone",
@@ -93,7 +94,8 @@ test("interrupted billing does not read the same as a plan without AI", () => {
 test("Classic is a one-time licence, so it is never described as a subscription", () => {
   const active = { plan: "classic", status: "active", allowedMajorVersion: 1 };
   assert.equal(site.accountQuotaLabel(active), "Not included on this plan");
-  assert.match(site.accountPlanNote(active), /^One-time license/);
+  assert.match(site.accountPlanNote(active), /^Lifetime desktop license, including all future version updates/);
+  assert.match(site.accountPlanNote(active), /AI credits come from Plus or Pro/);
 
   // Only reachable through refund or manual revocation, never through expiry.
   const revoked = { plan: "classic", status: "revoked", allowedMajorVersion: 1 };

@@ -1,3 +1,7 @@
+/**
+ * @file generate-sitemap — Build canonical page entries with UTC modification dates.
+ * @module website/scripts
+ */
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -71,7 +75,7 @@ function getLastModified(indexPath) {
 
     const gitDate = execFileSync(
       "git",
-      ["log", "-1", "--format=%cs", "--", relativePath],
+      ["log", "-1", "--format=%cI", "--", relativePath],
       {
         cwd: ROOT_DIR,
         encoding: "utf8",
@@ -80,7 +84,8 @@ function getLastModified(indexPath) {
     ).trim();
 
     if (gitDate) {
-      return gitDate;
+      // Match the UTC date used for uncommitted files across local and CI time zones.
+      return new Date(gitDate).toISOString().slice(0, 10);
     }
   } catch {
     // Fall back to filesystem mtime when the page is not tracked by git yet.

@@ -201,7 +201,7 @@ test("view renders an untrusted device name as text and provides a useful zero s
   assert.equal(
     list.children[0]?.textContent,
     "No device is currently using Professional access. " +
-      "Free Basic sign-in does not use a Professional device slot."
+      "Free sign-in does not use a Professional device slot."
   );
   view.renderReset();
   assert.equal(list.children.length, 0);

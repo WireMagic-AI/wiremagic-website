@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import vm from "node:vm";
 
 const pricingHtml = readFileSync(new URL("../pricing/index.html", import.meta.url), "utf8");
 const privacyHtml = readFileSync(new URL("../privacy/index.html", import.meta.url), "utf8");
@@ -13,6 +14,11 @@ const purchaseHtml = readFileSync(new URL("../purchase/index.html", import.meta.
 const refundHtml = readFileSync(new URL("../refund/index.html", import.meta.url), "utf8");
 const termsHtml = readFileSync(new URL("../terms/index.html", import.meta.url), "utf8");
 const siteJs = readFileSync(new URL("../assets/site.js", import.meta.url), "utf8");
+const purchaseFlowJs = readFileSync(new URL("../assets/purchase-flow.js", import.meta.url), "utf8");
+const purchasePricingJs = readFileSync(new URL("../assets/purchase-pricing.js", import.meta.url), "utf8");
+const pricingContext = vm.createContext({ URL, URLSearchParams });
+vm.runInContext(purchasePricingJs, pricingContext);
+const purchasePricing = pricingContext.WireMagicPurchasePricing;
 const sharedPolicy = readOptionalJson(
   new URL("../../docs/product/commercial-model/public-1.0-policy.fixture.json", import.meta.url),
 );
@@ -26,9 +32,15 @@ test("Privacy lists every plan-specific Share Preview expiry from Pricing", () =
   const expiryDays = [...expiryRow[1].matchAll(/<td>(\d+) days<\/td>/gu)].map(
     (match) => Number(match[1]),
   );
-  assert.deepEqual(expiryDays, [30, 90, 180, 365]);
+  // The pricing page compares the three plans on sale. Privacy also names the period of a Classic
+  // license, which the purchase catalogue still states for the direct Classic link.
+  assert.deepEqual(expiryDays, [30, 180, 365]);
+  const classicShare = purchasePricing.describe(purchasePricing.makeSelection({ plan: "classic" }))
+    .points.find((point) => point.includes("active Share Preview Links"));
+  const everyPlan = [...expiryDays, Number(classicShare.match(/(\d+)-day default expiry/u)[1])].sort((a, b) => a - b);
+  assert.deepEqual(everyPlan, [30, 90, 180, 365]);
 
-  const expectedCopy = `${expiryDays.slice(0, -1).join(", ")}, or ${expiryDays.at(-1)} days`;
+  const expectedCopy = `${everyPlan.slice(0, -1).join(", ")}, or ${everyPlan.at(-1)} days`;
   assert.match(privacyHtml, /the publishing plan's default period/u);
   assert.ok(
     privacyHtml.includes(`currently ${expectedCopy}`),
@@ -45,8 +57,9 @@ test("Plus Share Preview allowance stays aligned across Pricing and Purchase", (
   const activeLinkLimits = [...shareRow[1].matchAll(/<td>(\d+) active/gu)].map(
     (match) => Number(match[1]),
   );
-  assert.deepEqual(activeLinkLimits, [2, 5, 20, 50]);
-  const plusActiveLinkLimit = activeLinkLimits[2];
+  // Free, Plus, Pro: the page no longer has a Classic column.
+  assert.deepEqual(activeLinkLimits, [2, 20, 50]);
+  const plusActiveLinkLimit = activeLinkLimits[1];
 
   const staticPoints = purchaseHtml.match(
     /<ul class="selected-plan-list" data-selected-plan-points>([\s\S]*?)<\/ul>/u,
@@ -57,14 +70,17 @@ test("Plus Share Preview allowance stays aligned across Pricing and Purchase", (
     "Purchase's static Plus fallback must match Pricing",
   );
 
-  const plusPlanCopy = siteJs.match(
-    /plus:\s*\{[\s\S]*?points:\s*\[([\s\S]*?)\]\s*\n\s*\},\s*\n\s*studio:/u,
-  );
-  assert.ok(plusPlanCopy, "site.js must publish Plus purchase-plan points");
-  assert.ok(
-    plusPlanCopy[1].includes(`"${plusActiveLinkLimit} active Share Preview Links"`),
-    "Purchase's JavaScript Plus copy must match Pricing",
-  );
+  for (const interval of ["annual", "monthly"]) {
+    const copy = purchasePricing.describe(purchasePricing.makeSelection({
+      plan: "plus", interval, offer: "standard"
+    }));
+    const sharePoint = copy.points.find((point) => point.includes("active Share Preview Links"));
+    assert.equal(
+      sharePoint,
+      `${plusActiveLinkLimit} active Share Preview Links · 180-day default expiry`,
+      `Purchase's runtime Plus ${interval} copy must match Pricing`,
+    );
+  }
 });
 
 test(
@@ -78,7 +94,7 @@ test(
     const pricingLimits = [...shareRow[1].matchAll(/<td>(\d+) active/gu)].map(
       (match) => Number(match[1]),
     );
-    const fixtureLimits = ["free", "classic", "plus", "pro"].map(
+    const fixtureLimits = ["free", "plus", "pro"].map(
       (plan) => sharedPolicy.sharePreview[plan].activeLinkLimit,
     );
     assert.deepEqual(pricingLimits, fixtureLimits);
@@ -117,11 +133,19 @@ test("Managed Payments disclosures stay aligned across commercial pages", () => 
 });
 
 test("Purchase submits one versioned, complete disclosure bundle", () => {
-  assert.match(siteJs, /const PURCHASE_DISCLOSURE_VERSION = "2026-08-04\.v1"/u);
+  assert.match(siteJs, /const PURCHASE_DISCLOSURE_VERSION = purchasePricing\?\.disclosure/u);
+  assert.equal(purchasePricing.disclosure, "2026-09-20.v2");
+  assert.match(siteJs, /version: PURCHASE_DISCLOSURE_VERSION/u);
   assert.match(siteJs, /termsAccepted: true/u);
   assert.match(siteJs, /refundPolicyAccepted: true/u);
   assert.match(siteJs, /immediateDeliveryRequested: true/u);
-  assert.match(siteJs, /disclosure: payload\.disclosure/u);
+  assert.match(purchaseFlowJs, /consent\?\.version !== options\.pricing\.disclosure/u);
+  assert.match(purchaseFlowJs, /consent\.termsAccepted !== true/u);
+  assert.match(purchaseFlowJs, /consent\.refundPolicyAccepted !== true/u);
+  assert.match(purchaseFlowJs, /consent\.immediateDeliveryRequested !== true/u);
+  assert.match(purchaseFlowJs, /disclosure: snapshot\.disclosure/u);
+  assert.match(siteJs, /if \(!identity\) return billingJson\("\/billing\/purchase\/start", payload\)/u);
+  assert.match(siteJs, /useAccountEmail: true, expectedAccountId: identity\.id, expectedEmail: identity\.email/u);
 });
 
 function readOptionalJson(url) {

@@ -1,4 +1,25 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap");
+/* Fonts are served from this site: no request leaves for a font host. Licences are beside them. */
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("./fonts/Newsreader-Italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --bg: #faf9f6;
@@ -38,7 +59,8 @@
   --font-display:
     "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --font-hand: "Kalam", "Inter", cursive;
+  --font-accent: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 * {
@@ -613,6 +635,10 @@ code {
   gap: 1rem;
 }
 
+.feature-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .feature-card {
   padding: 1.5rem;
 }
@@ -1000,6 +1026,13 @@ code {
   font-size: 1.6rem;
   font-weight: 650;
   line-height: 1.2;
+}
+
+.prose .release-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
 }
 
 .prose p {
@@ -2040,7 +2073,7 @@ code {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .header-inner {
     height: 62px;
   }
@@ -2075,7 +2108,9 @@ code {
   .header-cta {
     display: none;
   }
+}
 
+@media (max-width: 760px) {
   .hero {
     min-height: auto;
   }

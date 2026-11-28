@@ -1,33 +1,43 @@
 # WireMagic
 
-> WireMagic is an AI-powered desktop wireframing app for product makers, built by Yibi AI LLC. AI drafts wireframes as real, editable controls — never static images — in local files the user owns. It is also a modern Balsamiq Desktop replacement: it opens .bmpr files free in a read-only preview and converts them into fully editable local projects on paid plans.
+> WireMagic is a free desktop canvas for wireframes and diagrams that a person and their AI agent both draw on, built by Yibi AI LLC. An agent connected over MCP draws real, editable controls and reads what the person sketched as structure, not pixels. Projects are local files the user owns. It also opens Balsamiq .bmpr files and converts them into editable projects.
 
 Key facts:
 
-- Tagline: "AI drafts it. You hold the pen."
+- Tagline: "One canvas for you and your AI agent."
 - Platforms: macOS (Apple silicon and Intel) and Windows x64 desktop app, with automatic updates. Projects are local .wiremagic files.
-- Plans: Free Basic (free forever, real local editor, up to 3 pages per project), Classic (one-time license), Plus and Pro (subscriptions that add built-in AI drafting and larger sharing quotas). Local files stay editable under Free Basic rules if a subscription ends.
-- AI: describe a screen in plain language and AI drafts it as native, editable controls; revisions happen in conversation and every AI change is undoable. Built-in AI drafting is on Plus and Pro.
-- Agent Bridge (MCP, Beta): Claude Code, Cursor, Codex, or any MCP-capable agent can operate the canvas locally with the same editable controls, on every plan including Free Basic.
+- Agent Bridge (MCP, Beta): Claude Code, Cursor, Codex, or any MCP-capable agent can draw on and read the open canvas through 39 tools and 93 native controls (wireframe controls, flow shapes, architecture nodes). It listens on 127.0.0.1 only and is part of every plan, including Free. The agent can ask what the user changed since its last write and carry on from the user's version.
+- Plans: Free (free forever, the whole local editor: unlimited pages and projects, BMPR conversion and alternative designs; exports carry a small WireMagic mark), Plus and Pro (subscriptions that add built-in AI drafting, export without the mark and larger sharing quotas). A one-time plan, Signature, is announced as coming soon. Local files stay fully editable if a subscription ends.
+- Built-in AI: describe a screen in plain language and AI drafts it as native, editable controls; every AI change is undoable. Built-in AI is on Plus and Pro. Drawing with your own agent over MCP needs no WireMagic AI plan.
+- Replay: any page can be replayed stroke by stroke and saved as a video.
 - Sharing: Share Preview Links publish static snapshots for review; the editable project never leaves the user's machine.
+- Gallery: architecture diagrams of SQLite, Redis and Kubernetes drawn by an agent, with every arrow checked against the source at a pinned commit.
 
 ## Product
 
-- [Home](https://wiremagic.ai/): what WireMagic is and how AI drafting works
+- [Home](https://wiremagic.ai/): what WireMagic is and how you and your agent share one canvas
+- [Gallery](https://wiremagic.ai/gallery/): codebases drawn by an agent, with a replay, the project file and the evidence for every arrow
+- [SQLite, drawn](https://wiremagic.ai/gallery/sqlite/): how one SQL statement runs, from the compiler to the file
+- [Redis, drawn](https://wiremagic.ai/gallery/redis/): what one SET command touches on its way through
+- [Kubernetes, drawn](https://wiremagic.ai/gallery/kubernetes/): from kubectl apply to a running container
 - [AI wireframe tool](https://wiremagic.ai/ai-wireframe-tool/): AI wireframes as editable controls vs. image-based mockup generators
 - [Balsamiq Desktop replacement](https://wiremagic.ai/balsamiq-desktop-replacement/): migration path for Balsamiq users, BMPR preview and conversion
-- [Open BMPR files](https://wiremagic.ai/bmpr-import/): free BMPR viewer with a full import report
-- [Pricing](https://wiremagic.ai/pricing/): Free Basic, Classic, Plus, and Pro plan comparison
+- [Install and update](https://wiremagic.ai/help/install-and-update/): download selection, installation, first project, updates
+- [Purchase and account](https://wiremagic.ai/help/purchase-and-account/): purchase email, activation, missing plans, billing and devices
+- [Open BMPR files](https://wiremagic.ai/bmpr-import/): open and convert BMPR files for free, with a full import report
+- [Pricing](https://wiremagic.ai/pricing/): Free, Plus and Pro plan comparison
 - [Download](https://wiremagic.ai/download/): macOS and Windows builds, free to start
 - [Changelog](https://wiremagic.ai/changelog/): release notes
 
 ## Help
 
 - [Help home](https://wiremagic.ai/help/): all guides
+- [Install and update](https://wiremagic.ai/help/install-and-update/): download selection, installation, first project, updates
+- [Purchase and account](https://wiremagic.ai/help/purchase-and-account/): purchase email, activation, missing plans, billing and devices
 - [Open BMPR files](https://wiremagic.ai/help/open-bmpr-files/): preview, import report, editable conversion
 - [Plans & View-Only](https://wiremagic.ai/help/plans-and-view-only/): what each plan includes and what happens when a subscription ends
 - [AI basics](https://wiremagic.ai/help/ai-basics/): drafts, revisions, and how credits work
-- [AI & your data](https://wiremagic.ai/help/ai-and-your-data/): exactly what an AI request sends and what never leaves the device
+- [AI & your data](https://wiremagic.ai/help/ai-and-your-data/): request context, local project files, processing and privacy details
 - [Share Preview Links](https://wiremagic.ai/help/share-preview-links/): what a link contains, protection, expiry, revocation
 - [Agent Bridge (MCP)](https://wiremagic.ai/help/agent-bridge/): connecting AI agents to the canvas
 

@@ -15,6 +15,9 @@
   const SDK_INTEGRITY =
     "sha384-ifHbN4qCg4r/AVId0apore3EJ4Acl5iEM4Tecp66augjPq0yH2vok9zSoFf6ZB2M";
   const ACCOUNT_IDENTITY_STORAGE_KEY = "wiremagic.analyticsAccountIdentity.v1";
+  const GOOGLE_ADS_ID_PATTERN = /^AW-[0-9]{6,20}$/u;
+  const GOOGLE_ADS_LABEL_PATTERN = /^[A-Za-z0-9_-]{6,100}$/u;
+  const GOOGLE_ADS_SESSION_STORAGE_KEY = "wiremagic.googleAdsAttributedSession.v1";
   const ATTRIBUTION_STORAGE_KEY = "wiremagic.analyticsAttribution.v1";
   const MAX_PENDING_OPERATIONS = 50;
   const ACCOUNT_FRESHNESS_MS = 24 * 60 * 60 * 1000;
@@ -26,14 +29,42 @@
   const HOSTNAME_PATTERN = /^(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/u;
 
   const PAGE_SURFACES = Object.freeze({
+    // Only published localized routes share these existing bounded surfaces.
+    ...Object.fromEntries(["zh-CN", "zh-TW", "ja", "de", "fr", "es", "pt-BR"].flatMap(locale =>
+      Object.entries({ "": "home", about: "about", pricing: "pricing", download: "download",
+        "ai-wireframe-tool": "ai_wireframe_tool", "bmpr-import": "bmpr_import",
+        help: "help", "help/install-and-update": "help_install_and_update",
+        "help/purchase-and-account": "help_purchase_and_account", "help/ai-basics": "help_ai_basics",
+        "help/open-bmpr-files": "help_open_bmpr_files", "help/plans-and-view-only": "help_plans_and_view_only",
+        "help/ai-and-your-data": "help_ai_and_your_data", "help/share-preview-links": "help_share_preview_links",
+        "help/agent-bridge": "help_agent_bridge" })
+        .map(([route, surface]) => [`/${locale}/${route ? `${route}/` : ""}`, surface]))),
+    // gallery-surfaces:start (written by scripts/site/gallery.mjs)
+    "/gallery/": "gallery",
+    "/gallery/kubernetes/": "gallery_kubernetes",
+    "/gallery/redis/": "gallery_redis",
+    "/gallery/sqlite/": "gallery_sqlite",
+    // gallery-surfaces:end
     "/": "home",
     "/about/": "about",
     "/account/": "account",
+    "/ai-wireframe-tool/": "ai_wireframe_tool",
     "/balsamiq-desktop-replacement/": "balsamiq_replacement",
     "/billing/cancel/": "billing_cancel",
     "/billing/success/": "billing_success",
+    "/bmpr-import/": "bmpr_import",
+    "/changelog/": "changelog",
     "/contact/": "contact",
     "/download/": "download",
+    "/help/": "help",
+    "/help/install-and-update/": "help_install_and_update",
+    "/help/purchase-and-account/": "help_purchase_and_account",
+    "/help/agent-bridge/": "help_agent_bridge",
+    "/help/ai-and-your-data/": "help_ai_and_your_data",
+    "/help/ai-basics/": "help_ai_basics",
+    "/help/open-bmpr-files/": "help_open_bmpr_files",
+    "/help/plans-and-view-only/": "help_plans_and_view_only",
+    "/help/share-preview-links/": "help_share_preview_links",
     "/pricing/": "pricing",
     "/privacy/": "privacy",
     "/purchase/": "purchase",
@@ -51,6 +82,7 @@
       "device_release"
     ]),
     billingInterval: enumSanitizer(["monthly", "annual"]),
+    billingKind: enumSanitizer(["standard", "classic_addon"]),
     ctaAction: enumSanitizer(["release_status", "purchase", "download"]),
     downloadArchitecture: enumSanitizer(["arm64", "x64", "universal", "unknown"]),
     downloadChannel: enumSanitizer(["stable"]),
@@ -64,7 +96,10 @@
       "provider",
       "unknown"
     ]),
-    failureStage: enumSanitizer(["form_validation", "purchase_start", "checkout_session"]),
+    failureStage: enumSanitizer(["form_validation", "purchase_start", "checkout_session", "checkout_abandon"]),
+    identityMethod: enumSanitizer(["account_session", "email_entry"]),
+    offer: enumSanitizer(["standard", "plus_intro", "classic_launch"]),
+    purchaseEntrySurface: enumSanitizer(["pricing", "desktop_handoff", "billing_cancel", "direct_unknown"]),
     outcome: enumSanitizer(["succeeded", "failed", "local_only"]),
     pageSurface: enumSanitizer(PAGE_SURFACE_VALUES),
     plan: enumSanitizer(["classic", "plus", "studio"]),
@@ -77,18 +112,23 @@
     "website.page_viewed": eventDefinition(["pageSurface"]),
     "website.cta_clicked": eventDefinition(
       ["sourceSurface", "targetSurface", "ctaAction", "purchaseEnabled"],
-      ["plan", "billingInterval"]
+      ["plan", "billingInterval", "billingKind", "offer"]
     ),
     "website.pricing_interval_changed": eventDefinition(["billingInterval"]),
-    "website.purchase_form_accepted": eventDefinition(["plan"], ["billingInterval"]),
-    "website.checkout_redirected": eventDefinition(["plan"], ["billingInterval"]),
+    "website.purchase_quote_viewed": eventDefinition(
+      ["plan", "offer", "purchaseEntrySurface"], ["billingInterval", "billingKind", "identityMethod"]
+    ),
+    "website.purchase_submit_clicked": eventDefinition(["plan", "offer"], ["billingInterval", "billingKind", "identityMethod"]),
+    "website.purchase_form_accepted": eventDefinition(["plan"], ["billingInterval", "billingKind", "offer", "identityMethod"]),
+    "website.checkout_redirected": eventDefinition(["plan"], ["billingInterval", "billingKind", "offer", "identityMethod"]),
     "website.purchase_flow_failed": eventDefinition(
       ["failureStage", "failureCategory"],
-      ["plan", "billingInterval"]
+      ["plan", "billingInterval", "billingKind", "offer", "identityMethod"]
     ),
+    "website.purchase_plan_change_completed": eventDefinition(["plan", "offer"], ["billingInterval", "billingKind", "identityMethod"]),
     "website.purchase_status_resolved": eventDefinition(
       ["purchaseStatus"],
-      ["plan", "billingInterval"]
+      ["plan", "billingInterval", "billingKind", "offer"]
     ),
     "website.account_action_completed": eventDefinition(
       ["accountAction", "outcome"],
@@ -110,6 +150,14 @@
     ? siteConfig.siteRelease
     : "local";
   const enabled = siteConfig.analyticsEnabled === true && API_KEY_PATTERN.test(apiKey);
+  const googleAdsConversionId = siteConfig.googleAdsConversionId ?? "";
+  const googleAdsDownloadLabel = siteConfig.googleAdsDownloadLabel ?? "";
+  const googleAdsEnabled =
+    siteConfig.googleAdsEnabled === true &&
+    environment === "production" &&
+    GOOGLE_ADS_ID_PATTERN.test(googleAdsConversionId) &&
+    GOOGLE_ADS_LABEL_PATTERN.test(googleAdsDownloadLabel);
+  const googleAdsSessionEligible = googleAdsEnabled && isGoogleAdsAttributedSession();
   const pendingOperations = [];
   const attribution = enabled ? captureSessionAttribution() : {};
   let sdkReady = false;
@@ -119,12 +167,14 @@
     currentPageSurface,
     flush,
     identifyAccount,
+    reportInstallerDownloadConversion,
     resetAccount,
     surfaceForUrl,
     track
   });
   window.WireMagicAnalytics = analytics;
 
+  if (googleAdsSessionEligible) loadGoogleAdsTag();
   if (!enabled) return;
 
   enqueue({ kind: "reconcile", marker: readAccountIdentityMarker() });
@@ -162,6 +212,54 @@
     } catch {
       // Analytics must never interfere with navigation or account/billing flows.
     }
+  }
+
+  function reportInstallerDownloadConversion() {
+    if (!googleAdsSessionEligible) return false;
+    try {
+      window.gtag("event", "conversion", {
+        send_to: `${googleAdsConversionId}/${googleAdsDownloadLabel}`
+      });
+    } catch {
+      return false;
+    }
+    return true;
+  }
+
+  function isGoogleAdsAttributedSession() {
+    if (readBrowserStorage("sessionStorage", GOOGLE_ADS_SESSION_STORAGE_KEY) === true) {
+      return true;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const hasGoogleClickId = ["gclid", "dclid", "gbraid", "wbraid"].some((key) =>
+      params.has(key)
+    );
+    const hasGoogleCpcUtm =
+      params.get("utm_source")?.toLowerCase() === "google" &&
+      params.get("utm_medium")?.toLowerCase() === "cpc";
+    if (!hasGoogleClickId && !hasGoogleCpcUtm) return false;
+
+    // Persist only eligibility, never the advertising click identifier itself.
+    writeBrowserStorage("sessionStorage", GOOGLE_ADS_SESSION_STORAGE_KEY, true);
+    return true;
+  }
+
+  function loadGoogleAdsTag() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function gtag() {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", googleAdsConversionId, {
+      allow_enhanced_conversions: false
+    });
+
+    const script = document.createElement("script");
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAdsConversionId)}`;
+    script.async = true;
+    script.dataset.wiremagicGoogleAds = "true";
+    document.head.append(script);
   }
 
   function enqueue(operation) {
@@ -281,9 +379,25 @@
   }
 
   function hasValidEventSemantics(eventName, properties) {
+    if (properties.offer === "plus_intro" &&
+        (properties.plan !== "plus" || properties.billingInterval !== "monthly" ||
+         properties.billingKind === "classic_addon")) {
+      return false;
+    }
+    if (properties.billingKind !== undefined &&
+        (properties.plan === "classic" ||
+         (properties.billingKind === "classic_addon" && properties.offer !== undefined &&
+          properties.offer !== "standard"))) return false;
+    if (properties.offer === "classic_launch" &&
+        (properties.plan !== "classic" || properties.billingInterval !== undefined)) {
+      return false;
+    }
     if (
+      eventName === "website.purchase_quote_viewed" ||
+      eventName === "website.purchase_submit_clicked" ||
       eventName === "website.purchase_form_accepted" ||
-      eventName === "website.checkout_redirected"
+      eventName === "website.checkout_redirected" ||
+      eventName === "website.purchase_plan_change_completed"
     ) {
       const subscription = properties.plan === "plus" || properties.plan === "studio";
       return subscription

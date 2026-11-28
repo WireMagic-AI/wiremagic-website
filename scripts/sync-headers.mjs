@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-// Single source of truth for the shared site header.
+/**
+ * @file sync-headers — Synchronize English and localized public navigation.
+ * @module website/scripts
+ */
 //
 // Like sync-footers.mjs: the site has no build step, so every page carries a
 // copy of the header. This script rewrites them from one template with
@@ -10,6 +13,9 @@
 //   node scripts/sync-headers.mjs           # rewrite drifted headers
 //   node scripts/sync-headers.mjs --check   # exit 1 if any page drifted
 
+import { localizedPage, PRIMARY_NAV } from "./i18n/manifest.mjs";
+import { languageMenu, localizedHeader, copy } from "./i18n/render.mjs";
+
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,15 +23,6 @@ import { fileURLToPath } from "node:url";
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const EXCLUDED_DIRS = new Set([".site-dist", "node_modules", ".git", ".wrangler"]);
 const HEADER_PATTERN = /<header class="site-header"[\s\S]*?<\/header>/;
-
-// Primary nav: label -> section directory ("" is the home page).
-const NAV_SECTIONS = [
-  ["Home", ""],
-  ["Pricing", "pricing"],
-  ["Help", "help"],
-  ["About", "about"],
-  ["Account", "account"],
-];
 
 // Pages whose header CTA intentionally differs from the standard Download
 // button, keyed by page directory.
@@ -70,7 +67,8 @@ function relHref(pageDir, targetDir) {
 }
 
 function buildNav(pageDir) {
-  return NAV_SECTIONS.map(([label, section]) => {
+  return PRIMARY_NAV.map(([key, section]) => {
+    const label = copy.en.common[key];
     const inSection =
       section === ""
         ? pageDir === ""
@@ -94,7 +92,9 @@ function standardCta(pageDir) {
           >`;
 }
 
-function buildHeader(pageDir) {
+export function buildHeader(pageDir) {
+  const localized = localizedPage(pageDir);
+  if (localized) return localizedHeader(localized.code, localized.route);
   const home = relHref(pageDir, "");
   const assets = home === "./" ? "./assets/" : `${home}assets/`;
   const cta = (CTA_OVERRIDES[pageDir] ?? standardCta)(pageDir);
@@ -110,6 +110,7 @@ function buildHeader(pageDir) {
 ${buildNav(pageDir)}
         </nav>
         <div class="header-actions">
+          ${languageMenu("en", pageDir)}
           ${cta}
           <button
             class="nav-toggle"
@@ -137,6 +138,7 @@ function collectPages(dir, pages = []) {
   return pages;
 }
 
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
 const checkMode = process.argv.includes("--check");
 const drifted = [];
 const skipped = [];
@@ -174,4 +176,6 @@ if (checkMode) {
 }
 if (skipped.length > 0) {
   console.log(`Pages without a site header (skipped): ${skipped.join(", ")}`);
+}
+
 }
