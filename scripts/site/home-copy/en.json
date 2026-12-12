@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic: one canvas for you and your AI agent",
+  "title": "WireMagic: Draw it to life. Free wireframe and diagram tool",
   "description": "A free desktop canvas for wireframes and diagrams that your AI agent can draw on and read. Sketch a screen and your agent builds from it. Ask for a diagram and it draws real, editable objects. Your files stay on your disk.",
   "hero": {
-    "heading": "One canvas for you and {your AI agent.}",
-    "lede": "Sketch a screen, or ask your agent to draw it. What you draw does not stay a drawing.",
+    "heading": "Draw it {to life.}",
+    "lede": ["A free desktop canvas for wireframes and diagrams.", "Sketch a screen, and your AI agent builds it."],
     "download": "Download free",
     "connect": "Connect your agent",
     "verse": [

@@ -4,7 +4,7 @@
 
 Key facts:
 
-- Tagline: "One canvas for you and your AI agent."
+- Tagline: "Draw it to life."
 - Platforms: macOS (Apple silicon and Intel) and Windows x64 desktop app, with automatic updates. Projects are local .wiremagic files.
 - Agent Bridge (MCP, Beta): Claude Code, Cursor, Codex, or any MCP-capable agent can draw on and read the open canvas through 39 tools and 93 native controls (wireframe controls, flow shapes, architecture nodes). It listens on 127.0.0.1 only and is part of every plan, including Free. The agent can ask what the user changed since its last write and carry on from the user's version.
 - Plans: Free (free forever, the whole local editor: unlimited pages and projects, BMPR conversion and alternative designs; exports carry a small WireMagic mark), Plus and Pro (subscriptions that add built-in AI drafting, export without the mark and larger sharing quotas). A one-time plan, Signature, is announced as coming soon. Local files stay fully editable if a subscription ends.

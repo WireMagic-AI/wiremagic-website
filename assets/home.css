@@ -94,7 +94,11 @@
 .home2 .hm-copy { position: absolute; left: 50%; top: 43%; transform: translate(-50%, -50%); width: min(900px, 90vw); text-align: center; z-index: 4; pointer-events: none; }
 .home2 .hm-scene h1, .home2 .hm-scene h2 { font: 400 clamp(46px, 6.5vw, 98px)/0.97 var(--serif); letter-spacing: -0.02em; }
 .home2 h1 em, .home2 h2 em { font-style: italic; color: var(--seal); }
-.home2 .hm-lede { margin: 26px auto 0; max-width: 30em; font-size: 19px; line-height: 1.55; color: var(--ink-2); }
+/* A headline short enough for one line: larger, and never broken. */
+.home2 .hm-scene h1.hm-one { font-size: clamp(54px, 8.4vw, 124px); white-space: nowrap; }
+/* The lede is two sentences, one to a line; on a narrow screen they run on as a paragraph. */
+.home2 .hm-lede { margin: 30px auto 0; max-width: 44em; font-size: 20px; line-height: 1.6; color: var(--ink-2); text-wrap: balance; }
+.home2 .hm-lede span { display: block; }
 .home2 .hm-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
 .home2 .hm-hero .hm-copy > * { animation: hm-rise 1.3s var(--ease) backwards; }
 .home2 .hm-hero .hm-copy > :nth-child(2) { animation-delay: 0.18s; }
@@ -303,6 +307,7 @@
   .home2 .hm-hero { min-height: 640px; }
   .home2 .hm-copy { top: 40%; }
   .home2 .hm-lede { font-size: 17px; }
+  .home2 .hm-lede span { display: inline; }
   .home2 .hm-btn { height: 50px; padding: 0 22px; font-size: 16px; }
   .home2 .hm-why { grid-template-columns: 1fr; }
   .home2 .hm-why > div, .home2 .hm-why > div + div { padding: 28px 0 0; border-left: 0; }
@@ -332,6 +337,14 @@ html:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) .home2 :is(h1, h2, .hm-big) { fon
 html:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) .home2 :is(h1, h2) em { font-style: normal; display: inline-block; max-width: 100%; }
 html:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) .home2 .hm-scene :is(h1, h2) { font-size: clamp(36px, 5.4vw, 80px); line-height: 1.2; }
 html:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) .home2 .hm-scene :is(h1, h2) em { display: block; }
+/* Four characters and a full stop: one line, spaced out. The full stop sits in the left of its square
+   and the spacing trails the last character, so the line is nudged right to centre what the eye sees. */
+html:is(:lang(zh-CN), :lang(zh-TW)) .home2 .hm-scene h1.hm-one { font-size: clamp(min(54px, 14.6vw), 8.4vw, 124px); letter-spacing: 0.08em; padding-left: 0.66em; }
+html:is(:lang(zh-CN), :lang(zh-TW)) .home2 .hm-scene h1.hm-one em { display: inline; }
+/* The same nudge for the lede's lines, which also end in a full stop, where each sentence has its own line. */
+@media (min-width: 641px) {
+  html:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) .home2 .hm-lede span { padding-left: 0.5em; }
+}
 /* Japanese headlines are long: small enough for the emphasised line to stay whole, and broken by phrase where it cannot. */
 html:lang(ja) .home2 .hm-scene :is(h1, h2) { font-size: clamp(24px, 3.6vw, 54px); line-height: 1.34; }
 html:lang(ja) .home2 :is(h1, h2) { word-break: auto-phrase; }

@@ -24,7 +24,7 @@
     "product": "Product",
     "resources": "Resources",
     "company": "Company",
-    "footer": "One canvas for you and your AI agent.",
+    "footer": "Draw it to life.",
     "rights": "All rights reserved.",
     "plans": "Pricing",
     "data": "How AI uses your data (English)",
@@ -243,6 +243,8 @@
     "getTitle": "Get WireMagic",
     "getIntro": "Download WireMagic for macOS or Windows.",
     "bmprKicker": "Your Balsamiq projects have more to give. Bring them with you.",
+    "bmprEndOfSale": "Balsamiq for Desktop stops selling on December 31, 2026.",
+    "bmprEndOfSaleLink": "What changes, and your options",
     "onPage": "On this page",
     "jump": [
       "How import works",

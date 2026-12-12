@@ -24,7 +24,7 @@
     "product": "製品",
     "resources": "資料",
     "company": "運営",
-    "footer": "あなたと AI エージェントが一緒に描く、ひとつのキャンバス。",
+    "footer": "描いたものが、本物になる。",
     "rights": "All rights reserved.",
     "plans": "料金",
     "data": "AI によるデータの取り扱い（英語）",
@@ -243,6 +243,8 @@
     "getTitle": "WireMagic を使う",
     "getIntro": "macOS・Windows 版をダウンロードできます。",
     "bmprKicker": "これまでの Balsamiq の仕事を、次につなげましょう。",
+    "bmprEndOfSale": "Balsamiq for Desktop は 2026 年 12 月 31 日で販売を終了します。",
+    "bmprEndOfSaleLink": "何が変わり、どんな選択肢があるか",
     "onPage": "このページの内容",
     "jump": [
       "読み込みの手順",

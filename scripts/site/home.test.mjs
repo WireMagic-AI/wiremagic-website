@@ -9,7 +9,7 @@ import test from 'node:test';
 
 import { LOCALES } from '../i18n/manifest.mjs';
 import { checkHandFont, homeCopy, renderHome } from './home.mjs';
-import { ROOT } from './page.mjs';
+import { ROOT, escapeHtml } from './page.mjs';
 
 const main = (html) => html.match(/<main\b[\s\S]*?<\/main>/)[0];
 
@@ -19,12 +19,29 @@ test('every language renders one headline, both calls to action and no stray mar
     const body = main(html);
     assert.match(html, new RegExp(`<html lang="${code}">`), code);
     assert.equal((body.match(/<h1\b/g) ?? []).length, 1, `${code}: one h1`);
-    assert.match(body, /<h1><em>|<h1>[^<]+<em>[^<]+<\/em>/, `${code}: the headline has its emphasised part`);
+    assert.match(body, /<h1[^>]*><em>|<h1[^>]*>[^<]+<em>[^<]+<\/em>/, `${code}: the headline has its emphasised part`);
     assert.equal((body.match(/data-purchase-cta\b/g) ?? []).length, 2, `${code}: download buttons`);
     // A curly brace left in the text means an emphasis marker was not turned into markup.
     const text = body.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');
     assert.doesNotMatch(text, /[{}]/, `${code}: stray emphasis marker`);
   }
+});
+
+test('a headline short enough for one line is marked so, and the lede has one line per sentence', () => {
+  for (const { code } of LOCALES) {
+    const copy = homeCopy(code);
+    const body = main(renderHome(code));
+    const lede = body.match(/<p class="hm-lede">([\s\S]*?)<\/p>/)[1];
+    assert.equal(copy.hero.lede.length, 2, `${code}: the lede is two sentences`);
+    // Each sentence whole in its own span, in order. Between them: a space in Latin text, nothing
+    // after a full-width full stop.
+    const [first, second] = copy.hero.lede.map(escapeHtml);
+    const gap = copy.hero.lede[0].endsWith('。') ? '' : ' ';
+    assert.equal(lede, `<span>${first}</span>${gap}<span>${second}</span>`, `${code}: lede lines`);
+  }
+  // The three headlines that stand on one line today. The others wrap and keep the usual size.
+  for (const code of ['en', 'zh-CN', 'zh-TW']) assert.match(main(renderHome(code)), /<h1 class="hm-one">/, code);
+  for (const code of ['ja', 'fr', 'es', 'de', 'pt-BR']) assert.doesNotMatch(main(renderHome(code)), /hm-one/, code);
 });
 
 test('every section stands once, in order, and the plans are the three in theirs', () => {

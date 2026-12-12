@@ -44,8 +44,8 @@ test("accepts the intended public file types", async () => {
 test("the reviewed inventory exactly matches the checked-in public source tree", async () => {
   // Reviewed public files include 105 translated pages, nine English help pages, shared help styles,
   // three self-hosted fonts with their licence files, and the gallery: its index, stylesheet and
-  // three pieces of five files each.
-  assert.equal(PUBLIC_SITE_PATHS.length, 240);
+  // three pieces of five files each. The Balsamiq end-of-sale page and its stylesheet are two more.
+  assert.equal(PUBLIC_SITE_PATHS.length, 242);
   await assert.doesNotReject(assertPublicSiteTree(SITE_ROOT, shouldExcludeRootEntry));
 });
 

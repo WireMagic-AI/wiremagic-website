@@ -1,0 +1,21 @@
+/* The Balsamiq for Desktop end-of-sale explainer: a plain reading page. */
+.eos-hero { padding: 3.5rem 1rem; }
+.eos-hero .eos-hero-inner { text-align: left; }
+.eos-hero h1 { max-width: 18ch; }
+.eos-hero .hero-kicker, .eos-hero .hero-copy { max-width: 46em; }
+.eos-table-wrap { max-width: 860px; }
+.eos-table { min-width: 0; }
+.eos-table th[scope="row"] { white-space: nowrap; text-align: left; font-weight: 600; }
+.eos-table td { text-align: left; }
+.eos-source { max-width: 860px; margin-top: 14px; font-size: 14px; color: var(--muted, #6b655c); }
+.eos-list { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 8px; list-style: disc; }
+.eos-list li::marker { color: var(--seal, #b5382a); }
+.eos-note { max-width: 860px; margin-top: 28px; padding: 20px 24px; border-left: 3px solid var(--seal, #b5382a); background: rgba(0, 0, 0, 0.03); border-radius: 0 10px 10px 0; }
+.eos-note h3 { margin: 0 0 6px; }
+.eos-note p { margin: 0; }
+.eos-steps { max-width: 860px; margin: 0 0 28px; padding-left: 1.3em; display: grid; gap: 12px; font-size: 17px; line-height: 1.6; }
+.eos-source a, .eos-note a, a.eos-link { color: var(--seal, #b5382a); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 640px) {
+  .eos-table th[scope="row"] { white-space: normal; width: 38%; }
+  .eos-steps { font-size: 16px; }
+}

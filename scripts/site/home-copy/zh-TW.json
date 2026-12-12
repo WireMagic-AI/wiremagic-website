@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic 逸筆：一張畫布，你和 AI agent 一起畫",
+  "title": "WireMagic 逸筆：落筆成真。免費的線框圖與流程圖工具",
   "description": "免費的桌面畫布，用來畫線框圖和圖表，你的 AI agent 既能在上面畫，也能讀懂上面的內容。你畫介面草圖，agent 照著做出來；你要一張圖，它畫出的是可以修改的真實物件。檔案留在你自己的硬碟上。",
   "hero": {
-    "heading": "一張畫布，{你和 AI agent 一起畫。}",
-    "lede": "畫一個介面草圖，或者讓你的 agent 來畫。畫出來的，不會只停在紙上。",
+    "heading": "落筆{成真。}",
+    "lede": ["免費的桌面畫布，畫線框圖，也畫流程圖。", "畫個介面草圖，AI agent 照著把它做出來。"],
     "download": "免費下載",
     "connect": "連接你的 agent",
     "verse": [

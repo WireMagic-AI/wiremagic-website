@@ -24,7 +24,7 @@
     "product": "Produto",
     "resources": "Recursos",
     "company": "Empresa",
-    "footer": "Um canvas para você e seu agente de IA.",
+    "footer": "Dê vida aos seus esboços.",
     "rights": "Todos os direitos reservados.",
     "plans": "Preços",
     "data": "Como a IA usa seus dados (inglês)",
@@ -243,6 +243,8 @@
     "getTitle": "Baixe o WireMagic",
     "getIntro": "O WireMagic está disponível para macOS e Windows.",
     "bmprKicker": "Seus projetos do Balsamiq ainda têm muito a oferecer. Traga-os com você.",
+    "bmprEndOfSale": "O Balsamiq for Desktop deixará de ser vendido em 31 de dezembro de 2026.",
+    "bmprEndOfSaleLink": "O que muda e quais são as suas opções",
     "onPage": "Nesta página",
     "jump": [
       "Como importar",

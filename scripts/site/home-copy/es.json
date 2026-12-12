@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic: un lienzo para ti y tu agente de IA",
+  "title": "WireMagic: da vida a tus bocetos. Herramienta gratuita de wireframes y diagramas",
   "description": "Un lienzo de escritorio gratuito para wireframes y diagramas en el que tu agente de IA puede dibujar y leer. Boceta una pantalla y tu agente construye a partir de ella. Pide un diagrama y dibuja objetos reales y editables. Tus archivos se quedan en tu disco.",
   "hero": {
-    "heading": "Un lienzo para ti {y tu agente de IA.}",
-    "lede": "Boceta una pantalla o pide a tu agente que la dibuje. Lo que dibujas no se queda en dibujo.",
+    "heading": "Da vida {a tus bocetos.}",
+    "lede": ["Un lienzo de escritorio gratuito para wireframes y diagramas.", "Boceta una pantalla y tu agente de IA la construye."],
     "download": "Descargar gratis",
     "connect": "Conectar tu agente",
     "verse": [

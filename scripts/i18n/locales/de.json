@@ -24,7 +24,7 @@
     "product": "Produkt",
     "resources": "Ressourcen",
     "company": "Unternehmen",
-    "footer": "Eine Leinwand für dich und deinen KI-Agenten.",
+    "footer": "Erweck deine Skizzen zum Leben.",
     "rights": "Alle Rechte vorbehalten.",
     "plans": "Preise",
     "data": "So verwendet die KI deine Daten (Englisch)",
@@ -243,6 +243,8 @@
     "getTitle": "WireMagic herunterladen",
     "getIntro": "WireMagic gibt es für macOS und Windows.",
     "bmprKicker": "In deinen Balsamiq-Projekten steckt noch mehr. Nimm sie mit.",
+    "bmprEndOfSale": "Balsamiq for Desktop wird nach dem 31. Dezember 2026 nicht mehr verkauft.",
+    "bmprEndOfSaleLink": "Was sich ändert und welche Möglichkeiten du hast",
     "onPage": "Auf dieser Seite",
     "jump": [
       "So funktioniert der Import",

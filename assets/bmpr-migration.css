@@ -172,3 +172,22 @@
     margin: 0.25rem 0 0 1rem;
   }
 }
+
+/* A one-line pointer to the Balsamiq for Desktop end-of-sale page, under a hero's buttons. */
+.hero-notice {
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--seal, #b5382a);
+  border-radius: 0 8px 8px 0;
+  background: rgba(0, 0, 0, 0.035);
+  font-size: 15px;
+  max-width: 34em;
+}
+
+.hero-notice a {
+  display: block;
+  margin-top: 2px;
+  color: var(--seal, #b5382a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

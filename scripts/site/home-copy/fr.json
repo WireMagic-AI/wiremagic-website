@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic : un seul canevas pour vous et votre agent IA",
+  "title": "WireMagic : donnez vie à vos croquis. Outil gratuit de wireframes et de diagrammes",
   "description": "Un canevas de bureau gratuit pour les wireframes et les diagrammes, sur lequel votre agent IA peut dessiner et lire. Esquissez un écran et votre agent construit à partir de lui. Demandez un diagramme et il dessine de vrais objets modifiables. Vos fichiers restent sur votre disque.",
   "hero": {
-    "heading": "Un seul canevas pour vous {et votre agent IA.}",
-    "lede": "Esquissez un écran, ou demandez à votre agent de le dessiner. Ce que vous dessinez ne reste pas un dessin.",
+    "heading": "Donnez vie {à vos croquis.}",
+    "lede": ["Un canevas de bureau gratuit pour les wireframes et les diagrammes.", "Esquissez un écran, et votre agent IA le construit."],
     "download": "Télécharger gratuitement",
     "connect": "Connecter votre agent",
     "verse": [

@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic: eine Leinwand für dich und deinen KI-Agenten",
+  "title": "WireMagic: Erweck deine Skizzen zum Leben. Kostenloses Tool für Wireframes und Diagramme",
   "description": "Eine kostenlose Desktop-Leinwand für Wireframes und Diagramme, auf der dein KI-Agent zeichnen und lesen kann. Skizziere einen Bildschirm, und dein Agent baut danach. Bitte um ein Diagramm, und er zeichnet echte, bearbeitbare Objekte. Deine Dateien bleiben auf deiner Festplatte.",
   "hero": {
-    "heading": "Eine Leinwand für dich {und deinen KI-Agenten.}",
-    "lede": "Skizziere einen Bildschirm oder lass deinen Agenten ihn zeichnen. Was du zeichnest, bleibt keine Zeichnung.",
+    "heading": "Erweck deine Skizzen {zum Leben.}",
+    "lede": ["Eine kostenlose Desktop-Leinwand für Wireframes und Diagramme.", "Skizziere eine Oberfläche, und dein KI-Agent setzt sie um."],
     "download": "Kostenlos herunterladen",
     "connect": "Agenten verbinden",
     "verse": [

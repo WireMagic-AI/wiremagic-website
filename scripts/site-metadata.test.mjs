@@ -91,7 +91,7 @@ test("home page supplies consistent WireMagic site-name signals", async () => {
   assert.equal(website.url, "https://wiremagic.ai/");
 });
 
-test("download page exposes the three signed Stable 1.1.0 targets", async () => {
+test("download page exposes the three signed Stable 1.2.0 targets", async () => {
   const html = await readFile(resolve(ROOT, "download/index.html"), "utf8");
   const hrefs = Array.from(
     html.matchAll(/<a\s[\s\S]*?href="(https:\/\/updates\.wiremagic\.app\/[^"]+)"[\s\S]*?data-download-platform=/gu),
@@ -99,12 +99,12 @@ test("download page exposes the three signed Stable 1.1.0 targets", async () => 
   );
 
   assert.deepEqual(hrefs, [
-    "https://updates.wiremagic.app/stable/mac/arm64/WireMagic-1.1.0-mac-arm64.dmg",
-    "https://updates.wiremagic.app/stable/mac/x64/WireMagic-1.1.0-mac-x64.dmg",
-    "https://updates.wiremagic.app/stable/win/x64/WireMagic-1.1.0-setup.exe"
+    "https://updates.wiremagic.app/stable/mac/arm64/WireMagic-1.2.0-mac-arm64.dmg",
+    "https://updates.wiremagic.app/stable/mac/x64/WireMagic-1.2.0-mac-x64.dmg",
+    "https://updates.wiremagic.app/stable/win/x64/WireMagic-1.2.0-setup.exe"
   ]);
-  assert.equal(Array.from(html.matchAll(/Version 1\.1\.0 ·/gu)).length, 3);
-  assert.match(html, /Stable release · 1\.1\.0/u);
+  assert.equal(Array.from(html.matchAll(/Version 1\.2\.0 ·/gu)).length, 3);
+  assert.match(html, /Stable release · 1\.2\.0/u);
   assert.doesNotMatch(html, /Version 1\.0\.0|WireMagic-1\.0\.0/u);
   assert.doesNotMatch(html, /downloads are coming soon|download coming soon/iu);
   assert.match(html, /Mac 1\.0 \/ 1\.0\.1 users/u);

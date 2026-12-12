@@ -49,6 +49,7 @@
     "/about/": "about",
     "/account/": "account",
     "/ai-wireframe-tool/": "ai_wireframe_tool",
+    "/balsamiq-desktop-end-of-sale/": "balsamiq_end_of_sale",
     "/balsamiq-desktop-replacement/": "balsamiq_replacement",
     "/billing/cancel/": "billing_cancel",
     "/billing/success/": "billing_success",

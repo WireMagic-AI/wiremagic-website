@@ -24,7 +24,7 @@
     "product": "产品",
     "resources": "资源",
     "company": "公司",
-    "footer": "一张画布，你和 AI agent 一起画。",
+    "footer": "落笔成真。",
     "rights": "保留所有权利。",
     "plans": "价格",
     "data": "AI 如何使用你的数据（英文）",
@@ -243,6 +243,8 @@
     "getTitle": "开始用逸笔",
     "getIntro": "下载适用于 macOS 和 Windows 的逸笔。",
     "bmprKicker": "以前的 Balsamiq 项目，还能继续发挥价值。",
+    "bmprEndOfSale": "Balsamiq 桌面版将于 2026 年 12 月 31 日停止销售。",
+    "bmprEndOfSaleLink": "有哪些变化，你有哪些选择",
     "onPage": "本页导航",
     "jump": [
       "导入步骤",

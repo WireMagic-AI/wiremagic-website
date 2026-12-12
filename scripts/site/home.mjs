@@ -69,6 +69,21 @@ function emphasised(text) {
   return e(text).replace(/\{([^{}]+)\}/g, '<em>$1</em>');
 }
 
+/**
+ * A headline short enough to stand on one line is set larger and kept whole. Chinese counts by
+ * character, the others by letter; Japanese headlines are sentences and never qualify.
+ */
+function standsOnOneLine(code, heading) {
+  const length = [...heading.replace(/[{}]/g, '')].length;
+  return code === 'zh-CN' || code === 'zh-TW' ? length <= 6 : code !== 'ja' && length <= 18;
+}
+
+/** The lede's sentences, one to a line where the screen is wide enough for that. */
+function ledeLines(lines) {
+  // A full-width full stop already carries the space that follows it.
+  return lines.map((line, i) => `<span>${e(line)}</span>${i < lines.length - 1 && !line.endsWith('。') ? ' ' : ''}`).join('');
+}
+
 const DOWNLOAD_ICON =
   '<svg class="hm-os" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v8.2l2.6-2.6 1 1L8 11.2 4.4 7.6l1-1L8 9.2zM2.5 12.5h11V14h-11z" /></svg>';
 
@@ -267,8 +282,8 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
           <div class="hm-go">${e(t.hero.cards.start)}</div>
         </div>
         <div class="hm-copy">
-          <h1>${emphasised(t.hero.heading)}</h1>
-          <p class="hm-lede">${e(t.hero.lede)}</p>
+          <h1${standsOnOneLine(code, t.hero.heading) ? ' class="hm-one"' : ''}>${emphasised(t.hero.heading)}</h1>
+          <p class="hm-lede">${ledeLines(t.hero.lede)}</p>
           ${cta}
         </div>
         <canvas class="hm-brushes" data-scene-brushes aria-hidden="true"></canvas>

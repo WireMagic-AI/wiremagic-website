@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic: um canvas para você e seu agente de IA",
+  "title": "WireMagic: dê vida aos seus esboços. Ferramenta gratuita de wireframes e diagramas",
   "description": "Um canvas gratuito para desktop, para wireframes e diagramas, em que seu agente de IA pode desenhar e ler. Esboce uma interface e seu agente constrói a partir dela. Peça um diagrama e ele desenha objetos reais e editáveis. Seus arquivos ficam no seu disco.",
   "hero": {
-    "heading": "Um canvas para você {e seu agente de IA.}",
-    "lede": "Esboce uma interface ou peça para seu agente desenhar. O que você desenha não fica só no desenho.",
+    "heading": "Dê vida {aos seus esboços.}",
+    "lede": ["Um canvas gratuito para desktop, para wireframes e diagramas.", "Esboce uma interface, e seu agente de IA a constrói."],
     "download": "Baixar grátis",
     "connect": "Conectar seu agente",
     "verse": [
