@@ -179,7 +179,7 @@ async function versionWebsiteRuntimeReferences(directory, siteRelease) {
       await writeFile(
         path,
         html.replace(
-          /assets\/(site-config|analytics|site|purchase-pricing|purchase-flow|pricing-locale|account-devices|site-language|commerce-locale|commerce-messages)\.js(?:\?v=[^"'\s<>]*)?/gu,
+          /assets\/(site-config|analytics|site|purchase-pricing|purchase-flow|pricing-locale|account-devices|desktop-login|site-language|commerce-locale|commerce-messages)\.js(?:\?v=[^"'\s<>]*)?/gu,
           (_match, asset) => `assets/${asset}.js?v=${encodeURIComponent(siteRelease)}`
         ).replace(
           /assets\/([\w-]+)\.css(?:\?v=[^"'\s<>]*)?/gu,

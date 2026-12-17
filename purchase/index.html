@@ -147,7 +147,6 @@
                         type="radio"
                         name="interval"
                         value="annual"
-                        checked
                         disabled
                       />
                       <span>Annual</span>
@@ -157,6 +156,7 @@
                         type="radio"
                         name="interval"
                         value="monthly"
+                        checked
                         disabled
                       />
                       <span>Monthly</span>
@@ -165,8 +165,8 @@
                 </fieldset>
 
                 <div class="selected-plan-price">
-                  <strong data-selected-plan-price>USD $90</strong>
-                  <span data-selected-plan-billing>Billed yearly · equivalent to USD $7.50/month</span>
+                  <strong data-selected-plan-price>USD $9</strong>
+                  <span data-selected-plan-billing>Billed monthly</span>
                 </div>
 
                 <details class="purchase-offer-details" data-purchase-offer-details hidden>
@@ -174,7 +174,7 @@
                   <p class="purchase-offer-note" data-purchase-offer-note></p>
                 </details>
                 <ul class="selected-plan-list" data-selected-plan-points>
-                  <li>200 standard AI credits per month</li>
+                  <li>200 AI credits per month</li>
                   <li>Export without the WireMagic mark</li>
                   <li>20 active Share Preview Links</li>
                   <li>Use on up to 2 devices</li>
@@ -182,13 +182,10 @@
 
                 <div class="checkout-summary">
                   <span>Selected</span>
-                  <strong data-purchase-summary>Plus annual subscription</strong>
+                  <strong data-purchase-summary>Plus monthly subscription</strong>
                 </div>
                 <p class="checkout-note" data-purchase-renewal>
-                  Renews annually at the then-current price until canceled.
-                  Cancel anytime; an ordinary cancellation normally takes effect
-                  at the end of the current billing period. A refund, dispute,
-                  Link data deletion, or legal requirement may end access earlier.
+                  Automatically renews at USD $9/month. Cancel anytime in billing management before renewal.
                 </p>
               </article>
 
@@ -217,10 +214,6 @@
                   will be collected.
                 </div>
 
-                <fieldset class="purchase-offer-options" data-offer-options hidden><legend>Choose your monthly offer</legend>
-                  <label data-intro-option><input type="radio" name="offer" value="plus_intro" disabled /><span>First month USD $3, then USD $9/month. First paid subscription only.</span></label>
-                  <label><input type="radio" name="offer" value="standard" disabled /><span>Regular Plus — USD $9/month.</span></label>
-                </fieldset>
                 <a class="google-sign-in" data-purchase-google-login href="#" hidden><img src="../assets/google-sign-in.png" width="180" height="40" alt="Sign in with Google" /></a>
                 <p class="purchase-account-email" data-purchase-account-email hidden>
                   Purchasing as <strong data-purchase-account-address></strong>

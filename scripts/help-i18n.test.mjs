@@ -50,6 +50,24 @@ test('existing BMPR evidence anchors remain accessible in every language',()=>{
   }
 });
 
+test('BMPR quick start offers the app and the original sample before the contents',()=>{
+  const sample='/assets/bmpr-migration/account-settings-migration.bmpr';
+  assert.ok(read('en','bmpr-import').includes(sample.slice(1)), 'reuse the published BMPR sample');
+  assert.ok(readFileSync(new URL('..'+sample,import.meta.url)).length>0);
+  for(const {code} of LOCALES){
+    const html=main(read(code,'help/open-bmpr-files'));
+    const intro=html.split('<nav class="help-on-page"')[0].split('<article class="docs-article">')[1];
+    const actions=[...intro.matchAll(/<a [^>]+>/g)].map(([tag])=>tag);
+    assert.equal(actions.length,2,code);
+    assert.ok(actions[0].includes(`href="${pagePath(code,'download')}"`),code);
+    assert.match(actions[0],/ data-purchase-cta\b/);
+    assert.ok(actions[1].includes(`href="${sample}"`),code);
+    assert.match(actions[1],/ download\b/);
+    assert.doesNotMatch(actions[1],/data-purchase-cta|data-download-platform/);
+    assert.match(intro,/Team members.*Team directory.*\.wiremagic/);
+  }
+});
+
 test('localized marketing pages route all help links to their own language',()=>{
   for(const {code} of LOCALES.filter(l=>l.code!=='en'))for(const route of ROUTES){
     const html=read(code,route);

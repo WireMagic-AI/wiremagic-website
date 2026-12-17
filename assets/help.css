@@ -5,12 +5,12 @@
 .help-page .docs-layout { width: min(100% - 64px, var(--max-width)); grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-block: 52px 80px; }
 .help-page .docs-sidebar { gap: 24px; max-height: calc(100vh - 112px); overflow-y: auto; padding-bottom: 12px; }
 .help-page .docs-sidebar > a { font-weight: 650; color: var(--ink); }
-.help-page .docs-nav-group a { font-size: 13px; line-height: 1.65; padding: 6px 10px; }
-.help-page .docs-article { max-width: 760px; }
-.help-page h1 { font-size: clamp(30px, 3.2vw, 42px); font-weight: 550; letter-spacing: -.035em; text-wrap: balance; }
+.help-page .docs-nav-group a { font-size: 14px; line-height: 1.65; padding: 6px 10px; }
+.help-page .docs-article { min-width: 0; max-width: 760px; overflow-wrap: anywhere; }
+.help-page h1 { font-size: clamp(30px, 3.2vw, 42px); font-weight: 550; letter-spacing: var(--title-tracking); text-wrap: balance; }
 .help-page .docs-lead { font-size: 17px; line-height: 1.8; text-wrap: pretty; margin-block: 20px 32px; }
 .help-page .prose { font-size: 16px; line-height: 1.85; gap: 36px; }
-.help-page .prose h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: 23px; line-height: 1.4; letter-spacing: -.02em; text-wrap: balance; }
+.help-page .prose h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: 23px; line-height: 1.4; letter-spacing: var(--title-tracking); text-wrap: balance; }
 .help-page .prose p, .help-page .prose li { text-wrap: pretty; }
 .help-page .prose li + li { margin-top: 10px; }
 .help-page .prose section { scroll-margin-top: 100px; border-bottom: 0; padding-bottom: 0; }

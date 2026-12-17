@@ -15,7 +15,7 @@ const LANGUAGES = ["en", "zh-CN", "zh-TW", "ja", "de", "fr", "es", "pt-BR"];
 const offers = JSON.parse(pricingHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u)[1]).offers;
 
 test("visible initial pricing and structured offers match the confirmed acquisition catalog", () => {
-  for (const [plan, name] of [["plus", "Plus (annual)"], ["studio", "Pro (annual)"]]) {
+  for (const [plan, name] of [["plus", "Plus (monthly)"], ["studio", "Pro (monthly)"]]) {
     const selection = pricing.makeSelection({ plan }, beforeCutoff);
     const quote = pricing.describe(selection);
     const advertised = offers.find((offer) => offer.name === name);
@@ -23,19 +23,22 @@ test("visible initial pricing and structured offers match the confirmed acquisit
     assert.equal(advertised.priceCurrency, "USD");
     const text = pricingHtml.match(new RegExp(`data-plan-price="${plan}">([^<]+)<`))[1];
     assert.equal(text, quote.cardPrice, `${plan} must not have a stale static fallback`);
-    const billing = pricingHtml.match(new RegExp(`data-plan-billing="${plan}">([^<]+)<`))[1];
-    assert.equal(billing, `${quote.price} billed yearly`, "annual charge remains next to the monthly equivalent");
+    const yearly = pricing.describe(pricing.makeSelection({plan, interval:'annual'},beforeCutoff));
+    assert.equal(offers.find(o=>o.name===name.replace('monthly','annual')).price, String(yearly.firstChargeAmount / 100));
+    assert.equal(yearly.unitAmount, quote.unitAmount * 10, "the annual price saves two regular months");
+    assert.equal(quote.cardBilling, "Billed monthly");
     assert.match(pricingHtml, new RegExp(`data-plan-price-unit="${plan}">/month<`));
   }
-  // The one-time plan is announced as Signature, coming soon. The page neither prices it nor offers
-  // it to search engines; its launch price and end date live on in the catalogue (next test).
+  const signature = offers.find((offer) => offer.name === "Signature");
+  assert.equal(signature.price, "49");
+  assert.equal(signature.priceCurrency, "USD");
   assert.equal(offers.find((offer) => offer.name === "Classic"), undefined);
-  assert.doesNotMatch(pricingHtml, /data-plan-(price|link|billing|offer)="classic"/u);
-  assert.match(pricingHtml, /id="signature"[\s\S]*?Coming soon/u);
+  assert.doesNotMatch(pricingHtml, /Coming soon|data-plan-offer="classic"/u);
+  assert.match(pricingHtml, /data-plan-price="classic">\$49</u);
   assert.match(pricingHtml, /Annual saves 2 months vs\. regular monthly pricing/u);
 });
 
-test("the one-time plan has no entry and no price on any published page", async () => {
+test("Signature uses the explicit new entry and old prices stay off all pricing pages", async () => {
   const { PUBLIC_SITE_PATHS } = await import("./assert-public-site-tree.mjs");
   const pages = [];
   const collect = async (path) => {
@@ -48,17 +51,24 @@ test("the one-time plan has no entry and no price on any published page", async 
   // A link that carries the plan is an entry, with or without the pricing page's hooks around it.
   // The same holds for the owner add-on, which no page offers any more.
   for (const page of pages) {
-    assert.doesNotMatch(await readFile(resolve(root, page), "utf8"), /plan=classic|classic_addon/u, page);
+    assert.doesNotMatch(await readFile(resolve(root, page), "utf8"), /plan=classic|classic_addon|plus_intro|data-plus-intro|intro-offer-terms|\$3\b/u, page);
   }
   // Neither its launch price nor its standard price is anywhere in a pricing file: not in the text,
   // not in the head, not in any structured block.
   for (const code of LANGUAGES) {
     const prefix = code === "en" ? "" : `${code}/`;
     const html = await readFile(resolve(root, `${prefix}pricing/index.html`), "utf8");
+    assert.match(html, /plan=signature&amp;offer=standard/);
+    assert.doesNotMatch(html, /\$[0-9]+\.[0-9]|plus-welcome-gift|pricing-intro-promo/);
+    const primary=html.slice(html.indexOf('class="plans-layout"'),html.indexOf('class="pro-row"'));
+    assert.match(primary,/id="free-basic"/);
+    assert.match(primary,/id="plus"/);
+    assert.doesNotMatch(primary,/id="pro"|id="signature"/);
+    assert.match(html,/class="pro-row" id="pro"/);
     assert.doesNotMatch(html, /\$79|\$129|"price":\s*"(?:79|129)"/u, `${prefix}pricing/`);
   }
   // Search engines are offered exactly the plans on sale, whatever a new offer is called.
-  assert.deepEqual(offers.map((offer) => offer.name), ["Free", "Plus (annual)", "Pro (annual)"]);
+  assert.deepEqual(offers.map((offer) => offer.name), ["Free", "Plus (monthly)", "Plus (annual)", "Pro (monthly)", "Pro (annual)", "Signature"]);
 });
 
 test("the small print under the plans states currency, the guarantee, renewal, tax and the merchant of record", async () => {
@@ -80,17 +90,20 @@ test("first-party paid entry links express valid offers and owner kinds", () => 
     .map((match) => match[1].replaceAll("&amp;", "&"))
     .filter((href) => href.includes("purchase/"));
   const selections = links.map((href) => pricing.fromSearch(new URL(href, "https://wiremagic.ai/pricing/").search, beforeCutoff));
-  // No purchase entry for the one-time plan on the pricing page, and a direct link is refused. The
-  // catalogue still prices it, for the Terms and for records.
-  assert.ok(!selections.some((choice) => choice.plan === "classic"));
+  const signature = selections.filter((choice) => choice.plan === "classic");
+  assert.equal(signature.length, 1);
+  assert.equal(signature[0].catalog, "2026-12-15.signature.v1");
+  assert.equal(pricing.describe(signature[0]).firstChargeAmount, 4900);
   assert.throws(() => pricing.fromSearch("?plan=classic&offer=classic_launch", beforeCutoff));
   const direct = pricing.makeSelection({ plan: "classic", offer: "classic_launch" }, beforeCutoff);
   assert.equal(pricing.describe(direct).firstChargeAmount, 7900);
   assert.ok(selections.some((choice) => choice.plan === "plus" && choice.interval === "monthly" && choice.offer === "standard"));
-  // The page has no section for Classic owners (Ray 2026-11-24: no one owns Classic), so it offers
-  // no owner add-on either. The catalogue still prices one at the standard offer.
+  // Classic owners keep their license on cancellation. This must not create a retired purchase entry.
   assert.ok(!selections.some((choice) => choice.subscriptionKind === "classic_addon"));
-  assert.doesNotMatch(pricingHtml.match(/<main\b[\s\S]*?<\/main>/u)[0].replace(/<details class="faq-item" id="intro-offer-terms">[\s\S]*?<\/details>/u, ""), /Classic/u);
+  const main = pricingHtml.match(/<main\b[\s\S]*?<\/main>/u)[0];
+  assert.doesNotMatch(main.split('class="faq-grid"')[0], /Classic/u);
+  assert.match(main, /If you own Signature or Classic, you keep professional exports/u);
+  assert.ok(selections.every(choice => choice.offer === 'standard'));
   const addon = pricing.makeSelection({ plan: "plus", interval: "annual", subscriptionKind: "classic_addon", offer: "standard" }, beforeCutoff);
   assert.equal(addon.subscriptionKind, "classic_addon");
   assert.equal(addon.offer, "standard");
@@ -102,7 +115,7 @@ test("no purchase line, in any language, sells a feature that is free", async ()
   for (const code of LANGUAGES) {
     dictionaries[code] = JSON.parse(await readFile(resolve(root, `scripts/i18n/commerce-locales/${code}.json`), "utf8"));
   }
-  const inputs = [{ plan: "classic" }];
+  const inputs = [{ plan: "classic" }, { plan: "signature" }];
   for (const plan of ["plus", "studio"]) {
     for (const interval of ["monthly", "annual"]) {
       for (const subscriptionKind of ["standard", "classic_addon"]) inputs.push({ plan, interval, subscriptionKind, offer: "standard" });
@@ -152,8 +165,9 @@ test("purchase stays closed until cookie bootstrap and keeps both explicit conse
   assert.match(html, /data-purchase-submit\s+disabled/u);
   assert.ok(html.indexOf("assets/purchase-pricing.js") < html.indexOf("assets/purchase-flow.js"));
   assert.ok(html.indexOf("assets/purchase-flow.js") < html.indexOf("assets/site.js"));
-  assert.match(html, /First month USD \$3, then USD \$9\/month/u);
-  assert.match(html, /data-selected-plan-price>USD \$90/u);
+  assert.doesNotMatch(html, /name="offer"|data-offer-options|plus_intro|First month USD/u);
+  assert.match(html, /data-selected-plan-price>USD \$9</u);
+  assert.doesNotMatch(html, /\$[0-9]+\.[0-9]|equivalent to/u);
 });
 
 test("cancel return makes no payment-failure claim and starts with authoritative status", async () => {

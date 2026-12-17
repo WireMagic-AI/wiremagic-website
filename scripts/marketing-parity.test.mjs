@@ -20,7 +20,7 @@ const sections = {
   'bmpr-import': ['seo-hero', 'migration-jump-links', 'feature-card', 'feature-icon', 'migration-case', 'migration-demo', 'migration-comparison', 'migration-pair', 'migration-result', 'migration-downloads', 'visual-layout', 'faq-grid'],
   'about': ['page-hero', 'page-hero-inner', 'content', 'prose'],
   'download': ['download-intro', 'download-card', 'trust-strip', 'download-start', 'download-info-card'],
-  'pricing': ['pricing-intro-promo', 'plan-tier', 'compare-table', 'faq-grid', 'cta-panel'],
+  'pricing': ['intro-note', 'pro-row', 'plan-tier', 'compare-table', 'faq-grid', 'cta-panel'],
 };
 
 test('all localized marketing routes retain English modules, headings, media, links and CTA hooks', () => {

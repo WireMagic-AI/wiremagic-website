@@ -32,14 +32,10 @@ test("Privacy lists every plan-specific Share Preview expiry from Pricing", () =
   const expiryDays = [...expiryRow[1].matchAll(/<td>(\d+) days<\/td>/gu)].map(
     (match) => Number(match[1]),
   );
-  // The pricing page compares the three plans on sale. Privacy also names the period of a Classic
-  // license, which the purchase catalogue still states for the direct Classic link.
-  assert.deepEqual(expiryDays, [30, 180, 365]);
-  const classicShare = purchasePricing.describe(purchasePricing.makeSelection({ plan: "classic" }))
-    .points.find((point) => point.includes("active Share Preview Links"));
-  const everyPlan = [...expiryDays, Number(classicShare.match(/(\d+)-day default expiry/u)[1])].sort((a, b) => a - b);
-  assert.deepEqual(everyPlan, [30, 90, 180, 365]);
-
+  assert.deepEqual(expiryDays, [30, 180, 365, 90]);
+  const everyPlan = expiryDays.toSorted((a,b)=>a-b);
+  const signature = purchasePricing.describe(purchasePricing.fromSearch("?plan=signature"));
+  assert.ok(signature.points.some(point=>point.includes("90-day default expiry")));
   const expectedCopy = `${everyPlan.slice(0, -1).join(", ")}, or ${everyPlan.at(-1)} days`;
   assert.match(privacyHtml, /the publishing plan's default period/u);
   assert.ok(
@@ -57,8 +53,8 @@ test("Plus Share Preview allowance stays aligned across Pricing and Purchase", (
   const activeLinkLimits = [...shareRow[1].matchAll(/<td>(\d+) active/gu)].map(
     (match) => Number(match[1]),
   );
-  // Free, Plus, Pro: the page no longer has a Classic column.
-  assert.deepEqual(activeLinkLimits, [2, 20, 50]);
+  // The fourth column is Signature, backed by the existing Classic license.
+  assert.deepEqual(activeLinkLimits, [2, 20, 50, 5]);
   const plusActiveLinkLimit = activeLinkLimits[1];
 
   const staticPoints = purchaseHtml.match(
@@ -94,7 +90,7 @@ test(
     const pricingLimits = [...shareRow[1].matchAll(/<td>(\d+) active/gu)].map(
       (match) => Number(match[1]),
     );
-    const fixtureLimits = ["free", "plus", "pro"].map(
+    const fixtureLimits = ["free", "plus", "pro", "classic"].map(
       (plan) => sharedPolicy.sharePreview[plan].activeLinkLimit,
     );
     assert.deepEqual(pricingLimits, fixtureLimits);
@@ -135,11 +131,13 @@ test("Managed Payments disclosures stay aligned across commercial pages", () => 
 test("Purchase submits one versioned, complete disclosure bundle", () => {
   assert.match(siteJs, /const PURCHASE_DISCLOSURE_VERSION = purchasePricing\?\.disclosure/u);
   assert.equal(purchasePricing.disclosure, "2026-09-20.v2");
-  assert.match(siteJs, /version: PURCHASE_DISCLOSURE_VERSION/u);
+  assert.equal(purchasePricing.signatureDisclosure, "2026-12-15.signature.v1");
+  assert.match(siteJs, /version: plan === "classic" \? purchasePricing\.signatureDisclosure : PURCHASE_DISCLOSURE_VERSION/u);
   assert.match(siteJs, /termsAccepted: true/u);
   assert.match(siteJs, /refundPolicyAccepted: true/u);
   assert.match(siteJs, /immediateDeliveryRequested: true/u);
-  assert.match(purchaseFlowJs, /consent\?\.version !== options\.pricing\.disclosure/u);
+  assert.match(purchaseFlowJs, /consent\?\.version !== expectedDisclosure/u);
+  assert.match(purchaseFlowJs, /options\.pricing\.signatureDisclosure : options\.pricing\.disclosure/u);
   assert.match(purchaseFlowJs, /consent\.termsAccepted !== true/u);
   assert.match(purchaseFlowJs, /consent\.refundPolicyAccepted !== true/u);
   assert.match(purchaseFlowJs, /consent\.immediateDeliveryRequested !== true/u);

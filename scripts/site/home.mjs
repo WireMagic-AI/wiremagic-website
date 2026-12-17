@@ -397,7 +397,7 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
               ${list(t.plans.paid.points)}
             </div>
             <div class="hm-plan">
-              <h3>${e(t.plans.signature.name)} <span class="hm-soon">${e(t.plans.signature.soon)}</span></h3>
+              <h3>${e(t.plans.signature.name)} <a class="hm-signature-price" href="${page('pricing')}#signature">$49</a></h3>
               <div class="hm-big">${e(t.plans.signature.big)}</div>
               <p>${e(t.plans.signature.body)}</p>
               <div class="hm-sigline" aria-hidden="true">${e(t.plans.signature.sample)} <img src="${root}assets/home/seal-yours.png" alt="" width="92" height="50" /></div>

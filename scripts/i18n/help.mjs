@@ -97,7 +97,10 @@ export function renderHelp(code, route) {
     return `<${type}>${fields.map(key=>`<li>${rich(page[key])}</li>`).join('')}</${type}>`;
   }).join('')}</section>`).join('')}<section class="help-related"><h2>${e(c.related)}</h2><ul>${RELATED[slug].map(key=>`<li>${links[key]}</li>`).join('')}</ul></section></div>`
   : `<div class="docs-toc">${HELP_GROUPS.map(([group,slugs])=>`<section><h2>${e(c[group])}</h2><ul>${slugs.map(s=>`<li>${article(s)}<p>${e(data[s].description)}</p></li>`).join('')}</ul></section>`).join('')}</div>`;
-  const body=`<main id="main" class="help-page"><div class="container docs-layout"><aside class="docs-sidebar" aria-label="${e(c.topics)}">${nav()}</aside><details class="help-mobile-topics"><summary>${e(c.browse)}</summary><div>${nav()}</div></details><article class="docs-article"><h1>${e(page.title)}</h1><p class="docs-lead">${e(slug?page.lead:c.intro)}</p>${content}<p class="help-support">${rich(c.support)}</p></article></div></main>`;
+  const practice=slug==='open-bmpr-files'
+    ? `<div class="hero-actions">${a(pagePath(code,'download'),c.download,' class="button button-primary" data-purchase-cta')}${a('/assets/bmpr-migration/account-settings-migration.bmpr',page.sampleDownload,' class="button button-secondary" download')}</div><p class="docs-lead">${e(page.samplePractice)}</p>`
+    : '';
+  const body=`<main id="main" class="help-page"><div class="container docs-layout"><aside class="docs-sidebar" aria-label="${e(c.topics)}">${nav()}</aside><details class="help-mobile-topics"><summary>${e(c.browse)}</summary><div>${nav()}</div></details><article class="docs-article"><h1>${e(page.title)}</h1><p class="docs-lead">${e(slug?page.lead:c.intro)}</p>${practice}${content}<p class="help-support">${rich(c.support)}</p></article></div></main>`;
   const url='https://wiremagic.ai'+pagePath(code,route),description=slug?page.description:c.intro,title=slug?`${page.title} — ${c.title}`:c.title;
   const graph=[{'@type':'WebPage','@id':url+'#page',url,name:page.title,description,inLanguage:code},
     {'@type':'BreadcrumbList',itemListElement:[{ '@type':'ListItem',position:1,name:shared.home,item:'https://wiremagic.ai'+pagePath(code)},{'@type':'ListItem',position:2,name:shared.help,item:'https://wiremagic.ai'+pagePath(code,'help')},...(slug?[{'@type':'ListItem',position:3,name:page.title,item:url}]:[])]}];

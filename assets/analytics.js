@@ -9,7 +9,14 @@
 (function initializeWireMagicAnalytics() {
   "use strict";
 
-  if (window.WireMagicAnalytics) return;
+  if (window.WireMagicPrivateAccountFlow || window.WireMagicAnalytics) return;
+  // The handoff bootstrap may be blocked or storage unavailable after the redirect.
+  if (window.location?.pathname === "/account/") {
+    try {
+      if (window.location.hash?.startsWith("#desktop-google-v1=") ||
+          window.sessionStorage.getItem("wiremagic.desktop-request.v1")) return;
+    } catch { return; }
+  }
 
   const SDK_URL = "https://cdn.amplitude.com/libs/analytics-browser-2.45.4-min.js.gz";
   const SDK_INTEGRITY =

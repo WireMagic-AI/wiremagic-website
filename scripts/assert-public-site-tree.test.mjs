@@ -45,7 +45,8 @@ test("the reviewed inventory exactly matches the checked-in public source tree",
   // Reviewed public files include 105 translated pages, nine English help pages, shared help styles,
   // three self-hosted fonts with their licence files, and the gallery: its index, stylesheet and
   // three pieces of five files each. The Balsamiq end-of-sale page and its stylesheet are two more.
-  assert.equal(PUBLIC_SITE_PATHS.length, 242);
+  assert.ok(PUBLIC_SITE_PATHS.includes("assets/desktop-login.js"));
+  assert.equal(PUBLIC_SITE_PATHS.length, 243);
   await assert.doesNotReject(assertPublicSiteTree(SITE_ROOT, shouldExcludeRootEntry));
 });
 

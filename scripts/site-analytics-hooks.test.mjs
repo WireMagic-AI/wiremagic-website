@@ -857,7 +857,8 @@ test("new purchase entry never remembers or renders old Pro pricing during a fre
   assert.ok(requests.every((entry) => entry[2].plan === "plus" && entry[2].interval === "annual"));
 });
 
-test("actual purchase initializer keeps the purchase closed for a link to the one-time plan", async () => {
+for (const search of ["?plan=classic&offer=classic_launch", "?plan=plus&interval=monthly&offer=plus_intro"]) {
+test(`actual purchase initializer keeps a retired link closed: ${search}`, async () => {
   const h = createPurchaseFlowHarness({});
   function node() {
     const children = new Map();
@@ -868,7 +869,7 @@ test("actual purchase initializer keeps the purchase closed for a link to the on
   }
   class Input { constructor(name, value = "", checked = false) { Object.assign(this, { name, value, checked, disabled: false }); } addEventListener() {} }
   const fields = [new Input("plan"), new Input("email"), new Input("emailConfirmation"), new Input("terms"), new Input("digitalDelivery"),
-    new Input("interval", "annual", true), new Input("interval", "monthly"), new Input("offer", "standard", true), new Input("offer", "plus_intro")];
+    new Input("interval", "annual", true), new Input("interval", "monthly")];
   class Form {
     dataset = {};
     elements = { namedItem: (name) => fields.find((field) => field.name === name) };
@@ -879,10 +880,11 @@ test("actual purchase initializer keeps the purchase closed for a link to the on
   const page = node(); const form = new Form(); const query = page.querySelector.bind(page);
   page.querySelector = (selector) => selector === "[data-purchase-form]" ? form : query(selector);
   let controller;
-  compileFunctions(["initPurchasePage", "updateSelectedPlanPanel", "renderPurchaseFlowPanel", "setText", "statusPresentation", "showMessage"], {
+  compileFunctions(["initPurchasePage", "billingErrorMessage", "updateSelectedPlanPanel", "renderPurchaseFlowPanel", "setText", "statusPresentation", "showMessage"], {
     document: { querySelector: () => page, createElement: () => node() }, HTMLFormElement: Form, HTMLInputElement: Input, HTMLElement: Object,
     purchaseEnabled: true, purchasePricing: h.pricing,
-    window: { WireMagicPurchaseFlow: {}, location: { search: "?plan=classic&offer=classic_launch" } },
+    googleLoginEnabled: false,
+    window: { WireMagicPurchaseFlow: {}, addEventListener() {}, setTimeout() {}, location: { search } },
     createWebsitePurchaseFlow: (onState, entryMode) => { controller = h.createFlow(onState, entryMode); return controller; },
     setFormDisabled: (_form, disabled) => fields.forEach((field) => { field.disabled = disabled; }),
     wirePurchaseFlowActions: () => {}, readPurchaseHandoffToken: () => null, purchaseEntrySurface: () => "direct_unknown",
@@ -890,14 +892,20 @@ test("actual purchase initializer keeps the purchase closed for a link to the on
     analytics: { track: () => {} }
   }).initPurchasePage();
   await new Promise((resolve) => setImmediate(resolve));
-  // The one-time plan is not on sale: its link is treated like any invalid link. Nothing is
-  // selected, nothing is priced and the form stays closed.
+  if (search.includes("plus_intro")) {
+    const panel = page.querySelector("[data-purchase-flow-panel]");
+    assert.equal(panel.hidden, false);
+    assert.match(panel.querySelector("[data-flow-copy]").textContent, /offer has ended/);
+    assert.doesNotMatch(panel.querySelector("[data-flow-copy]").textContent, /\$9/);
+    assert.deepEqual(h.sequence.filter(([name]) => name === "billing"), []);
+  }
   assert.equal(page.querySelector("[data-purchase-editor]").hidden, true);
   assert.equal(form.elements.namedItem("plan").value, "");
   assert.notEqual(page.querySelector("[data-selected-plan-name]").textContent, "Classic");
   assert.equal(page.querySelector("[data-selected-plan-price]").textContent, "");
   assert.ok(fields.every((field) => field.disabled));
 });
+}
 
 for (const validSelection of [true, false]) {
   test(`actual purchase initializer ${validSelection ? "opens fresh URL confirmation" : "keeps invalid URL closed"} after old paid Pro`, async () => {
@@ -921,7 +929,7 @@ for (const validSelection of [true, false]) {
     const fields = [new Input("plan"), new Input("email", "previous@example.com"),
       new Input("emailConfirmation", "previous@example.com"), new Input("terms", "", true),
       new Input("digitalDelivery", "", true), new Input("interval", "annual", true),
-      new Input("interval", "monthly"), new Input("offer", "standard", true), new Input("offer", "plus_intro")];
+      new Input("interval", "monthly")];
     class Form {
       dataset = {};
       elements = { namedItem: (name) => fields.find((field) => field.name === name) };
@@ -937,7 +945,8 @@ for (const validSelection of [true, false]) {
     const bindings = {
       document: { querySelector: () => page, createElement: () => node() }, HTMLFormElement: Form, HTMLInputElement: Input, HTMLElement: Object,
       purchaseEnabled: true, purchasePricing: h.pricing,
-      window: { WireMagicPurchaseFlow: {}, location: { search: validSelection
+      googleLoginEnabled: false,
+    window: { WireMagicPurchaseFlow: {}, addEventListener() {}, setTimeout() {}, location: { search: validSelection
         ? "?plan=plus&interval=annual&offer=standard" : "?plan=plus&interval=annual&offer=plus_intro" } },
       createWebsitePurchaseFlow: (onState, entryMode) => {
         controller = h.createFlow(onState, entryMode);
@@ -949,7 +958,7 @@ for (const validSelection of [true, false]) {
       purchasePlanAnalyticsProperties: (selection) => ({ plan: selection.plan, billingInterval: selection.interval, offer: selection.offer }),
       analytics: { track: (eventName, properties) => h.tracks.push({ eventName, properties }) }
     };
-    compileFunctions(["initPurchasePage", "updateSelectedPlanPanel", "renderPurchaseFlowPanel", "setText", "statusPresentation", "showMessage"], bindings)
+    compileFunctions(["initPurchasePage", "billingErrorMessage", "updateSelectedPlanPanel", "renderPurchaseFlowPanel", "setText", "statusPresentation", "showMessage"], bindings)
       .initPurchasePage();
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(page.querySelector("[data-purchase-editor]").hidden, !validSelection);

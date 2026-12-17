@@ -91,26 +91,6 @@
             <p class="plans-lede">Todo el editor es gratis, sin límite de tiempo.</p>
           </header>
 
-          <aside class="pricing-intro-promo" data-plus-intro-promotion aria-label="Oferta inicial de Plus mensual" hidden>
-            <div class="intro-promo-art" aria-hidden="true">
-              <img src="/assets/plus-welcome-gift.webp" width="640" height="640" alt="" decoding="async" />
-            </div>
-            <div class="intro-promo-copy">
-              <span class="intro-promo-tag">Oferta de bienvenida</span>
-            <h2>Para empezar,<br />un mes de Plus.</h2>
-            <p>Para nuevos suscriptores que cumplan los requisitos.</p>
-            </div>
-            <div class="intro-promo-offer">
-              <div class="intro-promo-amount"><span class="intro-promo-currency">USD</span><strong>$3</strong><span class="intro-promo-duration">Primer mes</span></div>
-              <a class="button" href="/es/download/"
-                data-plus-intro-link data-purchase-cta
-                data-purchase-href="/purchase/?plan=plus&amp;interval=monthly&amp;offer=plus_intro"
-                data-purchase-label="Empieza por $3"
-                data-early-access-href="/es/download/" data-early-access-label="Descargar gratis">Empieza por $3</a>
-              <small class="intro-promo-renewal">Después, $9/mes · Cancela cuando quieras</small>
-            </div>
-          </aside>
-
           <div class="plans-toolbar">
             <div class="subscription-billing">
               <div
@@ -120,17 +100,12 @@
                 aria-label="Periodo de facturación de Plus y Pro"
               >
                 <label>
-                  <input
-                    type="radio"
-                    name="pricingInterval"
-                    value="annual"
-                    checked
-                  />
-                  <span>Anual</span>
+                  <input type="radio" name="pricingInterval" value="monthly" checked />
+                  <span>Mensual</span>
                 </label>
                 <label>
-                  <input type="radio" name="pricingInterval" value="monthly" />
-                  <span>Mensual</span>
+                  <input type="radio" name="pricingInterval" value="annual" />
+                  <span>Anual</span>
                 </label>
               </div>
               <p class="billing-hint">El pago anual ahorra 2 meses frente a la tarifa mensual habitual</p>
@@ -170,16 +145,15 @@
               <h2 class="tier-name">Plus <span class="tier-recommendation">Recomendado</span></h2>
               <p class="tier-persona">Deja que la IA te ayude a crear borradores, revisarlos y explorar otras ideas.</p>
               <div class="tier-price">
-                <span class="tier-annual-equivalent">Equivalente mensual</span>
-                <div class="tier-price-line"><strong data-plan-price="plus">$7.50</strong><span class="tier-price-unit" data-plan-price-unit="plus">/mes</span></div>
-                <span data-plan-billing="plus">USD $90 facturados al año</span>
+                <div class="tier-price-line"><strong data-plan-price="plus">$9</strong><span class="tier-price-unit" data-plan-price-unit="plus">/mes</span></div>
+                <span data-plan-billing="plus">Facturación mensual</span>
               </div>
               <a
                 class="button button-primary tier-cta"
                 href="/es/download/"
                 data-plan-link="plus"
                 data-purchase-cta
-                data-purchase-href="/purchase/?plan=plus&amp;interval=annual&amp;offer=standard"
+                data-purchase-href="/purchase/?plan=plus&amp;interval=monthly&amp;offer=standard"
                 data-purchase-label="Suscribirse a Plus"
                 data-early-access-href="/es/download/"
                 data-early-access-label="Descargar gratis"
@@ -189,44 +163,29 @@
                 <ul class="tier-list">
                   <li>Incluye todo lo de Free.</li>
                   <li>200 créditos de IA al mes</li>
-                  <li>Exportar sin la marca de WireMagic</li>
+                  <li>Exportaciones profesionales con tu firma y sello</li>
                   <li>20 enlaces de vista previa activos</li>
                   <li>Hasta 2 dispositivos</li>
                 </ul>
-                <details class="tier-offer-details" data-plan-offer-details="plus" hidden><summary>Oferta para nuevos suscriptores · condiciones</summary><p class="tier-offer" data-plan-offer="plus" hidden></p></details>
-                <a class="tier-standard-link" data-plus-standard-link data-purchase-cta data-purchase-href="/purchase/?plan=plus&amp;interval=monthly&amp;offer=standard" data-purchase-label="Continuar con la tarifa habitual de USD $9/mes" data-early-access-href="/es/download/" data-early-access-label="Descargar gratis" href="/es/download/" hidden>Continuar con la tarifa habitual de USD $9/mes</a>
               </div>
             </article>
 
-            <article class="plan-tier" id="pro">
-              <h2 class="tier-name">Pro</h2>
-              <p class="tier-persona">Todo lo que incluye Plus, con 4 veces más créditos de IA.</p>
-              <div class="tier-price">
-                <span class="tier-annual-equivalent">Equivalente mensual</span>
-                <div class="tier-price-line"><strong data-plan-price="studio">≈ $15.83</strong><span class="tier-price-unit" data-plan-price-unit="studio">/mes</span></div>
-                <span data-plan-billing="studio">USD $190 facturados al año</span>
-              </div>
-              <a
-                class="button button-secondary tier-cta"
-                href="/es/download/"
-                data-plan-link="studio"
-                data-purchase-cta
-                data-purchase-href="/purchase/?plan=pro&amp;interval=annual&amp;offer=standard"
-                data-purchase-label="Suscribirse a Pro"
-                data-early-access-href="/es/download/"
-                data-early-access-label="Descargar gratis"
-                >Descargar gratis</a
-              >
-              <div class="tier-body">
-                <ul class="tier-list">
-                  <li>Todo lo incluido en Plus</li>
-                  <li>800 créditos de IA al mes</li>
-                  <li>50 enlaces de vista previa compartida activos</li>
-                  <li>Hasta 3 dispositivos</li>
-                </ul>
-              </div>
-            </article>
           </div>
+          <article class="pro-row" id="pro">
+            <div class="pro-copy">
+              <h2 class="tier-name">Pro</h2>
+              <p>Todo lo de Plus · 800 créditos de IA al mes · 50 enlaces · 3 dispositivos</p>
+            </div>
+            <div class="pro-amount">
+              <strong data-plan-price="studio">$19</strong><span data-plan-price-unit="studio">/mes</span>
+            </div>
+            <a class="button button-secondary" href="/es/download/"
+              data-plan-link="studio" data-purchase-cta
+              data-purchase-href="/purchase/?plan=pro&amp;interval=monthly&amp;offer=standard"
+              data-purchase-label="Suscribirse a Pro" data-early-access-href="/es/download/"
+              data-early-access-label="Descargar gratis">Descargar gratis</a>
+          </article>
+
           <div class="plans-fineprint">
             <p>Todos los precios están en USD. <a href="/refund/" hreflang="en">Garantía de devolución de 7 días en la primera compra (inglés)</a></p>
             <p class="plans-renewal">Plus y Pro se renuevan automáticamente. Cancela antes de la renovación para detener futuros cargos.</p>
@@ -236,15 +195,21 @@
           </div>
 
           <div class="plans-also">
-            <article class="plan-tier tier-soon" id="signature">
+            <article class="plan-tier tier-signature" id="signature">
               <div class="tier-sheet" aria-hidden="true">
                 <svg viewBox="0 0 220 150"><rect x="14" y="14" width="132" height="92" rx="5" /><path d="M14 30h132M22 22h.1M29 22h.1M36 22h.1" /><path d="M24 44h46" stroke-width="3" /><rect x="24" y="54" width="50" height="18" rx="3" /><rect x="82" y="54" width="50" height="18" rx="3" /><path d="M24 96l14-10 12 5 16-14 14 6 16-12 16 4" /><rect x="158" y="30" width="44" height="80" rx="8" /><path d="M172 37h16M164 76h32M164 84h22" /><rect x="164" y="46" width="32" height="22" rx="3" /><rect x="164" y="94" width="32" height="9" rx="4" /></svg>
                 <div class="tier-signline"><span>Tu nombre</span><img src="/assets/home/seal-yours.png" alt="" width="92" height="50" /></div>
               </div>
-              <div class="tier-soon-copy">
-                <p class="tier-axis">Pago único <span class="tier-recommendation">Próximamente</span></p>
-                <h2 class="tier-name">Signature</h2>
-                <p class="tier-persona">Tu propio nombre en tu trabajo. Las exportaciones llevarán tu firma y tu sello en lugar de los nuestros.</p>
+              <div class="signature-copy">
+                <p class="tier-axis">Pago único</p>
+                <div class="signature-heading"><h2 class="tier-name">Signature</h2><strong data-plan-price="classic">$49</strong></div>
+                <p class="tier-persona">Añade tu firma y sello a los PNG y PDF. Incluye PNG con fondo transparente y a 4×.</p>
+                <p class="signature-terms">2 dispositivos · 5 enlaces con contraseña · Sin créditos de IA</p>
+                <p class="signature-conditions">Plus y Pro incluyen la firma durante la suscripción. Consérvala para siempre con un pago único.</p>
+                <a class="button button-primary signature-cta" href="/es/download/" data-plan-link="classic"
+                  data-purchase-cta data-purchase-href="/purchase/?plan=signature&amp;offer=standard"
+                  data-purchase-label="Comprar Signature" data-early-access-href="/es/download/"
+                  data-early-access-label="Descargar gratis">Descargar gratis</a>
               </div>
             </article>
           </div>
@@ -263,11 +228,13 @@
                   <th scope="col">Free</th>
                   <th scope="col">Plus <span class="col-flag">Recomendado</span></th>
                   <th scope="col">Pro</th>
+                  <th scope="col">Signature</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">Edición local de archivos .wiremagic</th>
+                  <td>Páginas ilimitadas</td>
                   <td>Páginas ilimitadas</td>
                   <td>Páginas ilimitadas</td>
                   <td>Páginas ilimitadas</td>
@@ -277,9 +244,11 @@
                   <td>Proyectos ilimitados</td>
                   <td>Proyectos ilimitados</td>
                   <td>Proyectos ilimitados</td>
+                  <td>Proyectos ilimitados</td>
                 </tr>
                 <tr>
                   <th scope="row">Archivos BMPR</th>
+                  <td>Vista previa y conversión editable</td>
                   <td>Vista previa y conversión editable</td>
                   <td>Vista previa y conversión editable</td>
                   <td>Vista previa y conversión editable</td>
@@ -289,21 +258,32 @@
                   <td>PNG / PDF con una marca de WireMagic</td>
                   <td>PNG / PDF sin la marca de WireMagic</td>
                   <td>PNG / PDF sin la marca de WireMagic</td>
+                  <td>PNG / PDF sin la marca de WireMagic</td>
+                </tr>
+                <tr>
+                  <th scope="row">Firma y sello personales</th>
+                  <td>Solo vista previa</td>
+                  <td>Durante la suscripción</td>
+                  <td>Durante la suscripción</td>
+                  <td>Incluido</td>
                 </tr>
                 <tr>
                   <th scope="row">Enlaces de vista previa compartida</th>
                   <td>2 activos, con una marca de WireMagic</td>
                   <td>20 activos</td>
                   <td>50 activos</td>
+                  <td>5 activos</td>
                 </tr>
                 <tr>
                   <th scope="row">Créditos de IA mensuales</th>
                   <td>No incluido</td>
                   <td>200 créditos de IA</td>
                   <td>800 créditos de IA</td>
+                  <td>No incluido</td>
                 </tr>
                 <tr>
                   <th scope="row">Guardar diseños alternativos</th>
+                  <td>Incluido</td>
                   <td>Incluido</td>
                   <td>Incluido</td>
                   <td>Incluido</td>
@@ -313,9 +293,11 @@
                   <td>30 días</td>
                   <td>180 días</td>
                   <td>365 días</td>
+                  <td>90 días</td>
                 </tr>
                 <tr>
                   <th scope="row">Acceso MCP / agentes de IA <span class="beta-flag">Beta</span></th>
+                  <td>Incluido</td>
                   <td>Incluido</td>
                   <td>Incluido</td>
                   <td>Incluido</td>
@@ -325,12 +307,14 @@
                   <td>—</td>
                   <td>Hasta 2</td>
                   <td>Hasta 3</td>
+                  <td>Hasta 2</td>
                 </tr>
                 <tr>
                   <th scope="row">Al terminar la suscripción</th>
                   <td>Ya es gratuito</td>
-                  <td>La edición continúa en Free; las exportaciones llevan la marca</td>
-                  <td>La edición continúa en Free; las exportaciones llevan la marca</td>
+                  <td>Free o tu licencia Signature</td>
+                  <td>Free o tu licencia Signature</td>
+                  <td>Exportación profesional permanente</td>
                 </tr>
               </tbody>
             </table>
@@ -364,13 +348,9 @@
                 Sí. Los proyectos nativos .wiremagic se guardan en tu dispositivo, y la edición local básica no necesita conexión permanente. La IA, la publicación de enlaces, las compras y la actualización de la cuenta requieren Internet.
               </p>
             </details>
-            <details class="faq-item" id="intro-offer-terms">
-              <summary>¿Quién puede acceder a la oferta del primer mes?</summary>
-              <p>La oferta de USD $3 el primer mes solo se aplica a tu primera suscripción de pago. Quienes hayan pagado antes por Plus, Pro o un complemento de Classic no cumplen los requisitos, incluso tras un reembolso. Haber comprado únicamente una licencia Classic no te excluye. Tras el primer periodo se renueva por USD $9/mes; cancela antes de la renovación para detener futuros cargos. La sesión de pago de la oferta debe crearse antes del 1 de enero de 2027 a las 00:00 UTC y se puede pagar durante sus 12 horas originales de validez. Retomarla no amplía ese plazo.</p>
-            </details>
             <details class="faq-item">
               <summary>¿Qué pasa con mi trabajo si dejo de suscribirme?</summary>
-              <p>Cuando una suscripción termina con normalidad, tu cuenta vuelve a Free y tus archivos locales siguen siendo totalmente editables. Las funciones de pago, como la exportación sin la marca de WireMagic y la IA integrada, requieren un plan de pago activo.</p>
+              <p>Puedes seguir editando tus archivos locales. Los créditos mensuales de IA terminan al finalizar el periodo de pago. Si compraste Signature o Classic, conservas las exportaciones profesionales con firma. En otro caso rigen las condiciones de Free.</p>
             </details>
           </div>
         </div>
@@ -409,7 +389,7 @@
     <script src="/assets/site-config.js"></script>
     <script src="/assets/analytics.js?v=20261120a"></script>
     <script src="/assets/purchase-pricing.js"></script>
-    <script id="pricing-locale" type="application/json">{"locale":"es","messages":{"monthUnit":"/mes","annualBilling":"{amount} facturados al año","monthlyBilling":"Facturación mensual","classicBilling":"Compra una vez. Úsalo para siempre.","introBilling":"Primer mes en oferta · después {renewal}/mes","deadline":"Crea la sesión de pago antes del {deadline}","introOffer":"{first} el primer mes, después {renewal}/mes. Para nuevos suscriptores que nunca hayan pagado por Plus, Pro o un complemento de Classic. Comprar solo una licencia Classic no te excluye. Una vez por persona; cancelar o solicitar un reembolso no restablece la elegibilidad. Crea la sesión de pago antes del {deadline}. El enlace conserva sus 12 horas originales de validez.","plusIntroCta":"Empezar Plus por {amount} el primer mes","plusCta":"Suscribirse a Plus","addonAnnual":"Complemento Plus: {plus}/año (equivale a {plusMonthly}/mes). Complemento Pro: {pro}/año (equivale a {proMonthly}/mes).","addonMonthly":"Complemento Plus: {plus}/mes. Complemento Pro: {pro}/mes."}}</script><script src="/assets/pricing-locale.js?v=20261013b"></script>
+    <script id="pricing-locale" type="application/json">{"locale":"es","messages":{"monthUnit":"/mes","yearUnit":"/año","annualBilling":"Facturación anual","monthlyBilling":"Facturación mensual"}}</script><script src="/assets/pricing-locale.js?v=20261013b"></script>
     <script src="/assets/site.js?v=20261013m"></script>
   </body>
 </html>

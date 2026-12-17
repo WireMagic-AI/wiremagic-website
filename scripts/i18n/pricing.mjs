@@ -8,10 +8,7 @@ import { LOCALES, TRANSLATED_ROUTES, pagePath } from './manifest.mjs';
 export const pricingCopy = Object.fromEntries(LOCALES.filter(l => l.code !== 'en').map(({ code }) =>
   [code, JSON.parse(readFileSync(new URL(`./pricing-locales/${code}.json`, import.meta.url), 'utf8'))]));
 const runtimeFields = Object.freeze({
-  monthUnit: [], annualBilling: ['amount'], monthlyBilling: [], classicBilling: [],
-  introBilling: ['renewal'], deadline: ['deadline'], introOffer: ['first', 'renewal', 'deadline'],
-  plusIntroCta: ['amount'], plusCta: [], addonAnnual: ['plus', 'pro', 'plusMonthly', 'proMonthly'],
-  addonMonthly: ['plus', 'pro']
+  monthUnit: [], yearUnit: [], annualBilling: [], monthlyBilling: []
 });
 export function validatePricingCopy(data, code) {
   const exact = (actual, expected, label) => {

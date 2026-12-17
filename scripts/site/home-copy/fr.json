@@ -149,23 +149,22 @@
     },
     "signature": {
       "name": "Signature",
-      "soon": "bientôt",
       "big": "Votre nom sur votre travail",
-      "body": "Un achat unique. Les exports porteront votre propre signature et votre sceau à la place des nôtres.",
+      "body": "Un seul achat pour garder les exports professionnels sans abonnement.",
       "sample": "Votre nom"
     },
     "paid": {
-      "name": "Plus et Pro",
+      "name": "Plus",
       "price": "$9",
-      "note": "par mois pour Plus",
+      "note": "par mois",
       "body": "Pour l’IA intégrée de WireMagic, des exports sans la marque et davantage de partage.",
       "points": [
-        "Des crédits d’IA intégrée chaque mois",
-        "Plus de liens de partage, avec mot de passe",
-        "Des exports sans la marque"
+        "200 crédits IA par mois",
+        "20 liens de partage avec mot de passe",
+        "Exports avec votre signature et votre sceau"
       ]
     },
-    "link": "Comparer les offres"
+    "link": "Comparer tous les forfaits, y compris Pro"
   },
   "close": {
     "heading": "Mettez un canevas entre vous {et votre agent.}"

@@ -149,23 +149,22 @@
     },
     "signature": {
       "name": "Signature",
-      "soon": "kommt bald",
       "big": "Dein Name auf deiner Arbeit",
-      "body": "Ein einmaliger Kauf. Exporte werden deine eigene Signatur und dein Siegel statt unserer tragen.",
+      "body": "Professionelle Exporte dauerhaft mit einem Einmalkauf, ohne Abo.",
       "sample": "Dein Name"
     },
     "paid": {
-      "name": "Plus und Pro",
+      "name": "Plus",
       "price": "$9",
-      "note": "pro Monat für Plus",
+      "note": "pro Monat",
       "body": "Für die eingebaute KI von WireMagic, Exporte ohne das Zeichen und mehr Freigaben.",
       "points": [
-        "Jeden Monat Guthaben für die eingebaute KI",
-        "Mehr Share-Links, mit Passwort",
-        "Exporte ohne das Zeichen"
+        "200 KI-Credits pro Monat",
+        "20 Freigabelinks mit Passwort",
+        "Exporte mit Unterschrift und Siegel"
       ]
     },
-    "link": "Pläne vergleichen"
+    "link": "Alle Tarife inklusive Pro vergleichen"
   },
   "close": {
     "heading": "Stell eine Leinwand zwischen dich {und deinen Agenten.}"

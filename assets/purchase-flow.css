@@ -13,8 +13,4 @@
 .purchase-offer-note { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 14px 0; }
 .purchase-offer-details { margin: 16px 0; }
 .purchase-offer-details summary { color: var(--primary); font-size: 12px; cursor: pointer; }
-.purchase-offer-options { margin: 20px 0; border: 1px solid var(--line); border-radius: 5px; padding: 16px; }
-.purchase-offer-options legend { font-size: 12px; font-weight: 600; padding-inline: 6px; }
-.purchase-offer-options label { display: flex; align-items: start; gap: 9px; padding: 8px 0; font-size: 13px; line-height: 1.6; cursor: pointer; }
-.purchase-offer-options input { flex: 0 0 auto; margin-top: 5px; accent-color: var(--primary); }
 @media (max-width: 620px) { .purchase-flow-panel { padding: 23px; } .purchase-flow-panel h2 { font-size: 23px; } }

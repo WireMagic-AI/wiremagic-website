@@ -45,7 +45,7 @@
   font-family: var(--font-body);
   font-size: clamp(36px, 4.5vw, 54px);
   font-weight: 550;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--title-tracking);
   line-height: 1.08;
 }
 
@@ -96,7 +96,7 @@
   font-family: var(--font-body);
   font-size: 32px;
   font-weight: 550;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--title-tracking);
   line-height: 1.1;
 }
 
@@ -134,7 +134,7 @@
   border-radius: 5px;
   background: transparent;
   color: var(--checkout-muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -155,14 +155,14 @@
   color: var(--checkout-ink);
   font-size: clamp(28px, 3vw, 38px);
   font-weight: 550;
-  letter-spacing: -0.055em;
+  letter-spacing: -.035em;
   line-height: 1.12;
 }
 
 .checkout-page .selected-plan-price span {
   margin-top: 8px;
   color: var(--checkout-ink);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -171,7 +171,7 @@
   gap: 10px;
   margin-top: 24px;
   color: #414752;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.55;
 }
@@ -211,7 +211,7 @@
 .checkout-page .checkout-note {
   margin-top: 12px;
   color: var(--checkout-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -262,7 +262,7 @@
 .checkout-page .checkout-panel-head p:not(.section-label) {
   margin-top: 10px;
   color: var(--checkout-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -312,7 +312,7 @@
   gap: 10px;
   margin: 0;
   color: var(--checkout-muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.65;
   cursor: pointer;
@@ -364,7 +364,7 @@
 .checkout-page .checkout-next-step h3 {
   color: var(--checkout-ink);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 550;
   letter-spacing: -0.01em;
 }
@@ -403,7 +403,7 @@
 
 .checkout-page .purchase-disabled,
 .checkout-page .form-message {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.6;
 }
@@ -474,7 +474,7 @@
 
   .checkout-page .terms-check,
   .checkout-page .checkout-note {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .checkout-page .checkout-disclosures {

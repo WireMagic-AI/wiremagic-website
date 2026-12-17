@@ -10,14 +10,13 @@ const cutoff = Date.parse("2027-01-01T00:00:00.000Z");
 const expectedError = { code: "billing_price_confirmation_required" };
 const statusError = { code: "billing_current_status_invalid" };
 
-test("direct entry defaults to Plus annual and aliases use the internal Pro plan", () => {
+test("direct entry defaults to regular monthly Plus and aliases use the internal Pro plan", () => {
   assert.deepEqual(pricing.fromSearch("", beforeCutoff), {
-    plan: "plus", interval: "annual", subscriptionKind: "standard", offer: "standard",
+    plan: "plus", interval: "monthly", subscriptionKind: "standard", offer: "standard",
     catalog: fixtures.contract.catalog
   });
   assert.deepEqual(pricing.fromSearch("?plan=pro", beforeCutoff), pricing.fromSearch("?plan=studio", beforeCutoff));
-  // The one-time plan is not on sale (2026-11-24: no one owns Classic and the site no longer
-  // offers it): a link to it is refused like any other invalid link. The catalogue still knows it.
+  // Classic URLs stay closed. New one-time purchases must explicitly select Signature.
   for (const now of [beforeCutoff, cutoff]) {
     for (const extra of ["", "&offer=standard", "&offer=classic_launch", "&source=welcome&handoff=wm_handoff_0123456789abcdef", "&lang=de"]) {
       assert.throws(() => pricing.fromSearch(`?plan=classic${extra}`, now), expectedError, extra);
@@ -31,7 +30,14 @@ test("direct entry defaults to Plus annual and aliases use the internal Pro plan
   }
   assert.equal(pricing.makeSelection({ plan: "classic" }, beforeCutoff).offer, "classic_launch");
   assert.equal(pricing.makeSelection({ plan: "plus", interval: "monthly", subscriptionKind: "classic_addon" }, beforeCutoff).offer, "standard");
-  assert.equal(pricing.fromSearch("?plan=plus&interval=monthly", beforeCutoff).offer, "plus_intro");
+  assert.equal(pricing.fromSearch("?plan=plus&interval=monthly", beforeCutoff).offer, "standard");
+  for (const time of [beforeCutoff, cutoff - 1, cutoff, cutoff + 1]) {
+    for (const search of ["?offer=plus_intro", "?plan=plus&interval=monthly&offer=plus_intro", "?offer=plus_intro&lang=de&handoff=private"]) {
+      assert.throws(() => pricing.fromSearch(search, time), {code: "billing_offer_expired"});
+    }
+  }
+  assert.deepEqual(pricing.fromSearch("", beforeCutoff), pricing.makeSelection({}, beforeCutoff));
+  assert.equal(pricing.fromSearch("?plan=pro", beforeCutoff).interval,"monthly");
   assert.equal(pricing.disclosure, fixtures.contract.disclosure);
 });
 
@@ -56,13 +62,13 @@ test("repeated query choices and explicit invalid combinations never fall back t
 
 test("the precise campaign cutoff changes defaults but explicit expired offers require reconfirmation", () => {
   const classic = pricing.makeSelection({ plan: "classic" }, beforeCutoff);
-  const intro = pricing.fromSearch("?plan=plus&interval=monthly", beforeCutoff);
+  const intro = pricing.parseCurrent(fixtures.intro).selection;
   assert.equal(pricing.makeSelection({ plan: "classic" }, cutoff).offer, "standard");
   assert.equal(pricing.fromSearch("?plan=plus&interval=monthly", cutoff).offer, "standard");
   assert.throws(() => pricing.makeSelection(classic, cutoff), expectedError);
-  assert.throws(() => pricing.makeSelection(intro, cutoff), expectedError);
+  assert.throws(() => pricing.makeSelection(intro, cutoff), {code: "billing_offer_expired"});
   assert.throws(() => pricing.makeSelection({ plan: "classic", offer: "classic_launch" }, cutoff), expectedError);
-  assert.throws(() => pricing.fromSearch("?plan=plus&interval=monthly&offer=plus_intro", cutoff), expectedError);
+  assert.throws(() => pricing.fromSearch("?plan=plus&interval=monthly&offer=plus_intro", cutoff), {code: "billing_offer_expired"});
   assert.deepEqual(pricing.makeSelection(classic, cutoff, true), classic);
   assert.deepEqual(pricing.makeSelection(intro, cutoff, true), intro);
   assert.equal(pricing.describe(intro).firstChargeAmount, 300);
@@ -96,7 +102,7 @@ const monetaryCases = [
 
 for (const { input, unit, discount, first, price } of monetaryCases) {
   test(`display and recovery preserve the exact money for ${JSON.stringify(input)}`, () => {
-    const selection = pricing.makeSelection(input, beforeCutoff);
+    const selection = pricing.makeSelection(input, beforeCutoff, input.offer === "plus_intro");
     const copy = pricing.describe(selection);
     assert.equal(copy.unitAmount, unit);
     assert.equal(copy.amountOff, discount);
@@ -125,17 +131,17 @@ test("annual, introductory, and add-on descriptions disclose the real billing te
   const describe = (input) => pricing.describe(pricing.makeSelection(input, beforeCutoff));
   const plusAnnual = describe({ plan: "plus", interval: "annual" });
   assert.equal(plusAnnual.price, "USD $90");
-  assert.equal(plusAnnual.cardPrice, "$7.50");
-  assert.equal(plusAnnual.cardUnit, "/month");
-  assert.equal(plusAnnual.cardBilling, "USD $90 billed yearly");
-  assert.match(plusAnnual.billing, /Billed yearly.*USD \$7\.50\/month/u);
-  assert.match(plusAnnual.renewal, /USD \$90\/year/u);
   const proAnnual = describe({ plan: "pro", interval: "annual" });
-  assert.equal(proAnnual.cardPrice, "≈ $15.83");
-  assert.equal(proAnnual.cardBilling, "USD $190 billed yearly");
-  assert.match(proAnnual.billing, /approx\. USD \$15\.83\/month/u);
-  assert.match(proAnnual.renewal, /USD \$190\/year/u);
-  const intro = describe({ plan: "plus", interval: "monthly" });
+  for (const [quote, amount] of [[plusAnnual, "$90"],[proAnnual, "$190"]]) {
+    assert.equal(quote.cardPrice, amount);
+    assert.equal(quote.cardUnit, "/year");
+    assert.equal(quote.cardBilling, "Billed yearly");
+    assert.equal(quote.billing, "Billed yearly");
+    assert.ok(quote.renewal.includes("USD " + amount + "/year"));
+    assert.doesNotMatch(JSON.stringify(quote), /\$[0-9]+\.[0-9]|equivalent|approx/);
+  }
+  const recovered = pricing.parseCurrent(fixtures.intro);
+  const intro = pricing.describe(recovered.selection, recovered.pricing);
   assert.equal(intro.cardPrice, "$3");
   assert.equal(intro.cardUnit, "");
   assert.equal(intro.cardBilling, "First month · then USD $9/month");
@@ -167,7 +173,7 @@ test("checkout payload contains only the confirmed catalog choice and correct su
     pricing: { catalog: fixtures.contract.catalog, offer: "standard" }
   });
   for (const { input } of monetaryCases) {
-    const body = pricing.checkoutBody(pricing.makeSelection(input, beforeCutoff));
+    const body = pricing.checkoutBody(pricing.makeSelection(input, beforeCutoff, input.offer === "plus_intro"));
     assert.deepEqual(Object.keys(body.pricing).sort(), ["catalog", "offer"]);
     assert.doesNotMatch(JSON.stringify(body), /unitAmount|firstChargeAmount|amountOff|priceId|coupon/u);
   }
@@ -248,4 +254,25 @@ test("a frozen quote must use exact catalog amounts, arithmetic, currency, offer
   const result = pricing.parseCurrent(fixtures.intro);
   assert.notEqual(result.pricing, fixtures.intro.pricing);
   assert.ok(Object.isFrozen(result));
+});
+
+test("Signature is a fixed $49 before and after the old campaign, with an isolated frozen quote", () => {
+  for (const now of [Date.parse('2026-12-01'),Date.parse('2027-01-01')]) {
+    const s = pricing.fromSearch("?plan=signature", now);
+    assert.equal(s.plan,'classic');
+    assert.equal(s.catalog,'2026-12-15.signature.v1');
+    assert.equal(s.offer,'standard');
+    assert.equal(pricing.describe(s).firstChargeAmount,4900);
+    assert.equal(pricing.describe(s).name,'Signature');
+    assert.equal(pricing.describe(s).amountOff,0);
+    for(const param of ['offer=classic_launch','interval=monthly','catalog=2026-09-20.v1','subscriptionKind=classic_addon','plan=plus']) {
+      assert.throws(()=>pricing.fromSearch('?plan=signature&'+param, now));
+    }
+    const frozen = {catalog:s.catalog,offer:'standard',unitAmount:4900,amountOff:0,
+      firstChargeAmount:4900,currency:'usd',expiresAt:'2027-01-09T23:30:00Z'};
+    assert.equal(pricing.describe(s,frozen).price,'USD $49');
+    assert.throws(()=>pricing.describe(s,{...frozen,catalog:pricing.catalog,unitAmount:12900,firstChargeAmount:12900}));
+    assert.throws(()=>pricing.describe(s,{...frozen,unitAmount:12900,firstChargeAmount:12900}));
+    assert.throws(()=>pricing.makeSelection({plan:'plus',catalog:s.catalog}));
+  }
 });

@@ -149,23 +149,22 @@
     },
     "signature": {
       "name": "Signature",
-      "soon": "próximamente",
       "big": "Tu nombre en tu trabajo",
-      "body": "Una compra única. Las exportaciones llevarán tu propia firma y tu sello en lugar de los nuestros.",
+      "body": "Paga una vez y conserva las exportaciones profesionales sin suscripción.",
       "sample": "Tu nombre"
     },
     "paid": {
-      "name": "Plus y Pro",
+      "name": "Plus",
       "price": "$9",
-      "note": "al mes por Plus",
+      "note": "al mes",
       "body": "Para la IA integrada de WireMagic, exportaciones sin la marca y más enlaces para compartir.",
       "points": [
-        "Créditos de IA integrada cada mes",
-        "Más enlaces para compartir, con contraseña",
-        "Exportaciones sin la marca"
+        "200 créditos de IA al mes",
+        "20 enlaces con contraseña",
+        "Exportaciones con firma y sello"
       ]
     },
-    "link": "Comparar planes"
+    "link": "Comparar todos los planes, incluido Pro"
   },
   "close": {
     "heading": "Pon un lienzo entre tú {y tu agente.}"

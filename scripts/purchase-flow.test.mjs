@@ -127,15 +127,28 @@ test("successful confirmation sends only allowed start/session fields and emits 
   assert.equal(h.calls.length, 3);
 });
 
-test("Classic start and checkout omit interval and subscription kind", async () => {
+test("Signature binds new consent, no recurring details and no legacy discount", async () => {
+  const h = setup();
+  await h.controller.bootstrap();
+  const payload = h.payload({ plan: "signature", interval: null, subscriptionKind: null });
+  const version = "2026-12-15.signature.v1";
+  await h.controller.submit(payload);
+  assert.equal(h.calls.length, 1, "legacy disclosure cannot confirm Signature");
+  payload.disclosure.version = version;
+  await h.controller.submit(payload);
+  assert.equal(h.calls[1].body.plan, "classic");
+  assert.equal(h.calls[1].body.disclosure.version, version);
+  assert.ok(!("interval" in h.calls[1].body));
+  assert.deepEqual(h.calls[2].body, {
+    plan: "classic", pricing: { catalog: version, offer: "standard" }
+  });
+});
+
+test("a new consent never starts the legacy Classic flow", async () => {
   const h = setup();
   await h.controller.bootstrap();
   await h.controller.submit(h.payload({ plan: "classic", interval: null, subscriptionKind: null }));
-  assert.equal(h.calls[1].body.plan, "classic");
-  assert.ok(!("interval" in h.calls[1].body));
-  assert.deepEqual(h.calls[2].body, {
-    plan: "classic", pricing: { catalog: "2026-09-20.v1", offer: "classic_launch" }
-  });
+  assert.equal(h.calls.length, 1);
 });
 
 test("in-flight form edits, a second click, and bootstrap cannot change a frozen attempt", async () => {
@@ -147,7 +160,7 @@ test("in-flight form edits, a second click, and bootstrap cannot change a frozen
   const pending = h.controller.submit(payload);
   assert.equal(h.controller.getState().phase, "starting");
   payload.email = "changed@example.com";
-  payload.selection.offer = "standard";
+  payload.selection.offer = "plus_intro";
   payload.disclosure.termsAccepted = false;
   await h.controller.submit(payload);
   await h.controller.bootstrap();
@@ -156,14 +169,14 @@ test("in-flight form edits, a second click, and bootstrap cannot change a frozen
   start.resolve(startResult());
   await new Promise(setImmediate);
   assert.equal(h.controller.getState().phase, "opening");
-  assert.equal(h.calls[2].body.pricing.offer, "plus_intro");
+  assert.equal(h.calls[2].body.pricing.offer, "standard");
   assert.equal(h.controller.getState().snapshot.email, "maker@example.com");
   assert.equal(h.controller.getState().snapshot.disclosure.termsAccepted, true);
   assert.ok(Object.isFrozen(h.controller.getState().snapshot.selection));
   assert.ok(Object.isFrozen(h.controller.getState().snapshot.disclosure));
   checkout.resolve(checkoutResult);
   await pending;
-  assert.equal(h.redirected[0].snapshot.selection.offer, "plus_intro");
+  assert.equal(h.redirected[0].snapshot.selection.offer, "standard");
 });
 
 test("lost start response reconciles ready before allowing explicit email revalidation", async () => {
@@ -246,7 +259,8 @@ for (const result of [
   { ok: true, url: "javascript:alert(1)" }
 ]) {
   test(`lost or invalid checkout response reconciles and needs explicit resume: ${result?.url ?? String(result)}`, async () => {
-    const h = setup({ current: [none(), fixture.intro], checkout: [result, checkoutResult] });
+    const standard = { ...fixture.intro, pricing: { ...fixture.intro.pricing, offer: "standard", amountOff: 0, firstChargeAmount: 900 } };
+    const h = setup({ current: [none(), standard], checkout: [result, checkoutResult] });
     await h.controller.bootstrap();
     await h.controller.submit(h.payload());
     assert.equal(h.controller.getState().phase, "recoverable");
@@ -538,7 +552,7 @@ test("invalid consent, selection, email, catalog, or handoff never crosses the r
     ["new", (p) => { p.disclosure.version = "2026-08-04.v1"; }],
     ["reconfirm", (p) => { p.selection.catalog = "unknown"; }],
     ["reconfirm", (p) => { p.selection.plan = "unknown"; }],
-    ["reconfirm", (p) => { p.selection.interval = "annual"; }],
+    ["reconfirm", (p) => { p.selection.interval = "weekly"; }],
     ["new", (p) => { p.emailConfirmation = "different@example.com"; }],
     ["new", (p) => { p.email = p.emailConfirmation = "not email"; }],
     ["new", (p) => { p.handoffToken = "arbitrary-token"; }]
@@ -556,17 +570,16 @@ test("invalid consent, selection, email, catalog, or handoff never crosses the r
   }
 });
 
-test("an offer expiring while the form is open requires price reconfirmation before any mutation", async () => {
+test("a stale introductory selection cannot create a checkout even before its original cutoff", async () => {
   const clock = { now: "2026-12-31T23:59:59.000Z" };
   const h = setup(clock);
   await h.controller.bootstrap();
   const payload = h.payload();
-  assert.equal(payload.selection.offer, "plus_intro");
-  clock.now = "2027-01-01T00:00:00.000Z";
+  payload.selection.offer = "plus_intro";
   await h.controller.submit(payload);
   const state = h.controller.getState();
   assert.equal(state.phase, "reconfirm");
-  assert.equal(state.error.code, "billing_price_confirmation_required");
+  assert.equal(state.error.code, "billing_offer_expired");
   assert.equal(state.canReconfirm, true);
   assert.equal(state.canSubmit, false);
   assert.equal(state.snapshot, null);
@@ -590,7 +603,7 @@ test("a frozen introduction can resume after campaign cutoff, while a fresh expi
   const payload = fresh.payload({ offer: "standard" });
   payload.selection.offer = "plus_intro";
   await fresh.controller.submit(payload);
-  assert.equal(fresh.controller.getState().error.code, "billing_price_confirmation_required");
+  assert.equal(fresh.controller.getState().error.code, "billing_offer_expired");
   assert.deepEqual(callKinds(fresh), ["current"]);
 });
 
@@ -610,7 +623,7 @@ test("no-auth after an ambiguous mutation requires explicit confirmation without
   await h.controller.bootstrap();
   await h.controller.submit(h.payload());
   assert.equal(h.controller.getState().phase, "reconfirm");
-  assert.equal(h.controller.getState().snapshot.selection.offer, "plus_intro");
+  assert.equal(h.controller.getState().snapshot.selection.offer, "standard");
   assert.equal(h.controller.getState().canSubmit, false);
   assert.equal(h.controller.getState().error.code, "billing_network_error");
   assert.deepEqual(callKinds(h), ["current", "start", "checkout", "current"]);

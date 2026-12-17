@@ -20,6 +20,7 @@ export const PUBLIC_SITE_PATHS = Object.freeze([
   "account/index.html",
   "ai-wireframe-tool/index.html",
   "assets/account-devices.js",
+  "assets/desktop-login.js",
   "assets/site-language.js",
   "assets/commerce-locale.js",
   "assets/commerce-messages.js",

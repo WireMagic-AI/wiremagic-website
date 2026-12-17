@@ -11,6 +11,8 @@
 
   const catalog = "2026-09-20.v1";
   const disclosure = "2026-09-20.v2";
+  const signatureCatalog = "2026-12-15.signature.v1";
+  const signatureDisclosure = "2026-12-15.signature.v1";
   const campaignEndsAt = "2027-01-01T00:00:00.000Z";
   const campaignEndMs = Date.parse(campaignEndsAt);
   const selectionKeys = ["plan", "interval", "subscriptionKind", "offer", "catalog"];
@@ -55,9 +57,12 @@
   function makeSelection(input = {}, nowMs = Date.now(), allowExpired = false) {
     if (!isRecord(input) || !Number.isFinite(nowMs) || typeof allowExpired !== "boolean" ||
         Object.keys(input).some((key) => !selectionKeys.includes(key))) throw invalid();
-    if (input.catalog !== undefined && input.catalog !== catalog) throw invalid();
     const requestedPlan = input.plan === undefined ? "plus" : input.plan;
-    const plan = requestedPlan === "pro" ? "studio" : requestedPlan;
+    const signature = requestedPlan === "signature" || input.catalog === signatureCatalog;
+    const plan = requestedPlan === "signature" ? "classic" : requestedPlan === "pro" ? "studio" : requestedPlan;
+    const selectedCatalog = signature ? signatureCatalog : catalog;
+    if ((input.catalog !== undefined && input.catalog !== selectedCatalog) ||
+        (signature && plan !== "classic")) throw invalid();
     if (!["classic", "plus", "studio"].includes(plan)) throw invalid();
 
     let interval = null;
@@ -66,7 +71,7 @@
       if ((input.interval !== undefined && input.interval !== null) ||
           (input.subscriptionKind !== undefined && input.subscriptionKind !== null)) throw invalid();
     } else {
-      interval = input.interval === undefined ? "annual" : input.interval;
+      interval = input.interval === undefined ? "monthly" : input.interval;
       subscriptionKind = input.subscriptionKind === undefined ? "standard" : input.subscriptionKind;
       if (!["monthly", "annual"].includes(interval) ||
           !["standard", "classic_addon"].includes(subscriptionKind)) throw invalid();
@@ -75,16 +80,17 @@
     const campaignOpen = nowMs < campaignEndMs;
     let offer = input.offer;
     if (offer === undefined) {
-      offer = campaignOpen && plan === "classic" ? "classic_launch" :
-        campaignOpen && plan === "plus" && interval === "monthly" && subscriptionKind === "standard"
-          ? "plus_intro" : "standard";
+      offer = !signature && campaignOpen && plan === "classic" ? "classic_launch" : "standard";
     }
     if (!["standard", "plus_intro", "classic_launch"].includes(offer)) throw invalid();
-    if (offer === "classic_launch" && plan !== "classic") throw invalid();
+    if (offer === "classic_launch" && (signature || plan !== "classic")) throw invalid();
     if (offer === "plus_intro" &&
         (plan !== "plus" || interval !== "monthly" || subscriptionKind !== "standard")) throw invalid();
-    if (offer !== "standard" && !campaignOpen && !allowExpired) throw invalid();
-    return Object.freeze({ plan, interval, subscriptionKind, offer, catalog });
+    // Only a previously confirmed checkout can retain the introductory amount.
+    if (!allowExpired && (offer === "plus_intro" || (offer === "classic_launch" && !campaignOpen))) {
+      throw invalid(offer === "plus_intro" ? "billing_offer_expired" : "billing_price_confirmation_required");
+    }
+    return Object.freeze({ plan, interval, subscriptionKind, offer, catalog: selectedCatalog });
   }
 
   function fromSearch(search, nowMs = Date.now()) {
@@ -96,16 +102,16 @@
       if (values.length > 1) throw invalid();
       if (values.length === 1) input[key] = values[0];
     });
-    // The one-time plan is not on sale and no one owns it: no link opens a purchase of it or of its
-    // owner add-on, whatever the link calls them. Both still exist for the catalogue and for
-    // records, through makeSelection.
+    // Legacy links cannot consent to a new price. Only the explicit Signature URL
+    // opens a new one-time purchase. A frozen old order is still readable.
+    if (params.has("catalog")) throw invalid();
     const selection = makeSelection(input, nowMs);
-    if (selection.plan === "classic" || selection.subscriptionKind === "classic_addon") throw invalid();
+    if ((selection.plan === "classic" && input.plan !== "signature") || selection.subscriptionKind === "classic_addon") throw invalid();
     return selection;
   }
 
   function selectionAmounts(selection) {
-    const unitAmount = selection.plan === "classic" ? 12900 :
+    const unitAmount = selection.catalog === signatureCatalog ? 4900 : selection.plan === "classic" ? 12900 :
       amounts[selection.plan][selection.subscriptionKind][selection.interval];
     const amountOff = selection.offer === "classic_launch" ? 5000 :
       selection.offer === "plus_intro" ? 600 : 0;
@@ -124,7 +130,7 @@
   }
 
   function validateFrozenPricing(selection, pricing) {
-    if (!hasExactKeys(pricing, pricingKeys) || pricing.catalog !== catalog ||
+    if (!hasExactKeys(pricing, pricingKeys) || pricing.catalog !== selection.catalog ||
         pricing.offer !== selection.offer || pricing.currency !== "usd" || !isIsoDate(pricing.expiresAt)) {
       throw invalid("billing_current_status_invalid");
     }
@@ -154,13 +160,11 @@
     const plus = selection.plan === "plus";
     const addon = selection.subscriptionKind === "classic_addon";
     const annual = selection.interval === "annual";
-    const name = classic ? "Classic" : `${plus ? "Plus" : "Pro"}${addon ? " Add-on" : ""}`;
+    const signature = selection.catalog === signatureCatalog;
+    const name = signature ? "Signature" : classic ? "Classic" : `${plus ? "Plus" : "Pro"}${addon ? " Add-on" : ""}`;
     const price = dollars(firstChargeAmount);
-    // Comparison cards may lead with a monthly equivalent; checkout keeps the real charge.
-    const cardPrice = annual
-      ? `${Number.isInteger(unitAmount / 12) ? "" : "≈ "}${dollars(unitAmount / 12).replace("USD ", "")}`
-      : price.replace("USD ", "");
-    const cardUnit = classic || selection.offer === "plus_intro" ? "" : "/month";
+    const cardPrice = price.replace("USD ", "");
+    const cardUnit = classic || selection.offer === "plus_intro" ? "" : annual ? "/year" : "/month";
     const commonTax = "Applicable taxes are shown at checkout.";
     let billing;
     let renewal;
@@ -187,17 +191,21 @@
         "Create your checkout by December 31, 2026 at 23:59 UTC. " +
         "The checkout link remains valid for its original 12-hour payment window.";
     } else {
-      const equivalent = (unitAmount / 1200).toFixed(2);
-      const approximate = Number.isInteger(unitAmount / 12) ? "" : "approx. ";
-      billing = annual
-        ? `Billed yearly · equivalent to ${approximate}USD $${equivalent}/month`
-        : "Billed monthly";
+      billing = annual ? "Billed yearly" : "Billed monthly";
       renewal = `Automatically renews at ${dollars(unitAmount)}/${annual ? "year" : "month"}. ` +
         "Cancel anytime in billing management before renewal.";
       if (addon) offerCopy = "Requires an active Classic license. The Plus first-month offer does not apply to add-ons.";
     }
 
-    const points = classic ? [
+    const points = signature ? [
+      "Your name and seal on PNG and PDF exports",
+      "Transparent backgrounds and 4× PNG",
+      "All future version updates included",
+      "5 active Share Preview Links · 90-day default expiry",
+      "Use on up to 2 devices",
+      "No monthly AI credits",
+      "Keep professional exports even after a subscription ends."
+    ] : classic ? [
       "PNG and PDF export without the WireMagic mark",
       "All future version updates included",
       "5 active Share Preview Links · 90-day default expiry",
@@ -207,6 +215,8 @@
       `${plus ? "200" : "800"} AI credits per month, including with yearly billing`,
       addon ? "Your Classic license already exports without the WireMagic mark" :
         "PNG and PDF export without the WireMagic mark while subscribed",
+      "Your name and seal on PNG and PDF exports",
+      "Transparent backgrounds and 4× PNG",
       `${plus ? "20" : "50"} active Share Preview Links · ${plus ? "180" : "365"}-day default expiry`,
       `Use on up to ${plus ? "2" : "3"} devices`
     ];
@@ -218,7 +228,7 @@
       tagline: classic ? "A one-time license" : addon ? "AI & Cloud for Classic owners" :
         plus ? "AI-assisted wireframing" : "Higher AI capacity",
       price, billing, renewal, summary, points: Object.freeze(points), offerCopy, offerSummary,
-      cardPrice, cardUnit, cardBilling: annual ? `${price} billed yearly` : billing,
+      cardPrice, cardUnit, cardBilling: billing,
       unitAmount, amountOff, firstChargeAmount
     });
   }
@@ -278,6 +288,6 @@
   }
 
   global.WireMagicPurchasePricing = Object.freeze({
-    catalog, disclosure, campaignEndsAt, fromSearch, makeSelection, describe, checkoutBody, parseCurrent
+    catalog, disclosure, signatureCatalog, signatureDisclosure, campaignEndsAt, fromSearch, makeSelection, describe, checkoutBody, parseCurrent
   });
 })(globalThis);

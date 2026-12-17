@@ -149,23 +149,22 @@
     },
     "signature": {
       "name": "Signature",
-      "soon": "coming soon",
       "big": "Your name on your work",
-      "body": "A one-time purchase. Exports will carry your own signature and seal instead of ours.",
+      "body": "Buy once to keep professional exports without a subscription.",
       "sample": "Your name"
     },
     "paid": {
-      "name": "Plus and Pro",
+      "name": "Plus",
       "price": "$9",
-      "note": "a month for Plus",
+      "note": "per month",
       "body": "For WireMagic's built-in AI, exports without the mark and more sharing.",
       "points": [
-        "Built-in AI credits every month",
-        "More share links, with passwords",
-        "Exports without the mark"
+        "200 AI credits every month",
+        "20 share links with passwords",
+        "Sign exports with your name and seal"
       ]
     },
-    "link": "Compare plans"
+    "link": "Compare plans, including Pro"
   },
   "close": {
     "heading": "Put a canvas between you {and your agent.}"

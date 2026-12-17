@@ -91,26 +91,6 @@
             <p class="plans-lede">完整的编辑器免费，没有使用期限。</p>
           </header>
 
-          <aside class="pricing-intro-promo" data-plus-intro-promotion aria-label="Plus 月付首月优惠" hidden>
-            <div class="intro-promo-art" aria-hidden="true">
-              <img src="/assets/plus-welcome-gift.webp" width="640" height="640" alt="" decoding="async" />
-            </div>
-            <div class="intro-promo-copy">
-              <span class="intro-promo-tag">首订优惠</span>
-            <h2>先用一个月，<br />试试 Plus。</h2>
-            <p>适用于符合条件的新订阅用户。</p>
-            </div>
-            <div class="intro-promo-offer">
-              <div class="intro-promo-amount"><span class="intro-promo-currency">USD</span><strong>$3</strong><span class="intro-promo-duration">首月</span></div>
-              <a class="button" href="/zh-CN/download/"
-                data-plus-intro-link data-purchase-cta
-                data-purchase-href="/purchase/?plan=plus&amp;interval=monthly&amp;offer=plus_intro"
-                data-purchase-label="首月 $3，试试 Plus"
-                data-early-access-href="/zh-CN/download/" data-early-access-label="免费下载">首月 $3，试试 Plus</a>
-              <small class="intro-promo-renewal">之后 $9/月 · 随时可取消</small>
-            </div>
-          </aside>
-
           <div class="plans-toolbar">
             <div class="subscription-billing">
               <div
@@ -120,17 +100,12 @@
                 aria-label="Plus 与 Pro 计费周期"
               >
                 <label>
-                  <input
-                    type="radio"
-                    name="pricingInterval"
-                    value="annual"
-                    checked
-                  />
-                  <span>年付</span>
+                  <input type="radio" name="pricingInterval" value="monthly" checked />
+                  <span>月付</span>
                 </label>
                 <label>
-                  <input type="radio" name="pricingInterval" value="monthly" />
-                  <span>月付</span>
+                  <input type="radio" name="pricingInterval" value="annual" />
+                  <span>年付</span>
                 </label>
               </div>
               <p class="billing-hint">与常规月付相比，年付节省 2 个月费用</p>
@@ -170,16 +145,15 @@
               <h2 class="tier-name">Plus <span class="tier-recommendation">推荐</span></h2>
               <p class="tier-persona">让 AI 帮你起稿、修改，尝试不同方案。</p>
               <div class="tier-price">
-                <span class="tier-annual-equivalent">折合每月</span>
-                <div class="tier-price-line"><strong data-plan-price="plus">$7.50</strong><span class="tier-price-unit" data-plan-price-unit="plus">/月</span></div>
-                <span data-plan-billing="plus">每年收取 USD $90</span>
+                <div class="tier-price-line"><strong data-plan-price="plus">$9</strong><span class="tier-price-unit" data-plan-price-unit="plus">/月</span></div>
+                <span data-plan-billing="plus">按月计费</span>
               </div>
               <a
                 class="button button-primary tier-cta"
                 href="/zh-CN/download/"
                 data-plan-link="plus"
                 data-purchase-cta
-                data-purchase-href="/purchase/?plan=plus&amp;interval=annual&amp;offer=standard"
+                data-purchase-href="/purchase/?plan=plus&amp;interval=monthly&amp;offer=standard"
                 data-purchase-label="订阅 Plus"
                 data-early-access-href="/zh-CN/download/"
                 data-early-access-label="免费下载"
@@ -189,44 +163,29 @@
                 <ul class="tier-list">
                   <li>包含免费版的全部功能。</li>
                   <li>每月 200 AI 点数</li>
-                  <li>导出不带 WireMagic 标识</li>
+                  <li>专业导出，可署名、盖章</li>
                   <li>20 个有效的分享预览链接</li>
                   <li>最多 2 台设备</li>
                 </ul>
-                <details class="tier-offer-details" data-plan-offer-details="plus" hidden><summary>新订阅用户优惠 · 查看规则</summary><p class="tier-offer" data-plan-offer="plus" hidden></p></details>
-                <a class="tier-standard-link" data-plus-standard-link data-purchase-cta data-purchase-href="/purchase/?plan=plus&amp;interval=monthly&amp;offer=standard" data-purchase-label="按常规价格 USD $9/月继续" data-early-access-href="/zh-CN/download/" data-early-access-label="免费下载" href="/zh-CN/download/" hidden>按常规价格 USD $9/月继续</a>
               </div>
             </article>
 
-            <article class="plan-tier" id="pro">
-              <h2 class="tier-name">Pro</h2>
-              <p class="tier-persona">包含 Plus 全部功能，AI 点数提升至 4 倍。</p>
-              <div class="tier-price">
-                <span class="tier-annual-equivalent">折合每月</span>
-                <div class="tier-price-line"><strong data-plan-price="studio">≈ $15.83</strong><span class="tier-price-unit" data-plan-price-unit="studio">/月</span></div>
-                <span data-plan-billing="studio">每年收取 USD $190</span>
-              </div>
-              <a
-                class="button button-secondary tier-cta"
-                href="/zh-CN/download/"
-                data-plan-link="studio"
-                data-purchase-cta
-                data-purchase-href="/purchase/?plan=pro&amp;interval=annual&amp;offer=standard"
-                data-purchase-label="订阅 Pro"
-                data-early-access-href="/zh-CN/download/"
-                data-early-access-label="免费下载"
-                >免费下载</a
-              >
-              <div class="tier-body">
-                <ul class="tier-list">
-                  <li>包含 Plus 全部功能</li>
-                  <li>每月 800 AI 点数</li>
-                  <li>50 个有效的分享预览链接</li>
-                  <li>最多 3 台设备</li>
-                </ul>
-              </div>
-            </article>
           </div>
+          <article class="pro-row" id="pro">
+            <div class="pro-copy">
+              <h2 class="tier-name">Pro</h2>
+              <p>包含 Plus 全部功能 · 每月 800 个 AI 点数 · 50 个分享链接 · 3 台设备</p>
+            </div>
+            <div class="pro-amount">
+              <strong data-plan-price="studio">$19</strong><span data-plan-price-unit="studio">/月</span>
+            </div>
+            <a class="button button-secondary" href="/zh-CN/download/"
+              data-plan-link="studio" data-purchase-cta
+              data-purchase-href="/purchase/?plan=pro&amp;interval=monthly&amp;offer=standard"
+              data-purchase-label="订阅 Pro" data-early-access-href="/zh-CN/download/"
+              data-early-access-label="免费下载">免费下载</a>
+          </article>
+
           <div class="plans-fineprint">
             <p>所有价格均为美元（USD）。 <a href="/refund/" hreflang="en">首次购买享 7 天退款保障 (英文)</a></p>
             <p class="plans-renewal">Plus 和 Pro 会自动续订。在续订前取消，即可停止后续扣款。</p>
@@ -236,15 +195,21 @@
           </div>
 
           <div class="plans-also">
-            <article class="plan-tier tier-soon" id="signature">
+            <article class="plan-tier tier-signature" id="signature">
               <div class="tier-sheet" aria-hidden="true">
                 <svg viewBox="0 0 220 150"><rect x="14" y="14" width="132" height="92" rx="5" /><path d="M14 30h132M22 22h.1M29 22h.1M36 22h.1" /><path d="M24 44h46" stroke-width="3" /><rect x="24" y="54" width="50" height="18" rx="3" /><rect x="82" y="54" width="50" height="18" rx="3" /><path d="M24 96l14-10 12 5 16-14 14 6 16-12 16 4" /><rect x="158" y="30" width="44" height="80" rx="8" /><path d="M172 37h16M164 76h32M164 84h22" /><rect x="164" y="46" width="32" height="22" rx="3" /><rect x="164" y="94" width="32" height="9" rx="4" /></svg>
                 <div class="tier-signline"><span>你的名字</span><img src="/assets/home/seal-yours.png" alt="" width="92" height="50" /></div>
               </div>
-              <div class="tier-soon-copy">
-                <p class="tier-axis">一次购买 <span class="tier-recommendation">即将推出</span></p>
-                <h2 class="tier-name">Signature 落款版</h2>
-                <p class="tier-persona">在作品上署你自己的名字。导出内容将带上你的签名和印章，而不是我们的。</p>
+              <div class="signature-copy">
+                <p class="tier-axis">一次购买</p>
+                <div class="signature-heading"><h2 class="tier-name">Signature 落款版</h2><strong data-plan-price="classic">$49</strong></div>
+                <p class="tier-persona">给 PNG 和 PDF 署名、盖章。支持透明背景和 4 倍分辨率 PNG。</p>
+                <p class="signature-terms">2 台设备 · 5 个可设密码的分享链接 · 不含 AI 点数</p>
+                <p class="signature-conditions">Plus 和 Pro 在订阅期间也能落款。一次买断，长期保留。</p>
+                <a class="button button-primary signature-cta" href="/zh-CN/download/" data-plan-link="classic"
+                  data-purchase-cta data-purchase-href="/purchase/?plan=signature&amp;offer=standard"
+                  data-purchase-label="购买落款版" data-early-access-href="/zh-CN/download/"
+                  data-early-access-label="免费下载">免费下载</a>
               </div>
             </article>
           </div>
@@ -263,11 +228,13 @@
                   <th scope="col">Free</th>
                   <th scope="col">Plus <span class="col-flag">推荐</span></th>
                   <th scope="col">Pro</th>
+                  <th scope="col">Signature 落款版</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">本地 .wiremagic 编辑</th>
+                  <td>页数不限</td>
                   <td>页数不限</td>
                   <td>页数不限</td>
                   <td>页数不限</td>
@@ -277,9 +244,11 @@
                   <td>项目数量不限</td>
                   <td>项目数量不限</td>
                   <td>项目数量不限</td>
+                  <td>项目数量不限</td>
                 </tr>
                 <tr>
                   <th scope="row">BMPR 文件</th>
+                  <td>预览并转为可编辑项目</td>
                   <td>预览并转为可编辑项目</td>
                   <td>预览并转为可编辑项目</td>
                   <td>预览并转为可编辑项目</td>
@@ -289,21 +258,32 @@
                   <td>PNG / PDF，带 WireMagic 标识</td>
                   <td>PNG / PDF，不带 WireMagic 标识</td>
                   <td>PNG / PDF，不带 WireMagic 标识</td>
+                  <td>PNG / PDF，不带 WireMagic 标识</td>
+                </tr>
+                <tr>
+                  <th scope="row">个人签名与印章</th>
+                  <td>仅预览</td>
+                  <td>订阅期间可用</td>
+                  <td>订阅期间可用</td>
+                  <td>包含</td>
                 </tr>
                 <tr>
                   <th scope="row">分享预览链接</th>
                   <td>2 个有效链接，带 WireMagic 标识</td>
                   <td>20 个有效链接</td>
                   <td>50 个有效链接</td>
+                  <td>5 个有效链接</td>
                 </tr>
                 <tr>
                   <th scope="row">每月 AI 点数</th>
                   <td>不包含</td>
                   <td>200 AI 点数</td>
                   <td>800 AI 点数</td>
+                  <td>不包含</td>
                 </tr>
                 <tr>
                   <th scope="row">保存不同设计方案</th>
+                  <td>包含</td>
                   <td>包含</td>
                   <td>包含</td>
                   <td>包含</td>
@@ -313,9 +293,11 @@
                   <td>30 天</td>
                   <td>180 天</td>
                   <td>365 天</td>
+                  <td>90 天</td>
                 </tr>
                 <tr>
                   <th scope="row">MCP / AI Agent 接入 <span class="beta-flag">Beta</span></th>
+                  <td>包含</td>
                   <td>包含</td>
                   <td>包含</td>
                   <td>包含</td>
@@ -325,12 +307,14 @@
                   <td>—</td>
                   <td>最多 2 台</td>
                   <td>最多 3 台</td>
+                  <td>最多 2 台</td>
                 </tr>
                 <tr>
                   <th scope="row">订阅结束后</th>
                   <td>原本就是免费方案</td>
-                  <td>按免费版继续编辑；导出带标识</td>
-                  <td>按免费版继续编辑；导出带标识</td>
+                  <td>恢复免费版或原有买断权益</td>
+                  <td>恢复免费版或原有买断权益</td>
+                  <td>永久保留专业导出</td>
                 </tr>
               </tbody>
             </table>
@@ -364,13 +348,9 @@
                 可以。.wiremagic 原生项目存储在你的设备上，核心本地编辑流程无需持续联网。AI、发布分享链接、购买和账号刷新需要联网。
               </p>
             </details>
-            <details class="faq-item" id="intro-offer-terms">
-              <summary>首月优惠适用于哪些用户？</summary>
-              <p>USD $3 首月优惠仅适用于首次付费订阅：曾付费订阅 Plus、Pro 或 Classic 加购版的用户不符合条件，退款后也不恢复资格。仅购买过 Classic 一次性许可证不影响资格。首个计费周期结束后以 USD $9/月续订；在续订前取消可停止后续扣款。优惠结账须在 2027 年 1 月 1 日 00:00 UTC 之前创建，并在最初的 12 小时有效期内完成付款。恢复结账不会延长有效期。</p>
-            </details>
             <details class="faq-item">
               <summary>停止订阅后，我的项目会怎样？</summary>
-              <p>订阅正常结束后，账号回到免费版，本地文件仍然可以完整编辑。不带 WireMagic 标识的导出、内置 AI 等付费功能需要有效的付费方案。</p>
+              <p>本地文件仍可编辑。付费期结束后不再发放每月 AI 点数。已购买 Signature 或原 Classic 的用户保留专业导出和个人落款，其他用户恢复免费版导出规则。</p>
             </details>
           </div>
         </div>
@@ -409,7 +389,7 @@
     <script src="/assets/site-config.js"></script>
     <script src="/assets/analytics.js?v=20261120a"></script>
     <script src="/assets/purchase-pricing.js"></script>
-    <script id="pricing-locale" type="application/json">{"locale":"zh-CN","messages":{"monthUnit":"/月","annualBilling":"每年收取 {amount}","monthlyBilling":"按月计费","classicBilling":"一次购买，永久使用","introBilling":"首月优惠 · 之后 {renewal}/月","deadline":"结账须在 {deadline} 之前创建","introOffer":"首月 {first}，之后 {renewal}/月。适用于从未付费订阅 Plus、Pro 或 Classic 加购版的新订阅用户；仅购买过 Classic 许可证不影响资格。每人限一次，取消或退款不恢复资格。请在 {deadline} 之前创建结账，并在最初的 12 小时付款窗口内完成付款。","plusIntroCta":"以 {amount} 开始 Plus 首月","plusCta":"订阅 Plus","addonAnnual":"Plus 加购版：{plus}/年（折合 {plusMonthly}/月）；Pro 加购版：{pro}/年（折合 {proMonthly}/月）。","addonMonthly":"Plus 加购版：{plus}/月；Pro 加购版：{pro}/月。"}}</script><script src="/assets/pricing-locale.js?v=20261013b"></script>
+    <script id="pricing-locale" type="application/json">{"locale":"zh-CN","messages":{"monthUnit":"/月","yearUnit":"/年","annualBilling":"按年计费","monthlyBilling":"按月计费"}}</script><script src="/assets/pricing-locale.js?v=20261013b"></script>
     <script src="/assets/site.js?v=20261013m"></script>
   </body>
 </html>

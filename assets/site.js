@@ -5,7 +5,8 @@
 
 const siteConfig = window.WIREMAGIC_SITE_CONFIG ?? {};
 const purchaseEnabled = Boolean(siteConfig.purchaseEnabled);
-const googleLoginEnabled = siteConfig.googleLoginEnabled === true;
+// Keep the existing checkout sign-in options during the desktop account rollout.
+const googleLoginEnabled = siteConfig.googleLoginEnabled === true && window.location.pathname === "/account/";
 const purchaseMode = siteConfig.purchaseMode ?? "disabled";
 const apiBaseUrl =
   typeof siteConfig.apiBaseUrl === "string"
@@ -27,6 +28,7 @@ const PURCHASE_KIND_STORAGE_KEY = "wiremagic.purchaseKind";
 const PURCHASE_OFFER_STORAGE_KEY = "wiremagic.purchaseOffer";
 const PURCHASE_HANDOFF_TOKEN_PATTERN = /^wm_handoff_[A-Za-z0-9._-]{13,2037}$/u;
 const PUBLIC_PLAN_TO_INTERNAL = {
+  signature: "classic",
   classic: "classic",
   plus: "plus",
   pro: "studio",
@@ -172,70 +174,41 @@ function setCtaLabel(element, label) {
   element.textContent = label;
 }
 
+// Keep only confirmed purchase choices when navigating, including a sign-in return.
+function purchaseSelectionHref(selection, handoff) {
+  const plan = selection.plan === "classic" ? "signature" : publicPlanSlug(selection.plan);
+  const params = new URLSearchParams({ plan, offer: selection.offer });
+  if (selection.interval) params.set("interval", selection.interval);
+  return appendPurchaseHandoffToken(`/purchase/?${params}`, handoff);
+}
+
 function initPricingPage() {
   const page = document.querySelector("[data-pricing-page]");
   if (!page || !purchasePricing) return;
   const localePayload = document.querySelector("#pricing-locale");
   const localeData = localePayload ? JSON.parse(localePayload.textContent) : null;
   const locale = localeData && window.WireMagicPricingLocale
-    ? window.WireMagicPricingLocale.create(localeData.locale, localeData.messages) : null;
+    ? window.WireMagicPricingLocale.create(localeData.messages) : null;
   const intervalInputs = page.querySelectorAll("input[name='pricingInterval']");
   const handoff = readPurchaseHandoffToken();
   const setLink = (link, selection) => {
-    const params = new URLSearchParams({ plan: publicPlanSlug(selection.plan), offer: selection.offer });
-    if (selection.interval) params.set("interval", selection.interval);
-    if (selection.subscriptionKind === "classic_addon") params.set("subscriptionKind", "classic_addon");
-    const href = appendPurchaseHandoffToken(`/purchase/?${params}`, handoff);
+    const href = purchaseSelectionHref(selection, handoff);
     link.dataset.purchaseHref = href;
     if (purchaseEnabled) link.href = siteLanguageHref(href);
   };
   const updatePricing = () => {
     const interval = selectedPricingInterval(page);
-    page.setAttribute("data-pricing-interval", interval);
-    const introPromotion = page.querySelector("[data-plus-intro-promotion]");
-    if (introPromotion) {
-      const now = Date.now();
-      const available = purchaseEnabled && now < Date.parse(purchasePricing.campaignEndsAt);
-      introPromotion.hidden = !available;
-      if (available) setLink(introPromotion.querySelector("[data-plus-intro-link]"),
-        purchasePricing.makeSelection({ plan: "plus", interval: "monthly", offer: "plus_intro" }, now));
-    }
+    const now = Date.now();
     for (const plan of ["classic", "plus", "studio"]) {
-      const selection = purchasePricing.makeSelection({ plan, ...(plan === "classic" ? {} : { interval }) });
+      const selection = purchasePricing.makeSelection(plan === "classic"
+        ? { plan: "signature" } : { plan, interval, offer: "standard" }, now);
       const quote = purchasePricing.describe(selection);
-      const copy = locale ? locale.describe(selection, quote, purchasePricing.campaignEndsAt) : quote;
+      const copy = locale ? locale.describe(selection, quote) : quote;
       setText(page, `[data-plan-price='${plan}']`, copy.cardPrice);
       setText(page, `[data-plan-price-unit='${plan}']`, copy.cardUnit);
       setText(page, `[data-plan-billing='${plan}']`, copy.cardBilling);
-      page.querySelectorAll(`[data-plan-link='${plan}']`).forEach((link) => {
-        setLink(link, selection);
-        if (plan === "plus") {
-          link.dataset.purchaseLabel = locale ? locale.plusLabel(selection, quote) : selection.offer === "plus_intro" ? "Start Plus for USD $3" : "Subscribe to Plus";
-          if (purchaseEnabled) setCtaLabel(link, link.dataset.purchaseLabel);
-        }
-      });
-      if (plan === "classic") { const oldPrice = page.querySelector(".tier-old-price"); if (oldPrice) oldPrice.hidden = selection.offer !== "classic_launch"; }
-      const offer = page.querySelector(`[data-plan-offer='${plan}']`);
-      if (offer) {
-        const offerText = copy.offerSummary || copy.offerCopy;
-        offer.textContent = offerText || "";
-        offer.hidden = !offerText;
-        const offerDetails = page.querySelector(`[data-plan-offer-details='${plan}']`);
-        if (offerDetails) offerDetails.hidden = !offerText;
-      }
+      page.querySelectorAll(`[data-plan-link='${plan}']`).forEach((link) => setLink(link, selection));
     }
-    const standardLink = page.querySelector("[data-plus-standard-link]");
-    if (standardLink) {
-      standardLink.hidden = interval !== "monthly";
-      setLink(standardLink, purchasePricing.makeSelection({ plan: "plus", interval: "monthly", offer: "standard" }));
-    }
-    const annual = interval === "annual";
-    const addonQuote = plan => purchasePricing.describe(purchasePricing.makeSelection({ plan, interval, subscriptionKind: "classic_addon", offer: "standard" }));
-    setText(page, "[data-addon-pricing-copy]", locale ? locale.addonCopy(interval, addonQuote("plus"), addonQuote("studio")) : annual
-      ? "Plus Add-on: USD $60/year (USD $5/month equivalent). Pro Add-on: USD $140/year (about USD $11.67/month equivalent)."
-      : "Plus Add-on: USD $6/month. Pro Add-on: USD $14/month.");
-    page.querySelectorAll("[data-addon-plan]").forEach((link) => setLink(link,
-      purchasePricing.makeSelection({ plan: link.dataset.addonPlan, interval, subscriptionKind: "classic_addon", offer: "standard" })));
   };
   intervalInputs.forEach((input) => {
     input.addEventListener("change", () => {
@@ -250,10 +223,7 @@ function initPricingPage() {
 
 function selectedPricingInterval(page) {
   const selected = page.querySelector("input[name='pricingInterval']:checked");
-  if (selected instanceof HTMLInputElement && selected.value === "monthly") {
-    return "monthly";
-  }
-  return "annual";
+  return selected instanceof HTMLInputElement && selected.value === "annual" ? "annual" : "monthly";
 }
 
 function initPurchasePage() {
@@ -304,7 +274,6 @@ function initPurchasePage() {
     const googleLink = page.querySelector("[data-purchase-google-login]");
     if (typeof HTMLAnchorElement !== "undefined" && googleLink instanceof HTMLAnchorElement) {
       googleLink.hidden = !googleLoginEnabled || Boolean(accountPurchaseIdentity);
-      if (googleLoginEnabled) googleLink.href = googleLoginStartUrl(`${window.location.pathname}${window.location.search}`);
     }
     setText(page, "[data-purchase-account-address]", accountPurchaseIdentity?.email ?? "");
     if (accountPurchaseIdentity) {
@@ -314,19 +283,16 @@ function initPurchasePage() {
   };
   const updateChoice = () => {
     if (!selection) return;
+    const googleLink = page.querySelector("[data-purchase-google-login]");
+    if (googleLoginEnabled && googleLink) {
+      googleLink.href = googleLoginStartUrl(purchaseSelectionHref(selection, readPurchaseHandoffToken()));
+    }
     page.dataset.selectedPlan = selection.plan;
     form.querySelector("input[name='plan']").value = selection.plan;
     for (const input of form.querySelectorAll("input[name='interval']")) {
       input.checked = input.value === selection.interval;
     }
-    for (const input of form.querySelectorAll("input[name='offer']")) {
-      input.checked = input.value === selection.offer;
-    }
     for (const item of page.querySelectorAll("[data-subscription-only]")) item.hidden = selection.plan === "classic";
-    const options = page.querySelector("[data-offer-options]");
-    if (options) options.hidden = !(selection.plan === "plus" && selection.interval === "monthly" && selection.subscriptionKind === "standard");
-    const intro = page.querySelector("[data-intro-option]");
-    if (intro) intro.hidden = Date.now() >= Date.parse(purchasePricing.campaignEndsAt);
     updateSelectedPlanPanel(page, selection);
   };
   const controller = createWebsitePurchaseFlow((state) => {
@@ -356,15 +322,12 @@ function initPurchasePage() {
       showPurchaseIdentity();
     }
   }, identityMethod);
+  window.addEventListener("pageshow", updateChoice);
   wirePurchaseFlowActions(page, controller, () => {
-    const error = controller.getState().error;
-    if (selection && ["billing_intro_offer_not_eligible", "billing_offer_expired"].includes(error?.code)) {
-      selection = purchasePricing.makeSelection({ ...selection, offer: "standard" });
-    }
     clearConsents();
     updateChoice();
   });
-  form.querySelectorAll("input[name='interval'], input[name='offer']").forEach((input) => {
+  form.querySelectorAll("input[name='interval']").forEach((input) => {
     input.addEventListener("change", () => {
       if (!controller.getState().canSubmit || !selection) return;
       clearConsents();
@@ -373,9 +336,10 @@ function initPurchasePage() {
           plan: selection.plan,
           interval: selection.plan === "classic" ? null : selectedRadioValue(form, "interval"),
           subscriptionKind: selection.subscriptionKind,
-          ...(input.name === "offer" ? { offer: input.value } : {})
+          offer: "standard"
         });
         selectionError = null;
+        showMessage(message, "", "neutral");
         updateChoice();
         trackVisibleQuote();
       } catch (error) { selectionError = error; renderPurchaseFlowPanel(page, controller.getState(), error); }
@@ -495,8 +459,12 @@ function renderPurchaseFlowPanel(page, state, selectionError = null) {
     title = commerceText("Review your next step");
     copy = commerceText("This browser has no active payment to resume. Check your receipt or original payment page before starting a new purchase.");
   }
-  if (selectionError && !state.current?.selection) { title = commerceText("Review your plan"); copy = commerceText("This purchase link is invalid or the offer has ended. Choose a current plan to continue."); }
-  else if (state.phase === "ready") {
+  if (selectionError && !state.current?.selection) {
+    title = commerceText("Review your plan");
+    copy = selectionError.code === "billing_offer_expired"
+      ? billingErrorMessage(selectionError)
+      : commerceText("This purchase link is invalid or the offer has ended. Choose a current plan to continue.");
+  } else if (state.phase === "ready") {
     title = commerceText("We couldn’t prepare checkout");
     copy = commerceText("Please try again to open the secure payment page for your confirmed plan.");
   } else if (state.phase === "recoverable") {
@@ -588,7 +556,7 @@ function initBillingSuccessPage() {
     params.get("purchase_intent") ??
     readSessionValue(PURCHASE_INTENT_STORAGE_KEY);
 
-  setSuccessPlanLabel(page);
+  setSuccessPlanLabel(page, purchaseIntentId);
 
   if (!purchaseIntentId) {
     renderPurchaseStatus(page, {
@@ -760,6 +728,10 @@ function initAccountPage() {
   const googleCancelButton = page.querySelector("[data-google-cancel]");
   const googleBindMessage = page.querySelector("[data-google-bind-message]");
   const googleResult = new URLSearchParams(window.location.search).get("google");
+  const desktop = window.WireMagicDesktopLogin?.connect({
+    page, api: apiBaseUrl, google: googleLoginEnabled && googleLoginStartUrl("/account/"),
+    text: commerceText, show: () => showAccountPanel(page, "desktop")
+  });
   let pendingGoogleEmail = "";
   let freshlyVerifiedEmail = "";
   const revealGoogleBindForVerifiedEmail = () => {
@@ -805,6 +777,7 @@ function initAccountPage() {
     if (googleBindPanel) googleBindPanel.hidden = true;
   };
   const renderSignedIn = async (result, identifyAnalytics = true) => {
+    if (desktop?.confirm(result.account)) return;
     if (identifyAnalytics) {
       analytics.identifyAccount(result.account?.id, result.sessionExpiresAt);
     }
@@ -830,12 +803,16 @@ function initAccountPage() {
       if (emailInput instanceof HTMLInputElement) emailInput.value = pendingGoogleEmail;
       showMessage(googleLoginMessage, commerceText("Verify this email once to connect your Google account. Then future Google sign-ins will be quicker."), "neutral");
     }).catch(() => {
+      window.WireMagicDesktopLogin?.clear();
       showMessage(googleLoginMessage, commerceText("The Google connection expired. Start again with Google or use email sign-in."), "error");
     });
   } else {
     if (googleResult) showMessage(googleLoginMessage, commerceText("Google sign-in could not be completed. Please try again or use your email code."), "error");
     loadAccountSummary(renderSignedIn).catch((error) => {
-      if (shouldResetAnalyticsIdentityForAccountError(error)) analytics.resetAccount();
+      if (shouldResetAnalyticsIdentityForAccountError(error)) {
+        analytics.resetAccount();
+        desktop?.start();
+      }
       renderSignedOut();
     });
   }
@@ -902,6 +879,7 @@ function initAccountPage() {
 
   if (logoutButton instanceof HTMLButtonElement) {
     logoutButton.addEventListener("click", async () => {
+      window.WireMagicDesktopLogin?.clear();
       const outcome = await runAccountLogoutInteraction({
         requestLogout: () => billingJson("/billing/account/logout", {}),
         setBusy: (busy) => {
@@ -965,8 +943,10 @@ function initAccountPage() {
         if (target.origin !== window.location.origin || !["/account/", "/purchase/"].includes(target.pathname)) {
           throw billingError("billing_google_invalid_return");
         }
+        window.WireMagicDesktopLogin?.remember();
         window.location.assign(target.toString());
       } catch (error) {
+        window.WireMagicDesktopLogin?.clear();
         showMessage(googleBindMessage, billingErrorMessage(error), "error");
       } finally {
         googleBindButton.disabled = false;
@@ -975,6 +955,7 @@ function initAccountPage() {
   }
   if (googleCancelButton instanceof HTMLButtonElement) {
     googleCancelButton.addEventListener("click", async () => {
+      window.WireMagicDesktopLogin?.clear();
       try { await billingJson("/billing/account/google/cancel", {}); } catch { /* Cookie expires shortly. */ }
       window.location.assign(siteLanguageHref("/account/"));
     });
@@ -1115,7 +1096,7 @@ function showAccountPanel(page, activePanel) {
 function accountPlanLabel(entitlement) {
   switch (entitlement?.plan) {
     case "classic":
-      return "Classic";
+      return "Signature / Classic";
     case "plus":
       return "Plus";
     case "studio":
@@ -1305,7 +1286,7 @@ async function pollPurchaseStatus(page, purchaseIntentId) {
       if (isTerminalPurchaseStatus(result.status)) {
         analytics.track("website.purchase_status_resolved", {
           purchaseStatus: result.status,
-          ...rememberedPurchaseAnalyticsProperties()
+          ...rememberedPurchaseAnalyticsProperties(purchaseIntentId)
         });
         return;
       }
@@ -1427,7 +1408,8 @@ function isTerminalPurchaseStatus(status) {
   return ["active", "failed", "expired", "canceled", "refunded"].includes(status);
 }
 
-function rememberedPurchaseAnalyticsProperties() {
+function rememberedPurchaseAnalyticsProperties(purchaseIntentId) {
+  if (purchaseIntentId && purchaseIntentId !== readSessionValue(PURCHASE_INTENT_STORAGE_KEY)) return {};
   return purchasePlanAnalyticsProperties({
     plan: normalizePlanCode(readSessionValue(PURCHASE_PLAN_STORAGE_KEY)),
     interval: readSessionValue(PURCHASE_INTERVAL_STORAGE_KEY),
@@ -1459,18 +1441,20 @@ function isStripeCheckoutUrl(value) {
   }
 }
 
-function setSuccessPlanLabel(page) {
+function setSuccessPlanLabel(page, purchaseIntentId) {
+  if (!purchaseIntentId || purchaseIntentId !== readSessionValue(PURCHASE_INTENT_STORAGE_KEY)) return;
   const label = page.querySelector("[data-success-plan]");
   if (!label) return;
 
   const plan = readSessionValue(PURCHASE_PLAN_STORAGE_KEY);
   const interval = readSessionValue(PURCHASE_INTERVAL_STORAGE_KEY);
+  if (!normalizePlanCode(plan) || (normalizePlanCode(plan) !== "classic" && !["annual", "monthly"].includes(interval))) return;
   label.textContent = purchaseSummaryText({ plan, interval });
 }
 
 function purchasePayload(form) {
   const plan = selectedPlanValue(form);
-  const interval = plan === "classic" ? null : selectedRadioValue(form, "interval") ?? "annual";
+  const interval = plan === "classic" ? null : selectedRadioValue(form, "interval") ?? "monthly";
   const email = inputValue(form, "email").trim();
   const emailConfirmation = inputValue(form, "emailConfirmation").trim();
   const terms = form.elements.namedItem("terms");
@@ -1510,7 +1494,7 @@ function purchasePayload(form) {
       email,
       emailConfirmation,
       disclosure: {
-        version: PURCHASE_DISCLOSURE_VERSION,
+        version: plan === "classic" ? purchasePricing.signatureDisclosure : PURCHASE_DISCLOSURE_VERSION,
         termsAccepted: true,
         refundPolicyAccepted: true,
         immediateDeliveryRequested: true
@@ -1579,7 +1563,7 @@ function updateSelectedPlanPanel(page, selection) {
   setText(page, "[data-selected-plan-price]", copy.price);
   setText(page, "[data-selected-plan-billing]", copy.billing);
   setText(page, "[data-purchase-summary]", selection.plan === "classic"
-    ? commerceText("Classic one-time desktop license") : commerceText(`${purchasePricing.describe(selection).name} ${selection.interval} subscription`));
+    ? commerceText("Signature one-time license") : commerceText(`${purchasePricing.describe(selection).name} ${selection.interval} subscription`));
   setText(page, "[data-purchase-renewal]", copy.renewal);
   const note = page.querySelector("[data-purchase-offer-note]");
   if (note) {
@@ -1598,6 +1582,7 @@ function updateSelectedPlanPanel(page, selection) {
 }
 
 function purchaseSummaryText({ plan, interval }) {
+  if (plan === "signature") return commerceText("Signature one-time license");
   const normalizedPlan = normalizePlanCode(plan) ?? plan;
   if (normalizedPlan === "classic") return commerceText("Classic one-time desktop license");
   if (normalizedPlan === "studio") {
@@ -1782,7 +1767,7 @@ function billingErrorMessage(error) {
     case "billing_intro_upgrade_unavailable":
       return commerceText("Pro upgrades are unavailable during the introductory billing period. Your existing subscription is unchanged.");
     case "billing_classic_license_exists":
-      return commerceText("This account already owns an active Classic license.");
+      return commerceText("This account already owns an active Signature / Classic license.");
     case "billing_classic_license_required":
       return commerceText("Classic owner add-ons need an active Classic license on this account.");
     case "billing_classic_purchase_pending":
@@ -1812,7 +1797,8 @@ function billingErrorMessage(error) {
 
 function rememberPurchase(input) {
   writeSessionValue(PURCHASE_INTENT_STORAGE_KEY, input.purchaseIntentId);
-  writeSessionValue(PURCHASE_PLAN_STORAGE_KEY, publicPlanSlug(input.plan));
+  writeSessionValue(PURCHASE_PLAN_STORAGE_KEY, input.plan === "classic" && input.catalog === purchasePricing.signatureCatalog
+    ? "signature" : publicPlanSlug(input.plan));
   writeSessionValue(PURCHASE_INTERVAL_STORAGE_KEY, input.interval ?? "");
   writeSessionValue(PURCHASE_KIND_STORAGE_KEY, input.subscriptionKind ?? "");
   writeSessionValue(PURCHASE_OFFER_STORAGE_KEY, input.offer ?? "");
@@ -1837,7 +1823,7 @@ function purchaseHrefFromRememberedSelection(fallback) {
   const interval = readSessionValue(PURCHASE_INTERVAL_STORAGE_KEY);
   const kind = readSessionValue(PURCHASE_KIND_STORAGE_KEY);
   const params = new URLSearchParams();
-  if (plan) params.set("plan", publicPlanSlug(normalizePlanCode(plan) ?? plan));
+  if (plan) params.set("plan", plan === "signature" ? plan : publicPlanSlug(normalizePlanCode(plan) ?? plan));
   if (interval) params.set("interval", interval);
   if (kind === "classic_addon") params.set("subscriptionKind", kind);
   const query = params.toString();

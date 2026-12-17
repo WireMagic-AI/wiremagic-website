@@ -178,15 +178,18 @@
     }
 
     function freezeConfirmation(payload) {
-      if (!payload || !payload.selection || payload.selection.catalog !== options.pricing.catalog) {
+      if (!payload || !payload.selection) {
         throw codedError("billing_price_confirmation_required");
       }
       const selection = options.pricing.makeSelection(payload.selection);
-      if (!sameSelection(selection, payload.selection)) {
+      if (!sameSelection(selection, payload.selection) ||
+          (selection.plan === "classic" && selection.catalog !== options.pricing.signatureCatalog)) {
         throw codedError("billing_price_confirmation_required");
       }
       const consent = payload.disclosure;
-      if (consent?.version !== options.pricing.disclosure ||
+      const expectedDisclosure = selection.catalog === options.pricing.signatureCatalog
+        ? options.pricing.signatureDisclosure : options.pricing.disclosure;
+      if (consent?.version !== expectedDisclosure ||
           consent.termsAccepted !== true || consent.refundPolicyAccepted !== true ||
           consent.immediateDeliveryRequested !== true) {
         throw codedError("billing_purchase_invalid_confirmation");

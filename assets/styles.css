@@ -53,15 +53,33 @@
   --shadow: 0 1px 2px rgba(30, 36, 46, 0.04), 0 10px 28px rgba(30, 36, 46, 0.07);
   --radius: 10px;
   --max-width: 1120px;
-  --font-body:
-    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  --font-display:
-    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --title-tracking: -.032em;
+  --title-leading: 1.16;
   --font-accent: "Newsreader", "Iowan Old Style", Georgia, serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
+
+/* Keep the Latin metrics consistent and use the correct regional glyphs. */
+:is(html, .language-options [lang]):lang(zh-CN) {
+  --font-body: "Inter", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+:is(html, .language-options [lang]):lang(zh-TW) {
+  --font-body: "Inter", "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+}
+:is(html, .language-options [lang]):lang(ja) {
+  --font-body: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif;
+}
+html:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) {
+  --title-tracking: 0;
+  --title-leading: 1.35;
+  line-break: strict;
+}
+html, .language-options [lang] {
+  --font-display: var(--font-body);
+  font-family: var(--font-body);
+}
+:where(button, input, select, textarea) { font-family: inherit; }
 
 * {
   box-sizing: border-box;
@@ -83,6 +101,7 @@ body {
   line-height: 1.6;
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
   text-rendering: optimizeLegibility;
 }
 
@@ -2073,7 +2092,7 @@ code {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .header-inner {
     height: 62px;
   }

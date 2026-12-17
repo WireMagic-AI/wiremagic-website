@@ -13,6 +13,19 @@ const decode = s => s.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceA
 const numbers = s => s.match(/\d+(?:\.\d+)?/g) ?? [];
 const dollarAmounts = s => s.match(/\$\d+(?:\.\d+)?/g) ?? [];
 
+test('the shared handwriting subset covers every signature sample and East Asian pricing headline', () => {
+  const chars = new Set(read('scripts/site/hand-font-chars.txt'));
+  for (const { code } of LOCALES) {
+    const html = code === 'en' ? read('pricing/index.html') : renderPricing(code, 'English', read('pricing/index.html'));
+    const samples = [html.match(/class="tier-signline"><span>([^<]+)/)[1]];
+    if (['zh-CN', 'zh-TW', 'ja'].includes(code)) samples.push(html.match(/<h1>([^<]+)/)[1]);
+    for (const sample of samples) {
+      const missing = [...decode(sample)].filter(char => !chars.has(char));
+      assert.deepEqual(missing, [], code + ': missing handwriting glyphs in ' + sample);
+    }
+  }
+});
+
 test('pricing translations preserve all published dollar amounts and numerical entitlements', () => {
   const reference = Object.keys(pricingCopy['zh-CN'].messages);
   for (const [code, data] of Object.entries(pricingCopy)) {
@@ -36,12 +49,12 @@ test('pricing translations preserve all published dollar amounts and numerical e
 test('pricing runtime rejects missing, empty, unexpected and malformed template fields at build time', () => {
   const original = pricingCopy['zh-TW'];
   for (const mutate of [
-    data => { delete data.runtime.addonMonthly; },
-    data => { data.runtime.introOffer = ''; },
+    data => { delete data.runtime.yearUnit; },
+    data => { data.runtime.annualBilling = ''; },
     data => { data.runtime.surprise = 'unexpected'; },
-    data => { data.runtime.introBilling = '{renwal}'; },
-    data => { data.runtime.introBilling += ' {extra}'; },
-    data => { data.runtime.introBilling += ' {'; }
+    data => { data.runtime.monthlyBilling = '{renwal}'; },
+    data => { data.runtime.monthlyBilling += ' {extra}'; },
+    data => { data.runtime.monthlyBilling += ' {'; }
   ]) {
     const data = structuredClone(original); mutate(data);
     assert.throws(() => validatePricingCopy(data, 'fixture'), /pricing/);
@@ -116,12 +129,12 @@ function harness(code, enabled, now, handoff) {
       track: (name, properties) => events.push({ name, properties }) },
     purchaseEnabled: enabled,
     PURCHASE_HANDOFF_TOKEN_PATTERN: /^wm_handoff_[A-Za-z0-9._-]{13,2037}$/,
-    PUBLIC_PLAN_TO_INTERNAL: { classic: 'classic', plus: 'plus', pro: 'studio', studio: 'studio' },
+    PUBLIC_PLAN_TO_INTERNAL: { signature:'classic', classic: 'classic', plus: 'plus', pro: 'studio', studio: 'studio' },
     INTERNAL_PLAN_TO_PUBLIC: { classic: 'classic', plus: 'plus', studio: 'pro' }
   });
   vm.runInContext(canonical + '\n' + adapter, context);
   context.purchasePricing = context.WireMagicPurchasePricing;
-  const names = ['siteLanguageHref', 'initPurchaseCtas', 'initPricingPage', 'selectedPricingInterval', 'setCtaLabel', 'setText', 'publicPlanSlug',
+  const names = ['purchaseSelectionHref', 'siteLanguageHref', 'initPurchaseCtas', 'initPricingPage', 'selectedPricingInterval', 'setCtaLabel', 'setText', 'publicPlanSlug',
     'readPurchaseHandoffToken', 'isPurchaseHandoffToken', 'appendPurchaseHandoffToken', 'purchaseCtaAnalyticsProperties',
     'purchaseCtaAction', 'purchaseSelectionFromHref', 'normalizePlanCode'];
   for (const name of names) {
@@ -149,35 +162,37 @@ for (const { code } of LOCALES) {
   test(`${code}: enabled/disabled, intervals, expiry, owner add-ons and handoff keep canonical selections`, () => {
     for (const enabled of [false, true]) for (const handoff of [false, true]) for (const now of [before, cutoff, cutoff + 1]) {
       const h = harness(code, enabled, now, handoff);
+      assert.equal(h.find("[data-plan-price='plus']").textContent, '$9');
+      assert.equal(h.find("[data-plan-price='studio']").textContent, '$19');
+      assert.equal(h.find("input[name='pricingInterval']:checked").value, 'monthly');
+      assert.equal(h.find('#intro-offer-terms'), null);
       for (const interval of ['annual', 'monthly']) {
         h.interval(interval);
-        assert.equal(h.find('[data-plus-intro-promotion]').hidden, !enabled || now >= cutoff);
-        // The one-time plan is announced as Signature, coming soon: the pricing page shows no price
-        // and no purchase entry for it, and a direct link no longer opens a purchase of it.
-        for (const hook of ['data-plan-price', 'data-plan-link', 'data-plan-billing', 'data-plan-offer']) {
-          assert.equal(h.find(`[${hook}='classic']`), null, `${hook} for the one-time plan`);
-        }
+        assert.equal(h.find('[data-plus-intro-promotion]'), null);
+        assert.equal(h.find("[data-plan-price='classic']").textContent, '$49');
+        assert.equal(h.find("[data-plan-offer='classic']"), null);
+        assertSelection(h.find("[data-plan-link='classic']"), h.pricing.makeSelection({plan:'signature'}, now));
         assert.throws(() => h.pricing.fromSearch('?plan=classic', now));
         for (const plan of ['plus', 'studio']) {
           const selection = h.pricing.makeSelection({ plan, interval }, now);
           const quote = h.pricing.describe(selection);
           assert.equal(h.find(`[data-plan-price='${plan}']`).textContent, quote.cardPrice);
-          if (plan !== 'studio') {
-            assert.equal(h.find(`[data-plan-offer-details='${plan}']`).hidden, !Boolean(quote.offerSummary || quote.offerCopy));
+          assert.equal(selection.offer,'standard');
+          assert.equal(quote.cardPrice, plan === 'plus' ?
+            interval === 'annual' ? '$90' : '$9' : interval === 'annual' ? '$190' : '$19');
+          const words = code === 'en'
+            ? { monthUnit:'/month', yearUnit:'/year', annualBilling:'Billed yearly', monthlyBilling:'Billed monthly' }
+            : pricingCopy[code].runtime;
+          assert.equal(h.find(`[data-plan-price-unit='${plan}']`).textContent,
+            interval === 'annual' ? words.yearUnit : words.monthUnit);
+          if (plan === 'plus') {
+            assert.equal(h.find("[data-plan-billing='plus']").textContent,
+              interval === 'annual' ? words.annualBilling : words.monthlyBilling);
           }
-          const bill = h.find(`[data-plan-billing='${plan}']`).textContent;
-          if (interval === 'annual') assert.ok(bill.includes(quote.price));
-          if (selection.offer === 'plus_intro') assert.ok(bill.includes('USD $9'));
           assertSelection(h.find(`[data-plan-link='${plan}']`), selection);
-          if (code !== 'en') assert.doesNotMatch(bill, /billed|Billed|First month|One-time|\/month/);
         }
-        for (const link of h.all('[data-addon-plan]')) {
-          const selection = h.pricing.makeSelection({ plan: link.dataset.addonPlan, interval, subscriptionKind: 'classic_addon', offer: 'standard' }, now);
-          assertSelection(link, selection);
-          assert.ok(h.find('[data-addon-pricing-copy]').textContent.includes(h.pricing.describe(selection).price));
-        }
-        assertSelection(h.find('[data-plus-standard-link]'), h.pricing.makeSelection({ plan: 'plus', interval: 'monthly', offer: 'standard' }, now));
-        if (enabled && now < cutoff) assertSelection(h.find('[data-plus-intro-link]'), h.pricing.makeSelection({ plan: 'plus', interval: 'monthly', offer: 'plus_intro' }, now));
+        assert.equal(h.all('[data-addon-plan]').length, 0);
+        assert.equal(h.find('[data-plus-intro-link]'), null);
         function assertSelection(link, expected) {
           const purchase = new URL(link.dataset.purchaseHref, h.location);
           assert.equal(purchase.pathname, '/purchase/');
@@ -203,18 +218,20 @@ for (const { code } of LOCALES) {
   });
 }
 
-test('an open monthly pricing page refreshes offers at the cutoff without another change event', () => {
+test('restoring a pricing page across the old cutoff keeps regular prices and links', () => {
   for (const { code } of LOCALES) {
     const h = harness(code, true, before, false);
     h.interval('monthly');
-    assert.equal(h.find("[data-plan-price='plus']").textContent, '$3');
+    assert.equal(h.find("[data-plan-price='plus']").textContent, '$9');
+    assert.equal(h.find("[data-plus-intro-promotion]"), null);
     h.advance(cutoff);
     assert.equal(h.find("[data-plan-price='plus']").textContent, '$9');
-    // The one-time plan's price is no longer on this page; the catalogue still ends its offer at the cutoff.
-    assert.equal(h.find("[data-plan-price='classic']"), null);
+    // Signature is independent of the old campaign.
+    assert.equal(h.find("[data-plan-price='classic']").textContent, '$49');
     assert.equal(h.pricing.describe(h.pricing.makeSelection({ plan: 'classic' }, cutoff)).cardPrice, '$129');
-    assert.equal(h.find('[data-plus-intro-promotion]').hidden, true);
-    assert.equal(h.find("[data-plan-offer='plus']").textContent, '');
+    assert.equal(h.find('[data-plus-intro-promotion]'), null);
+    assert.equal(h.find("#intro-offer-terms"), null);
+    assert.ok(h.find("[data-plan-link='plus']").href.includes("offer=standard"));
     assert.equal(h.events.length, 1);
   }
 });

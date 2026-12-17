@@ -8,28 +8,21 @@
  * one are painted by `home-scene.js`.
  */
 
-/* The app's own hand font, cut down to what this page sets in it (scripts/site/subset-hand-font.py). */
-@font-face {
-  font-family: 'WireMagic Hand';
-  src: local('LXGW WenKai Lite'), url('fonts/LXGWWenKaiLite-subset.woff2') format('woff2');
-  font-display: swap;
-}
-
 .home2 {
   --paper: #f4ecdf;
   --paper-2: #efe5d3;
   --card: #fffdf9;
   --ink: #221d18;
   --ink-2: #5d5246;
-  --ink-3: #8c8072;
+  --ink-3: #736553;
   --line: rgba(34, 29, 24, 0.12);
   --line-strong: rgba(34, 29, 24, 0.2);
   --seal: #b63c2c;
   --indigo: #4353cf;
   --night: #1a1612;
-  --serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --sans: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', sans-serif;
-  --hand: 'WireMagic Hand', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+  --serif: var(--font-editorial);
+  --sans: var(--font-body);
+  --hand: var(--font-hand);
   --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   margin: 0;
@@ -66,13 +59,14 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  height: 52px;
-  padding: 0 26px;
+  min-height: 52px;
+  padding: 9px 26px;
   border-radius: 14px;
   border: 1px solid transparent;
   font-weight: 600;
   font-size: 16.5px;
-  white-space: nowrap;
+  justify-content: center;
+  line-height: 1.35;
   pointer-events: auto;
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
 }
@@ -189,7 +183,7 @@
 .home2 .hm-card .hm-body { padding: 34px 36px 30px; flex: 1; }
 .home2 .hm-tag { display: inline-flex; gap: 8px; font: 500 12.5px var(--mono); letter-spacing: 0.04em; color: var(--ink-3); }
 .home2 .hm-tag b { color: var(--seal); font-weight: 500; }
-.home2 .hm-card h3 { margin-top: 14px; font: 400 34px/1.08 var(--serif); letter-spacing: -0.01em; }
+.home2 .hm-card h3 { margin-top: 14px; font: 600 25px/1.28 var(--sans); letter-spacing: -0.01em; }
 .home2 .hm-card p { margin: 12px 0 0; color: var(--ink-2); }
 .home2 .hm-card ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 15.5px; color: var(--ink-2); }
 .home2 .hm-card li { display: flex; gap: 12px; }
@@ -230,7 +224,7 @@
 .home2 .hm-steps { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 30px; }
 .home2 .hm-step { padding-top: 26px; border-top: 1.5px solid var(--ink); }
 .home2 .hm-step b { font: italic 400 46px/1 var(--serif); color: var(--seal); }
-.home2 .hm-step h3 { margin-top: 14px; font: 400 30px/1.1 var(--serif); }
+.home2 .hm-step h3 { margin-top: 14px; font: 600 23px/1.28 var(--sans); }
 .home2 .hm-step p { margin: 10px 0 0; color: var(--ink-2); }
 .home2 .hm-say { margin-top: 18px; display: flex; align-items: center; gap: 14px; padding: 16px 16px 16px 20px; border-radius: 14px; background: var(--night); color: #f1e8d8; font: 14px/1.5 var(--mono); box-shadow: 0 24px 34px -24px rgba(26, 22, 18, 0.8); }
 .home2 .hm-say div { flex: 1; }
@@ -246,7 +240,7 @@
 .home2 .hm-pic { background: #fff; border-bottom: 1px solid var(--line); }
 .home2 .hm-pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .home2 .hm-meta { padding: 20px 22px 22px; }
-.home2 .hm-meta h3 { font: 400 28px/1.1 var(--serif); }
+.home2 .hm-meta h3 { font: 600 23px/1.28 var(--sans); }
 .home2 .hm-meta small { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
 .home2 .hm-go2 { display: inline-block; margin-top: 14px; font: 500 12.5px var(--mono); color: var(--seal); }
 .home2 .hm-more { margin: 30px 0 0; font-size: 16px; }
@@ -256,16 +250,16 @@
 .home2 .hm-local { position: relative; margin-top: 132px; padding: 110px 0 116px; background: var(--paper-2); border-block: 1px solid var(--line); }
 .home2 .hm-facts { margin-top: 52px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
 .home2 .hm-facts svg { width: 34px; height: 34px; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.home2 .hm-facts h3 { margin-top: 16px; font: 400 28px/1.12 var(--serif); }
+.home2 .hm-facts h3 { margin-top: 16px; font: 600 23px/1.28 var(--sans); }
 .home2 .hm-facts p { margin: 10px 0 0; color: var(--ink-2); font-size: 16px; }
 
 /* 7 · plans */
 .home2 .hm-plans { margin-top: 52px; display: grid; grid-template-columns: 1.12fr 1fr 1fr; gap: 24px; }
 .home2 .hm-plan { padding: 32px 32px 34px; background: var(--card); border-radius: 20px; box-shadow: 0 0 0 1px rgba(34, 29, 24, 0.08); }
-.home2 .hm-plan h3 { display: flex; align-items: center; gap: 10px; font: 500 12.5px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-.home2 .hm-soon { padding: 3px 9px; border: 1px solid rgba(182, 60, 44, 0.45); border-radius: 999px; font: 500 11.5px var(--sans); letter-spacing: 0; text-transform: none; color: var(--seal); }
-.home2 .hm-price { margin-top: 16px; font: 400 60px/1 var(--serif); letter-spacing: -0.02em; }
-.home2 .hm-price small { margin-left: 10px; font: 400 14.5px var(--sans); letter-spacing: 0; color: var(--ink-3); }
+.home2 .hm-plan h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 600 19px/1.4 var(--sans); letter-spacing: var(--title-tracking); color: var(--ink); }
+.home2 .hm-signature-price { text-decoration: none; padding: 3px 9px; border: 1px solid rgba(182, 60, 44, 0.45); border-radius: 999px; font: 600 14px var(--sans); letter-spacing: 0; text-transform: none; color: var(--seal); }
+.home2 .hm-price { margin-top: 16px; font: 600 46px/1.12 var(--sans); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.home2 .hm-price small { margin-left: 10px; font: 450 15px var(--sans); letter-spacing: 0; color: var(--ink-2); }
 .home2 .hm-plan p { margin: 16px 0 0; color: var(--ink-2); }
 .home2 .hm-plan ul { margin: 22px 0 0; padding: 22px 0 0; list-style: none; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 15.5px; }
 .home2 .hm-plan li { display: flex; gap: 11px; }
@@ -305,10 +299,11 @@
   .home2 .hm-sec { padding-top: 92px; }
   .home2 .hm-night, .home2 .hm-local { margin-top: 92px; padding: 84px 0 90px; }
   .home2 .hm-hero { min-height: 640px; }
+  .home2 .hm-scene h1.hm-one { white-space: normal; text-wrap: balance; }
   .home2 .hm-copy { top: 40%; }
   .home2 .hm-lede { font-size: 17px; }
   .home2 .hm-lede span { display: inline; }
-  .home2 .hm-btn { height: 50px; padding: 0 22px; font-size: 16px; }
+  .home2 .hm-btn { min-height: 50px; padding: 9px 20px; font-size: 16px; }
   .home2 .hm-why { grid-template-columns: 1fr; }
   .home2 .hm-why > div, .home2 .hm-why > div + div { padding: 28px 0 0; border-left: 0; }
   .home2 .hm-why > div + div { margin-top: 28px; border-top: 1px solid rgba(241, 232, 216, 0.16); }
@@ -329,9 +324,6 @@
 /* ---------- Chinese and Japanese ----------
    These scripts have no italic and the serif has no glyphs for them: headings are set in the hand
    font the app draws with, the emphasised part in the seal's red. */
-html:lang(zh-CN) .home2 { --sans: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }
-html:lang(zh-TW) .home2 { --sans: 'Inter', 'PingFang TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif; }
-html:lang(ja) .home2 { --sans: 'Inter', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', 'Noto Sans CJK JP', sans-serif; }
 html:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) .home2 { line-height: 1.8; line-break: strict; }
 html:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) .home2 :is(h1, h2, .hm-big) { font-family: var(--hand); font-style: normal; letter-spacing: 0; line-height: 1.26; }
 html:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) .home2 :is(h1, h2) em { font-style: normal; display: inline-block; max-width: 100%; }

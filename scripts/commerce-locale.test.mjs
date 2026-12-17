@@ -117,7 +117,7 @@ test('all canonical price selections translate without changing monetary fields 
   for (const code of language.locales) {
     const c=runtime(code), p=c.WireMagicPurchasePricing, dict=JSON.parse(read(`scripts/i18n/commerce-locales/${code}.json`));
     for(const plan of ['classic','plus','studio'])for(const interval of (plan==='classic'?[null]:['monthly','annual']))for(const subscriptionKind of (plan==='classic'?[null]:['standard','classic_addon']))for(const offer of ['standard','classic_launch','plus_intro']) {
-      let selection;try{selection=p.makeSelection({plan,interval,subscriptionKind,offer},Date.parse('2026-10-13'));}catch{continue;}
+      let selection;try{selection=p.makeSelection({plan,interval,subscriptionKind,offer},Date.parse('2026-10-13'),true);}catch{continue;}
       const original=p.describe(selection), translated=c.commerceQuote(original);
       for(const field of ['price','unitAmount','amountOff','firstChargeAmount'])assert.equal(translated[field],original[field]);
       for(const field of ['name','tagline','billing','renewal','offerCopy'])if(original[field]&&!['Classic','Plus','Pro'].includes(original[field])) {
@@ -127,8 +127,9 @@ test('all canonical price selections translate without changing monetary fields 
       for(const point of original.points)assert.ok(Object.hasOwn(dict,point));
       assert.equal(Object.hasOwn(p.checkoutBody(selection),'lang'),false);
     }
-    const selection=p.fromSearch('?plan=plus&offer=plus_intro&interval=monthly&lang='+code,Date.parse('2026-10-13'));
-    assert.equal(selection.offer,'plus_intro');assert.equal(Object.hasOwn(selection,'lang'),false);
+    assert.throws(()=>p.fromSearch('?plan=plus&offer=plus_intro&interval=monthly&lang='+code),{code:'billing_offer_expired'});
+    const selection=p.fromSearch('?plan=plus&offer=standard&interval=monthly&lang='+code);
+    assert.equal(selection.offer,'standard');assert.equal(Object.hasOwn(selection,'lang'),false);
   }
 });
 
@@ -239,9 +240,20 @@ test('all eight locales retain the lifetime promise in purchase, account and pri
     assert.ok(localized.points.includes(dict[updateKey]), code);
     assert.equal(c.accountPlanNote({plan:'classic',status:'active',allowedMajorVersion:1}), dict[accountKey], code);
     assert.ok(!Object.keys(dict).some(key => /current major version|this major version|1\.x/.test(key)), code);
-    if (code !== 'en') {
-      const pricing = JSON.parse(read(`scripts/i18n/pricing-locales/${code}.json`));
-      assert.equal(pricing.runtime.classicBilling, dict['Buy once. Use forever.'], code);
+  }
+});
+
+test('all paid plans include personal signatures and only Signature promises permanent exports', () => {
+  for (const code of language.locales) {
+    const c = runtime(code), pricing = c.WireMagicPurchasePricing;
+    const dict = JSON.parse(read(`scripts/i18n/commerce-locales/${code}.json`));
+    for(const plan of ['signature','plus','pro']){
+      const quote = pricing.describe(pricing.fromSearch('?plan='+plan));
+      const localized = c.commerceQuote(quote);
+      assert.ok(localized.points.includes(dict['Your name and seal on PNG and PDF exports']));
+      assert.equal(localized.points.includes(dict['Keep professional exports even after a subscription ends.']),plan==='signature');
+      assert.ok(localized.points.includes(dict['Use on up to '+(plan==='pro'?3:2)+' devices']));
+      assert.ok(!Object.keys(dict).some(k=>k.includes('at most two active professional devices')||k.startsWith('Billed yearly · equivalent')));
     }
   }
 });

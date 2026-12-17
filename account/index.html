@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="../assets/desktop-login.js?v=20261216a"></script>
     <title>WireMagic Account - Manage your plan</title>
     <meta
       name="description"
@@ -157,6 +158,20 @@
               </button>
               <p class="form-message" data-account-code-message hidden></p>
             </form>
+          </article>
+
+          <article class="checkout-panel account-panel" data-account-panel="desktop" data-desktop-approval hidden>
+            <div class="checkout-panel-head">
+              <p class="section-label">WireMagic</p>
+              <h2>Sign in to WireMagic on this computer?</h2>
+              <p><strong data-desktop-identity></strong></p>
+              <p>Continue only if you started this sign-in in the desktop app on this computer.</p>
+            </div>
+            <div class="field-stack">
+              <button class="button button-primary" type="button" data-desktop-confirm>Continue to desktop</button>
+              <button class="link-button" type="button" data-desktop-cancel>Cancel</button>
+              <p class="form-message" role="status" data-desktop-message></p>
+            </div>
           </article>
 
           <article
