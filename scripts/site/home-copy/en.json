@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic: Draw it to life. Free wireframe and diagram tool",
-  "description": "A free desktop canvas for wireframes and diagrams that your AI agent can draw on and read. Sketch a screen and your agent builds from it. Ask for a diagram and it draws real, editable objects. Your files stay on your disk.",
+  "title": "WireMagic – Editable flowcharts and wireframes for Mac and Windows",
+  "description": "Make editable flowcharts and wireframes with WireMagic AI on Mac or Windows. Adjust a step by hand, export a PDF or let your coding agent read your sketch.",
   "hero": {
-    "heading": "Draw it {to life.}",
-    "lede": ["A free desktop canvas for wireframes and diagrams.", "Sketch a screen, and your AI agent builds it."],
+    "heading": "Think visually. {Draw with AI.}",
+    "lede": ["Turn an idea into a flowchart or wireframe.", "Move a step, redraw a screen, or ask AI to help."],
     "download": "Download free",
     "connect": "Connect your agent",
     "verse": [
@@ -16,6 +16,21 @@
       "hikeMeta": "12.4 km · Mist Ridge",
       "start": "Start"
     }
+  },
+  "flow": {
+    "example": "Try a flowchart",
+    "kicker": "AI flowcharts",
+    "heading": "A new rule. {One more branch.}",
+    "body": "Describe a process to WireMagic AI. Move any step by hand and the arrows stay connected. Export the result as a PNG or PDF.",
+    "label": "Example",
+    "review": "Finance review over $500",
+    "submit": "Submit claim",
+    "manager": "Manager review",
+    "threshold": "Over $500?",
+    "finance": "Finance review",
+    "pay": "Reimburse",
+    "yes": "Yes",
+    "no": "No"
   },
   "sketch": {
     "kicker": "Wireframes",

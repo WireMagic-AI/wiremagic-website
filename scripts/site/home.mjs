@@ -21,7 +21,7 @@ import { readPieces } from './gallery.mjs';
 import { ROOT, escapeHtml as e } from './page.mjs';
 
 const SITE = 'https://wiremagic.ai';
-const VERSIONS = { styles: '20261120a', brand: '20261124a', home: '20261124g', analytics: '20261120a', site: '20261013m', language: '20261013b' };
+const VERSIONS = { styles: '20261120a', brand: '20261124a', home: '20261219a', analytics: '20261120a', site: '20261013m', language: '20261013b' };
 /** The piece whose replay plays where the page says an agent draws for you. */
 const REPLAY_PIECE = 'redis';
 
@@ -67,15 +67,6 @@ export function checkHandFont(code, t) {
 /** `Plain text {emphasised part} more text` as HTML, everything escaped. */
 function emphasised(text) {
   return e(text).replace(/\{([^{}]+)\}/g, '<em>$1</em>');
-}
-
-/**
- * A headline short enough to stand on one line is set larger and kept whole. Chinese counts by
- * character, the others by letter; Japanese headlines are sentences and never qualify.
- */
-function standsOnOneLine(code, heading) {
-  const length = [...heading.replace(/[{}]/g, '')].length;
-  return code === 'zh-CN' || code === 'zh-TW' ? length <= 6 : code !== 'ja' && length <= 18;
 }
 
 /** The lede's sentences, one to a line where the screen is wide enough for that. */
@@ -179,11 +170,41 @@ function structuredData(code, t, url) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
-/** The two buttons every painted screen ends with. */
-function actions(t, hrefs) {
-  const download = `<a class="hm-btn hm-primary" href="${hrefs.download}" data-purchase-cta data-purchase-href="${hrefs.download}" data-purchase-label="${e(t.hero.download)}" data-early-access-href="${hrefs.download}" data-early-access-label="${e(t.hero.download)}">${DOWNLOAD_ICON}${e(t.hero.download)}</a>`;
-  const connect = `<a class="hm-btn hm-ghost" href="${hrefs.connect}">${e(t.hero.connect)} <span class="hm-arrow" aria-hidden="true">→</span></a>`;
-  return `<div class="hm-cta">${download}${connect}</div>`;
+/** A fixed example. The checkbox changes only the drawing on this page, with no AI request. */
+function expenseFlow(f) {
+  return `<div class="hm-flow-demo">
+            <input type="checkbox" id="finance-review" aria-controls="expense-flow" checked />
+            <label for="finance-review">${e(f.review)}</label>
+            <svg id="expense-flow" viewBox="0 0 540 430" role="group" aria-label="${e(f.label)}">
+              <defs>
+                <marker id="flow-tip" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+                  <path d="M1 1 7 4 1 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </marker>
+              </defs>
+              <g class="hm-flow-core">
+                <rect x="36" y="7" width="216" height="52" rx="26" />
+                <text x="144" y="34">${e(f.submit)}</text>
+                <path d="M144 59v40" />
+                <rect x="36" y="101" width="216" height="56" rx="6" />
+                <text x="144" y="130">${e(f.manager)}</text>
+                <path class="hm-flow-direct" d="M144 157v212" />
+                <rect x="36" y="371" width="216" height="52" rx="26" fill="#def1e5" />
+                <text x="144" y="398">${e(f.pay)}</text>
+              </g>
+              <g class="hm-flow-branch">
+                <path d="M144 157v41" />
+                <polygon points="144,200 273,259 144,318 15,259" fill="#fff0cd" />
+                <text x="144" y="260">${e(f.threshold)}</text>
+                <path d="M273 259h65" />
+                <text class="hm-flow-yn" x="306" y="242">${e(f.yes)}</text>
+                <rect x="340" y="231" width="196" height="56" rx="6" fill="#f9e2d9" />
+                <text x="438" y="260">${e(f.finance)}</text>
+                <path d="M438 287v98q0 12-12 12H254" />
+                <path d="M144 318v51" />
+                <text class="hm-flow-yn" x="184" y="342">${e(f.no)}</text>
+              </g>
+            </svg>
+          </div>`;
 }
 
 /** The home page of one language, complete. */
@@ -200,7 +221,8 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
   // Pages that exist in English only.
   const englishOnly = (path) => (english ? `./${path}` : `/${path}`);
   const foreign = english ? '' : ' hreflang="en"';
-  const cta = actions(t, { download: page('download'), connect: page('help/agent-bridge') });
+  const download = `<a class="hm-btn hm-primary" href="${page('download')}" data-purchase-cta data-purchase-href="${page('download')}" data-purchase-label="${e(t.hero.download)}" data-early-access-href="${page('download')}" data-early-access-label="${e(t.hero.download)}">${DOWNLOAD_ICON}<span data-purchase-cta-label>${e(t.hero.download)}</span></a>`;
+  const actions = (href, label) => `<div class="hm-cta">${download}<a class="hm-btn hm-ghost" href="${href}">${e(label)} <span class="hm-arrow" aria-hidden="true">→</span></a></div>`;
   const replay = pieces.find((piece) => piece.slug === REPLAY_PIECE) ?? pieces[0];
   const list = (points, name = '') => `<ul${name ? ` class="${name}"` : ''}>${points.map((point) => `<li>${e(point)}</li>`).join('')}</ul>`;
   const head = (kicker, heading, sub) =>
@@ -282,12 +304,24 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
           <div class="hm-go">${e(t.hero.cards.start)}</div>
         </div>
         <div class="hm-copy">
-          <h1${standsOnOneLine(code, t.hero.heading) ? ' class="hm-one"' : ''}>${emphasised(t.hero.heading)}</h1>
+          <h1>${emphasised(t.hero.heading)}</h1>
           <p class="hm-lede">${ledeLines(t.hero.lede)}</p>
-          ${cta}
+          ${actions('#flowcharts', t.flow.example)}
         </div>
         <canvas class="hm-brushes" data-scene-brushes aria-hidden="true"></canvas>
       </div>
+
+      <section class="hm-sec hm-flow" id="flowcharts" aria-labelledby="flow-heading">
+        <div class="hm-wrap hm-two">
+          <div class="hm-reveal">
+            ${rule()}<span class="hm-kicker">${e(t.flow.kicker)}</span>
+            <h2 id="flow-heading">${emphasised(t.flow.heading)}</h2>
+            <p class="hm-sub">${e(t.flow.body)}</p>
+            ${download}
+          </div>
+          ${expenseFlow(t.flow)}
+        </div>
+      </section>
 
       <section class="hm-sec hm-sketch" id="wireframes">
         <div class="hm-wrap hm-two">
@@ -411,7 +445,7 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
         <canvas class="hm-paint" data-scene-paint aria-hidden="true"></canvas>
         <div class="hm-copy hm-reveal">
           <h2>${emphasised(t.close.heading)}</h2>
-          ${cta}
+          ${actions(page('help/agent-bridge'), t.hero.connect)}
         </div>
         <canvas class="hm-brushes" data-scene-brushes aria-hidden="true"></canvas>
       </section>

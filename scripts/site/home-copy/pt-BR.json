@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic: dê vida aos seus esboços. Ferramenta gratuita de wireframes e diagramas",
-  "description": "Um canvas gratuito para desktop, para wireframes e diagramas, em que seu agente de IA pode desenhar e ler. Esboce uma interface e seu agente constrói a partir dela. Peça um diagrama e ele desenha objetos reais e editáveis. Seus arquivos ficam no seu disco.",
+  "title": "WireMagic – Fluxogramas e wireframes editáveis para Mac e Windows",
+  "description": "Crie fluxogramas e wireframes com o WireMagic AI no Mac e no Windows. Ajuste uma etapa, exporte um PDF ou mostre o esboço ao seu agente de programação.",
   "hero": {
-    "heading": "Dê vida {aos seus esboços.}",
-    "lede": ["Um canvas gratuito para desktop, para wireframes e diagramas.", "Esboce uma interface, e seu agente de IA a constrói."],
+    "heading": "Pense em imagens. {Desenhe com IA.}",
+    "lede": ["Transforme uma ideia em um fluxograma ou esboço de tela.", "Ajuste cada detalhe à mão ou com a ajuda da IA."],
     "download": "Baixar grátis",
     "connect": "Conectar seu agente",
     "verse": [
@@ -16,6 +16,21 @@
       "hikeMeta": "12,4 km · Serra da Névoa",
       "start": "Começar"
     }
+  },
+  "flow": {
+    "example": "Testar um fluxo",
+    "kicker": "Fluxogramas com IA",
+    "heading": "Uma nova regra. {Mais um caminho.}",
+    "body": "Descreva o processo ao WireMagic AI. Mova uma etapa e as setas acompanham. Exporte o resultado em PNG ou PDF.",
+    "label": "Exemplo",
+    "review": "Revisão financeira acima de US$ 500",
+    "submit": "Solicitação",
+    "manager": "Aprovação",
+    "threshold": "Mais de US$ 500?",
+    "finance": "Financeiro",
+    "pay": "Reembolso",
+    "yes": "Sim",
+    "no": "Não"
   },
   "sketch": {
     "kicker": "Wireframes",

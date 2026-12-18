@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic 逸笔：落笔成真。免费的线框图与流程图工具",
-  "description": "免费的桌面画布，用来画线框图和图表，你的 AI agent 既能在上面画，也能读懂上面的内容。你画界面草图，agent 照着做出来；你要一张图，它画出的是可以修改的真实对象。文件留在你自己的硬盘上。",
+  "title": "WireMagic 逸笔 · 可编辑的 AI 流程图与线框图工具，适用于 Mac 和 Windows",
+  "description": "在 Mac 和 Windows 上用逸笔 AI 画流程图和线框图。拖动步骤、修改界面，导出 PDF，或让编程助手读懂你的草图。",
   "hero": {
     "heading": "落笔{成真。}",
-    "lede": ["免费的桌面画布，画线框图，也画流程图。", "画个界面草图，AI agent 照着把它做出来。"],
+    "lede": ["把想法画成流程图，或勾勒出一个界面。", "自己动手改，也能让 AI 接着画。"],
     "download": "免费下载",
     "connect": "连接你的 agent",
     "verse": [
@@ -16,6 +16,21 @@
       "hikeMeta": "12.4 公里 · 雾岭",
       "start": "出发"
     }
+  },
+  "flow": {
+    "example": "试改流程图",
+    "kicker": "AI 流程图",
+    "heading": "规则变了，{加一条分支。}",
+    "body": "把流程说给逸笔 AI 听。画好后，拖动步骤，箭头跟着走。改完就能导出 PNG 或 PDF。",
+    "label": "报销示例",
+    "review": "超过 500 美元需财务复核",
+    "submit": "提交报销",
+    "manager": "主管审批",
+    "threshold": "超过 500 美元？",
+    "finance": "财务复核",
+    "pay": "打款",
+    "yes": "是",
+    "no": "否"
   },
   "sketch": {
     "kicker": "线框草图",

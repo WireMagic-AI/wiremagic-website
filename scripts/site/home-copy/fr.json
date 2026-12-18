@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic : donnez vie à vos croquis. Outil gratuit de wireframes et de diagrammes",
-  "description": "Un canevas de bureau gratuit pour les wireframes et les diagrammes, sur lequel votre agent IA peut dessiner et lire. Esquissez un écran et votre agent construit à partir de lui. Demandez un diagramme et il dessine de vrais objets modifiables. Vos fichiers restent sur votre disque.",
+  "title": "WireMagic – Logigrammes et maquettes modifiables sur Mac et Windows",
+  "description": "Créez des logigrammes et des maquettes avec WireMagic AI sur Mac et Windows. Modifiez une étape, exportez un PDF ou confiez le croquis à votre agent IA.",
   "hero": {
-    "heading": "Donnez vie {à vos croquis.}",
-    "lede": ["Un canevas de bureau gratuit pour les wireframes et les diagrammes.", "Esquissez un écran, et votre agent IA le construit."],
+    "heading": "Pensez en images. {Dessinez avec l’IA.}",
+    "lede": ["Donnez forme à vos idées avec un schéma ou une maquette.", "Retouchez chaque détail à la main ou avec l’IA."],
     "download": "Télécharger gratuitement",
     "connect": "Connecter votre agent",
     "verse": [
@@ -16,6 +16,21 @@
       "hikeMeta": "12,4 km · Crête des brumes",
       "start": "Démarrer"
     }
+  },
+  "flow": {
+    "example": "Essayer un schéma",
+    "kicker": "Logigrammes avec l’IA",
+    "heading": "Nouvelle règle, {nouvelle branche.}",
+    "body": "Décrivez le processus à WireMagic AI. Déplacez une étape, les flèches suivent. Exportez le résultat en PNG ou en PDF.",
+    "label": "Exemple",
+    "review": "Contrôle comptable au-delà de 500 $",
+    "submit": "Demande",
+    "manager": "Validation",
+    "threshold": "Plus de 500 $ ?",
+    "finance": "Comptabilité",
+    "pay": "Remboursement",
+    "yes": "Oui",
+    "no": "Non"
   },
   "sketch": {
     "kicker": "Wireframes",

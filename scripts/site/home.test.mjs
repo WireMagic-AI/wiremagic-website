@@ -20,14 +20,15 @@ test('every language renders one headline, both calls to action and no stray mar
     assert.match(html, new RegExp(`<html lang="${code}">`), code);
     assert.equal((body.match(/<h1\b/g) ?? []).length, 1, `${code}: one h1`);
     assert.match(body, /<h1[^>]*><em>|<h1[^>]*>[^<]+<em>[^<]+<\/em>/, `${code}: the headline has its emphasised part`);
-    assert.equal((body.match(/data-purchase-cta\b/g) ?? []).length, 2, `${code}: download buttons`);
+    assert.equal((body.match(/ data-purchase-cta /g) ?? []).length, 3, `${code}: download buttons`);
+    assert.equal((body.match(/<span data-purchase-cta-label>/g) ?? []).length, 3, `${code}: download icons survive localization`);
     // A curly brace left in the text means an emphasis marker was not turned into markup.
     const text = body.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');
     assert.doesNotMatch(text, /[{}]/, `${code}: stray emphasis marker`);
   }
 });
 
-test('a headline short enough for one line is marked so, and the lede has one line per sentence', () => {
+test('the opening separates the two thoughts in each language', () => {
   for (const { code } of LOCALES) {
     const copy = homeCopy(code);
     const body = main(renderHome(code));
@@ -39,9 +40,23 @@ test('a headline short enough for one line is marked so, and the lede has one li
     const gap = copy.hero.lede[0].endsWith('。') ? '' : ' ';
     assert.equal(lede, `<span>${first}</span>${gap}<span>${second}</span>`, `${code}: lede lines`);
   }
-  // The three headlines that stand on one line today. The others wrap and keep the usual size.
-  for (const code of ['en', 'zh-CN', 'zh-TW']) assert.match(main(renderHome(code)), /<h1 class="hm-one">/, code);
-  for (const code of ['ja', 'fr', 'es', 'de', 'pt-BR']) assert.doesNotMatch(main(renderHome(code)), /hm-one/, code);
+  for (const { code } of LOCALES) assert.match(main(renderHome(code)), /<h1>[^<]+<em>[^<]+<\/em><\/h1>/, code);
+});
+
+test('the hero links to a local example with an accessible review switch and a download', () => {
+  for (const { code } of LOCALES) {
+    const body = main(renderHome(code));
+    const example = body.slice(body.indexOf('id="flowcharts"'), body.indexOf('id="wireframes"'));
+    const { flow } = homeCopy(code);
+    assert.ok(body.includes(`href="#flowcharts">${escapeHtml(flow.example)}`), code);
+    assert.match(example, /<input type="checkbox" id="finance-review" aria-controls="expense-flow" checked/, code);
+    assert.ok(example.includes(`<label for="finance-review">${escapeHtml(flow.review)}</label>`), code);
+    assert.match(example, /<svg id="expense-flow"/, code);
+    assert.ok(example.includes(`href="${code === 'en' ? '.' : '/' + code}/download/"`), code);
+    for (const name of ['submit', 'manager', 'threshold', 'finance', 'pay', 'yes', 'no']) {
+      assert.ok(flow[name] && example.includes(`>${escapeHtml(flow[name])}</text>`), `${code} ${name}`);
+    }
+  }
 });
 
 test('every section stands once, in order, and the plans are the three in theirs', () => {
@@ -50,7 +65,7 @@ test('every section stands once, in order, and the plans are the three in theirs
     const t = homeCopy(code);
     // One of each, top to bottom. A second copy of a section, or a section in the wrong place, is
     // a broken template, however well-formed the markup is.
-    const order = ['data-scene="hero"', 'id="wireframes"', 'id="agents"', 'class="hm-night hm-why-band"', 'class="hm-sec hm-steps-band"', 'id="gallery"', 'class="hm-local"', 'id="pricing"', 'data-scene="close"'];
+    const order = ['data-scene="hero"', 'id="flowcharts"', 'id="wireframes"', 'id="agents"', 'class="hm-night hm-why-band"', 'class="hm-sec hm-steps-band"', 'id="gallery"', 'class="hm-local"', 'id="pricing"', 'data-scene="close"'];
     const positions = order.map((marker) => {
       assert.equal(body.split(marker).length - 1, 1, `${code}: ${marker} appears once`);
       return body.indexOf(marker);

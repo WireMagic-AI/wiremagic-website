@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic: Erweck deine Skizzen zum Leben. Kostenloses Tool für Wireframes und Diagramme",
-  "description": "Eine kostenlose Desktop-Leinwand für Wireframes und Diagramme, auf der dein KI-Agent zeichnen und lesen kann. Skizziere einen Bildschirm, und dein Agent baut danach. Bitte um ein Diagramm, und er zeichnet echte, bearbeitbare Objekte. Deine Dateien bleiben auf deiner Festplatte.",
+  "title": "WireMagic – Bearbeitbare Flussdiagramme und Wireframes für Mac und Windows",
+  "description": "Erstelle Flussdiagramme und Wireframes mit WireMagic AI für Mac und Windows. Ändere Schritte, exportiere ein PDF oder gib die Skizze an deinen KI-Agenten weiter.",
   "hero": {
-    "heading": "Erweck deine Skizzen {zum Leben.}",
-    "lede": ["Eine kostenlose Desktop-Leinwand für Wireframes und Diagramme.", "Skizziere eine Oberfläche, und dein KI-Agent setzt sie um."],
+    "heading": "Visuell denken. {Mit KI zeichnen.}",
+    "lede": ["Skizziere einen Ablauf oder eine Oberfläche.", "Ändere den Entwurf von Hand oder zusammen mit KI."],
     "download": "Kostenlos herunterladen",
     "connect": "Agenten verbinden",
     "verse": [
@@ -16,6 +16,21 @@
       "hikeMeta": "12,4 km · Nebelkamm",
       "start": "Start"
     }
+  },
+  "flow": {
+    "example": "Ablauf testen",
+    "kicker": "Flussdiagramme mit KI",
+    "heading": "Neue Regel, {neuer Zweig.}",
+    "body": "Beschreibe WireMagic AI den Ablauf. Verschiebe einzelne Schritte, die Pfeile folgen mit. Exportiere das Ergebnis als PNG oder PDF.",
+    "label": "Beispiel",
+    "review": "Über 500 $ prüft die Buchhaltung",
+    "submit": "Antrag stellen",
+    "manager": "Freigabe",
+    "threshold": "Über 500 $?",
+    "finance": "Buchhaltung",
+    "pay": "Erstattung",
+    "yes": "Ja",
+    "no": "Nein"
   },
   "sketch": {
     "kicker": "Wireframes",

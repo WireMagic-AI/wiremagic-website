@@ -1,9 +1,9 @@
 {
-  "title": "WireMagic: da vida a tus bocetos. Herramienta gratuita de wireframes y diagramas",
-  "description": "Un lienzo de escritorio gratuito para wireframes y diagramas en el que tu agente de IA puede dibujar y leer. Boceta una pantalla y tu agente construye a partir de ella. Pide un diagrama y dibuja objetos reales y editables. Tus archivos se quedan en tu disco.",
+  "title": "WireMagic – Diagramas de flujo y wireframes editables para Mac y Windows",
+  "description": "Crea diagramas de flujo y wireframes con WireMagic AI para Mac y Windows. Edita un paso, exporta un PDF o comparte el boceto con tu agente de programación.",
   "hero": {
-    "heading": "Da vida {a tus bocetos.}",
-    "lede": ["Un lienzo de escritorio gratuito para wireframes y diagramas.", "Boceta una pantalla y tu agente de IA la construye."],
+    "heading": "Piensa en imágenes. {Dibuja con IA.}",
+    "lede": ["Convierte una idea en un diagrama de flujo o un boceto.", "Ajusta cada detalle a mano o con ayuda de la IA."],
     "download": "Descargar gratis",
     "connect": "Conectar tu agente",
     "verse": [
@@ -16,6 +16,21 @@
       "hikeMeta": "12,4 km · Cresta de la niebla",
       "start": "Empezar"
     }
+  },
+  "flow": {
+    "example": "Probar un diagrama",
+    "kicker": "Diagramas de flujo con IA",
+    "heading": "Una regla nueva. {Una rama más.}",
+    "body": "Describe el proceso a WireMagic AI. Mueve un paso y las flechas lo siguen. Exporta el resultado en PNG o PDF.",
+    "label": "Ejemplo",
+    "review": "Revisión contable si supera los 500 $",
+    "submit": "Solicitud",
+    "manager": "Aprobación",
+    "threshold": "¿Más de 500 $?",
+    "finance": "Contabilidad",
+    "pay": "Reembolso",
+    "yes": "Sí",
+    "no": "No"
   },
   "sketch": {
     "kicker": "Wireframes",
