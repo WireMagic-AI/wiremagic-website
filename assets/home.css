@@ -254,6 +254,7 @@
 .home2 .hm-film { position: relative; overflow: hidden; border-radius: 6px 6px 0 0; background: #fff; box-shadow: 0 0 0 1px rgba(34, 29, 24, 0.09); }
 .home2 .hm-film video { display: block; width: 100%; height: auto; }
 .home2 .hm-note { margin: 0; padding: 14px 0 18px; font: 12.5px/1.5 var(--mono); color: var(--ink-3); }
+.home2 .hm-explore { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-top: 24px; }
 .home2 .hm-note a { color: var(--seal); border-bottom: 1px solid rgba(182, 60, 44, 0.35); }
 
 /* 3 · why a canvas: the one dark band, like the inkstone on the desk */

@@ -29,7 +29,7 @@
     "plans": "Preços",
     "data": "Como a IA usa seus dados (inglês)",
     "support": "Tem alguma dúvida? Fale com a gente.",
-    "demo": "Demo de 22 s · Interface em inglês",
+    "demo": "Demonstração de 22 s · Interface em inglês, resposta de IA gravada",
     "transcript": "Ler a transcrição (inglês)",
     "screenshot": "Um wireframe editável no WireMagic.",
     "art": "Ilustração de um rascunho se transformando em um wireframe estruturado.",
@@ -40,27 +40,27 @@
   },
   "home": {
     "evidence": "Ver o exemplo de migração com três páginas",
-    "closeTitle": "Sua próxima ideia começa aqui.",
-    "closeIntro": "Baixe o WireMagic e comece a desenhar sua próxima ideia.",
+    "closeTitle": "Comece com uma tela.",
+    "closeIntro": "Desenhe à mão de graça ou entre na conta para usar seus créditos de IA.",
     "closePlans": "Encontre seu plano"
   },
   "ai": {
-    "title": "Wireframes editáveis com IA para desktop — WireMagic",
-    "description": "Descreva uma tela e receba elementos de wireframe editáveis no WireMagic. Confira o rascunho e ajuste à mão ou com IA.",
-    "heading": "A IA faz o rascunho. Você decide o próximo passo.",
-    "intro": "Descreva uma tela e receba um wireframe que você pode editar diretamente na área de trabalho.",
+    "title": "Gerador de wireframes com IA para Mac e Windows | WireMagic",
+    "description": "Crie um wireframe editável a partir de texto ou de uma captura de tela. Mova campos, conecte telas e exporte o resultado em PNG ou PDF.",
+    "heading": "Wireframes com IA para editar",
+    "intro": "Descreva uma tela ou anexe uma captura como referência. Mova um campo, mude o texto de um botão ou peça outro ajuste à IA.",
     "steps": [
       [
-        "Comece por uma tela específica",
-        "Uma tela de login, um painel ou um novo fluxo: descreva o que você tem em mente."
+        "Descreva a tela",
+        "“Desenhe uma tela de login para celular com e-mail, senha e um botão para entrar.”"
       ],
       [
-        "Edite cada elemento",
-        "Mova controles, altere textos e ajuste o layout como se tivesse desenhado tudo à mão."
+        "Mova um campo",
+        "Arraste o campo de e-mail para cima da senha. Ajuste a largura do botão à dos campos."
       ],
       [
-        "Experimente a próxima versão",
-        "Peça uma revisão à IA ou faça você mesmo. Cada alteração pode ser desfeita."
+        "Altere um detalhe",
+        "Selecione o botão e peça à IA para mudar o texto para “Continuar”."
       ]
     ],
     "detailsTitle": "Continue do seu jeito",
@@ -71,8 +71,8 @@
   "bmpr": {
     "title": "Abrir e converter arquivos BMPR — WireMagic",
     "description": "Traga projetos BMPR do Balsamiq para o WireMagic e continue desenhando no macOS e Windows. Veja uma migração real e experimente os arquivos originais.",
-    "heading": "Leve seus wireframes antigos para o próximo projeto.",
-    "intro": "Leve seus projetos do Balsamiq com você. Ajuste telas e acrescente ideias sem começar do zero. Os arquivos originais ficam intactos.",
+    "heading": "Abra arquivos BMPR grátis.",
+    "intro": "Abra o projeto no Mac ou Windows, confira o relatório de importação e edite as telas. Salve uma cópia no WireMagic e preserve o original.",
     "steps": [
       [
         "Abra o arquivo BMPR",
@@ -154,22 +154,22 @@
   "marketing": {
     "exploreAi": "Conheça os wireframes com IA",
     "dataLink": "Como seus dados são usados",
-    "aiLabel": "Wireframes com IA na sua tela de desenho",
+    "aiLabel": "Design de baixa fidelidade",
     "how": "Como funciona",
-    "aiHowTitle": "De uma frase a uma tela editável.",
-    "aiHowIntro": "Comece com um rascunho, ajuste os detalhes e experimente a próxima versão.",
+    "aiHowTitle": "Desenhe uma tela de login para celular.",
+    "aiHowIntro": "Comece com uma frase e ajuste os detalhes na tela de desenho.",
     "aiFeatures": [
       [
-        "Rascunhos ficam nos seus arquivos",
-        "Mantenha os projetos no seu computador, prontos para a próxima edição."
+        "Salve o rascunho",
+        "Salve o arquivo .wiremagic no computador para continuar editando depois."
       ],
       [
-        "Trabalhe com agentes de IA",
-        "Conecte seu agente de IA preferido para trabalhar no esboço também."
+        "Conecte um agente de código",
+        "Mova um campo e peça ao agente conectado para ler o novo layout."
       ],
       [
-        "Do rascunho à entrega",
-        "Compartilhe um link de prévia ou exporte PNG e PDF para a próxima conversa."
+        "Teste o fluxo",
+        "Conecte as telas e navegue pelo aplicativo de desktop. Compartilhe uma prévia estática ou exporte em PNG ou PDF."
       ]
     ],
     "bridgeLink": "Conheça o Agent Bridge",
@@ -206,20 +206,20 @@
     "aiFaqTitle": "Dúvidas sobre wireframes com IA.",
     "aiFaq": [
       [
-        "O resultado é mesmo editável?",
-        "Sim. Botões, campos, tabelas e navegação são controles nativos que você pode editar diretamente."
+        "Posso começar com uma captura de tela ou um documento?",
+        "Sim. Anexe uma captura, um PDF ou um documento do Word (.docx). Confira a prévia e peça à IA para desenhar os elementos na página atual."
       ],
       [
-        "Onde posso saber mais?",
-        "Veja o guia de IA para começar ou compare os planos para encontrar o seu."
+        "O WireMagic é gratuito?",
+        "Desenhar e editar à mão é grátis. A IA integrada exige login e consome créditos. Confira o saldo no aplicativo."
       ],
       [
-        "A IA pode alterar telas existentes?",
-        "Sim. Peça uma revisão ou edite por conta própria. Toda mudança pode ser desfeita."
+        "Posso editar um wireframe gerado por IA?",
+        "Sim. Mova ou redimensione cada elemento. Também dá para selecionar um rótulo e pedir à IA que altere o texto."
       ],
       [
-        "Preciso usar IA?",
-        "Não. Você pode desenhar à mão e importar projetos BMPR. Use a IA quando quiser ajuda com um primeiro rascunho."
+        "Posso navegar pelo link de prévia compartilhado?",
+        "O link mostra imagens estáticas. Abra o projeto no aplicativo de desktop para testar a navegação entre páginas."
       ]
     ],
     "guideLink": "Leia o guia",
@@ -242,7 +242,7 @@
     ],
     "getTitle": "Baixe o WireMagic",
     "getIntro": "O WireMagic está disponível para macOS e Windows.",
-    "bmprKicker": "Seus projetos do Balsamiq ainda têm muito a oferecer. Traga-os com você.",
+    "bmprKicker": "Sem instalar o Balsamiq nem criar uma conta.",
     "bmprEndOfSale": "O Balsamiq for Desktop deixará de ser vendido em 31 de dezembro de 2026.",
     "bmprEndOfSaleLink": "O que muda e quais são as suas opções",
     "onPage": "Nesta página",

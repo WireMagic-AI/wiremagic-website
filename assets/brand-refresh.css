@@ -291,10 +291,18 @@ body::after {
 }
 ::selection { background: #f0d5c4; color: #221d18; }
 
-/* the header: the name with its seal */
+/* The Chinese lockup carries the local product name. */
 .site-header { background: rgba(244, 236, 223, 0.9); border-bottom-color: rgba(34, 29, 24, 0.1); backdrop-filter: blur(14px); }
-.site-header .brand { width: 165px; height: 31px; background: url('home/lockup.png') left center / contain no-repeat; }
-.site-header .brand-icon, .site-header .brand-word { display: none; }
+html:lang(zh) .site-header .brand { width: 165px; height: 31px; background: url('home/lockup.png') left center / contain no-repeat; }
+html:lang(zh) .site-header .brand-icon, html:lang(zh) .site-header .brand-word { display: none; }
+html:not(:lang(zh)) .tier-signline img[src$="seal-yours.png"] { display: none; }
+html:not(:lang(zh)) .site-header .brand { gap: 8px; }
+html:not(:lang(zh)) .site-header .brand-word { font-family: var(--font-body); font-weight: 620; letter-spacing: -.04em; }
+@media (max-width: 420px) {
+  html:not(:lang(zh)) .site-header .brand-icon { width: 26px; height: 26px; }
+  html:lang(zh) .site-header .brand { width: clamp(106px, 35vw, 145px); }
+  .site-header .nav-toggle { flex-shrink: 0; }
+}
 .site-nav a { color: rgba(34, 29, 24, 0.72); }
 .site-nav a:hover { color: var(--ink); }
 .site-footer { background: #1a1612; }

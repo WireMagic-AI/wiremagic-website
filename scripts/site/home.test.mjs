@@ -80,6 +80,15 @@ test('every section stands once, in order, and the plans are the three in theirs
   }
 });
 
+test('the wireframes section links directly to the local AI and BMPR guides', () => {
+  for (const { code } of LOCALES) {
+    const sketch = main(renderHome(code)).split('id="wireframes"')[1].split('</section>')[0];
+    for (const path of ['ai-wireframe-tool', 'bmpr-import']) {
+      assert.ok(sketch.includes(`href="${code === 'en' ? '.' : '/' + code}/${path}/"`), code);
+    }
+  }
+});
+
 test('English links are relative and the other languages stay inside their own tree', () => {
   const english = main(renderHome('en'));
   assert.match(english, /href="\.\/download\/"/);
@@ -107,9 +116,17 @@ test('both painted screens carry their canvases and the text stays ordinary mark
     assert.equal((body.match(/data-scene-paint\b/g) ?? []).length, 2, code);
     assert.equal((body.match(/data-scene-brushes\b/g) ?? []).length, 2, code);
     assert.equal((body.match(/data-scene-card="(win|phone)"/g) ?? []).length, 2, `${code}: two cards`);
+    if (code !== 'zh-CN' && code !== 'zh-TW') {
+      assert.doesNotMatch(body, /data-scene-verse|data-scene-seal|seal-yours\.png/, code);
+      assert.ok(body.includes(escapeHtml(homeCopy(code).plans.signature.sample)), code);
+      continue;
+    }
+    assert.match(body, /data-scene-seal/, code);
+    assert.match(body, /seal-yours\.png/, code);
     // The inscription has one element per character, so the brush can reveal them one by one.
     const verse = body.match(/data-scene-verse[^>]*>([\s\S]*?)<\/div>/)[1];
-    assert.equal((verse.match(/<span>/g) ?? []).length, homeCopy(code).hero.verse.join('').length, `${code}: verse`);
+    assert.equal(verse.replace(/<[^>]+>/g, ''), code === 'zh-CN' ? '逸笔草草不求形似' : '逸筆草草不求形似');
+    assert.equal((verse.match(/<span>/g) ?? []).length, 8, `${code}: verse`);
   }
 });
 

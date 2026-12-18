@@ -29,7 +29,7 @@
     "plans": "Pricing",
     "data": "How AI uses your data (English)",
     "support": "Have a question? Get in touch.",
-    "demo": "22-second app walkthrough · English interface",
+    "demo": "22-second walkthrough · Prerecorded AI response",
     "transcript": "Read the transcript (English)",
     "screenshot": "An editable wireframe in WireMagic.",
     "art": "Illustration of a rough sketch becoming a structured wireframe.",
@@ -40,27 +40,27 @@
   },
   "home": {
     "evidence": "See the three-page migration example",
-    "closeTitle": "Your next idea starts here.",
-    "closeIntro": "Download WireMagic and put your next idea on the canvas.",
+    "closeTitle": "Start with one screen.",
+    "closeIntro": "Draw it by hand for free or sign in to use AI credits.",
     "closePlans": "Find your plan"
   },
   "ai": {
-    "title": "Editable AI wireframes for desktop — WireMagic",
-    "description": "Describe a screen and get editable wireframe controls in WireMagic. Review the draft and refine it by hand or with AI.",
-    "heading": "A first draft from AI. The next decision is yours.",
-    "intro": "Describe a screen and get a wireframe you can edit right on the canvas.",
+    "title": "AI Wireframe Generator for Mac and Windows | WireMagic",
+    "description": "Create an editable wireframe from a prompt or screenshot. Move controls, link screens and export a PNG or PDF in WireMagic for Mac and Windows.",
+    "heading": "AI wireframes you can edit.",
+    "intro": "Describe a screen or attach a screenshot as a reference. Move a field, rename a button or ask AI to revise the layout.",
     "steps": [
       [
-        "Start with a specific screen",
-        "Start with a sign-in screen, a dashboard or a new flow. Describe what you have in mind."
+        "Describe the screen",
+        "“Draw a phone sign-in screen with email, password and a sign-in button.”"
       ],
       [
-        "Edit the actual controls",
-        "Move controls, change labels and adjust the layout, just as if you drew it yourself."
+        "Move a field",
+        "Drag the email field above the password. Resize the button to fit the form."
       ],
       [
-        "Try the next version",
-        "Ask AI for a revision or make it yourself. Every change can be undone."
+        "Ask for a small change",
+        "Select the button and ask AI to change its label to “Continue”."
       ]
     ],
     "detailsTitle": "Keep working your way",
@@ -71,8 +71,8 @@
   "bmpr": {
     "title": "Open and convert BMPR files — WireMagic",
     "description": "Bring Balsamiq BMPR projects into WireMagic and keep drawing on macOS and Windows. Explore a real migration example and try the original files yourself.",
-    "heading": "Bring your old wireframes into your next project.",
-    "intro": "Bring your Balsamiq projects along. Refine screens and add new ideas without starting over. Your original files stay intact.",
+    "heading": "Open BMPR files for free.",
+    "intro": "Open a project on Mac or Windows, check the import report and edit your screens. Save a WireMagic copy and keep the original intact.",
     "steps": [
       [
         "Open the BMPR file",
@@ -154,22 +154,22 @@
   "marketing": {
     "exploreAi": "Explore AI wireframing",
     "dataLink": "How your data is used",
-    "aiLabel": "AI wireframing, on your canvas",
+    "aiLabel": "Low-fidelity design",
     "how": "How it works",
-    "aiHowTitle": "From a sentence to an editable screen.",
-    "aiHowIntro": "Start with a draft, work through the details and try the next version.",
+    "aiHowTitle": "Try a mobile sign-in screen.",
+    "aiHowIntro": "Start with one sentence. Then change the draft right on the canvas.",
     "aiFeatures": [
       [
-        "Drafts live in your files",
-        "Keep projects on your computer, ready for the next edit."
+        "Save your draft",
+        "Save a .wiremagic file on your computer and reopen it to keep editing."
       ],
       [
-        "Works with AI agents",
-        "Connect your preferred AI agent to work on the sketch, too."
+        "Connect a coding agent",
+        "After you move a field, ask your connected coding agent to read the new layout."
       ],
       [
-        "From draft to handoff",
-        "Share a preview link for feedback, or export PNG and PDF for your next discussion."
+        "Test the flow",
+        "Link screens and click through them in the desktop app. Share a snapshot or export a PNG or PDF."
       ]
     ],
     "bridgeLink": "Explore the bridge",
@@ -206,20 +206,20 @@
     "aiFaqTitle": "Questions about AI wireframing.",
     "aiFaq": [
       [
-        "Is the output really editable?",
-        "Yes. Buttons, inputs, tables and navigation arrive as native controls, ready to edit."
+        "Can I start from a screenshot or document?",
+        "Yes. Attach a screenshot, PDF or Word document (.docx), check the preview and ask AI to draft controls on the current page."
       ],
       [
-        "Where can I learn more?",
-        "Read the AI guide to get started, or compare plans to find what fits."
+        "Is WireMagic free to use?",
+        "Drawing and editing by hand are free. Built-in AI requires sign-in and uses credits. Check your balance in the app."
       ],
       [
-        "Can AI revise existing screens?",
-        "Yes. Ask for a revision or edit the screen yourself. Every change can be undone."
+        "Can I edit a wireframe after AI draws it?",
+        "Yes. Move or resize individual controls. Select a label and ask AI to rewrite it."
       ],
       [
-        "Do I have to use AI?",
-        "No. Draw by hand and import BMPR projects. AI is there when you want help with a first draft."
+        "Can someone click through a shared preview?",
+        "Preview links show snapshots. To test page links, open the project in the desktop app."
       ]
     ],
     "guideLink": "Read the guide",
@@ -242,7 +242,7 @@
     ],
     "getTitle": "Get WireMagic",
     "getIntro": "Download WireMagic for macOS or Windows.",
-    "bmprKicker": "Your Balsamiq projects have more to give. Bring them with you.",
+    "bmprKicker": "No Balsamiq installation or account needed.",
     "bmprEndOfSale": "Balsamiq for Desktop stops selling on December 31, 2026.",
     "bmprEndOfSaleLink": "What changes, and your options",
     "onPage": "On this page",

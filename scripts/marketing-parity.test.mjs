@@ -48,6 +48,27 @@ test('all localized marketing routes retain English modules, headings, media, li
   }
 });
 
+test('AI landing metadata and FAQ answers reflect the visible English page', () => {
+  const html = read('en', 'ai-wireframe-tool');
+  const graph = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(match => JSON.parse(match[1])['@graph']);
+  const page = graph.find(node => node['@type'] === 'WebPage');
+  const faq = graph.find(node => node['@type'] === 'FAQPage');
+  const text = value => value.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  assert.equal(html.match(/<title>([^<]*)<\/title>/)[1], page.name);
+  const metadata = new Map([...html.matchAll(/<meta\s+(?:name|property)="([^"]+)"\s+content="([^"]+)"/g)]
+    .map(([, key, value]) => [key, value]));
+  for (const key of ['og:title', 'twitter:title']) assert.equal(metadata.get(key), page.name, key);
+  for (const key of ['description', 'og:description', 'twitter:description']) {
+    assert.equal(metadata.get(key), page.description, key);
+  }
+  const questions = main(html).match(/<div class="faq-grid">([\s\S]*?)<\/div>/)[1];
+  const visible = [...questions.matchAll(/<h3>(.*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
+    .map(([, question, answer]) => [text(question), text(answer)]);
+  assert.ok(visible.length > 0);
+  assert.deepEqual(visible, faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text]));
+});
+
 test('localized footer retains English destinations and social links', () => {
   const english=read('en','').match(/<footer\b[\s\S]*?<\/footer>/)[0];
   for(const {code} of LOCALES.filter(l=>l.code!=='en')) for(const route of ROUTES) {

@@ -29,7 +29,7 @@
     "plans": "Preise",
     "data": "So verwendet die KI deine Daten (Englisch)",
     "support": "Eine Frage? Schreib uns.",
-    "demo": "22 Sekunden App-Demo · Oberfläche auf Englisch",
+    "demo": "22 Sek. · Englische Oberfläche, aufgezeichnete KI-Antwort",
     "transcript": "Transkript lesen (Englisch)",
     "screenshot": "Ein bearbeitbarer Wireframe in WireMagic.",
     "art": "Illustration: Aus einer groben Skizze wird ein strukturierter Wireframe.",
@@ -40,27 +40,27 @@
   },
   "home": {
     "evidence": "Das Migrationsbeispiel mit drei Seiten ansehen",
-    "closeTitle": "Deine nächste Idee beginnt hier.",
-    "closeIntro": "Lade WireMagic herunter und bring deine nächste Idee auf die Zeichenfläche.",
+    "closeTitle": "Starte mit einer Ansicht.",
+    "closeIntro": "Zeichne kostenlos von Hand oder melde dich an, um mit KI-Credits zu arbeiten.",
     "closePlans": "Passenden Plan finden"
   },
   "ai": {
-    "title": "Bearbeitbare KI-Wireframes für den Desktop — WireMagic",
-    "description": "Beschreibe eine Oberfläche und erhalte bearbeitbare Wireframe-Elemente in WireMagic. Prüfe den Entwurf und passe ihn selbst oder mit KI an.",
-    "heading": "Die KI liefert den Entwurf. Du entscheidest, wie es weitergeht.",
-    "intro": "Beschreibe eine Oberfläche und erhalte einen Wireframe, den du direkt auf der Arbeitsfläche bearbeiten kannst.",
+    "title": "KI-Wireframes für Mac und Windows erstellen | WireMagic",
+    "description": "Erstelle aus Text oder einem Screenshot ein bearbeitbares Wireframe. Verschiebe Elemente, verknüpfe Seiten und exportiere das Ergebnis als PNG oder PDF.",
+    "heading": "KI-Wireframes zum Bearbeiten",
+    "intro": "Beschreibe die Oberfläche oder füge einen Screenshot als Vorlage hinzu. Verschiebe ein Feld, benenne einen Button um oder bitte die KI um eine Änderung.",
     "steps": [
       [
-        "Beginne mit einer konkreten Oberfläche",
-        "Eine Anmeldung, ein Dashboard oder ein neuer Ablauf: Beschreibe, was du vorhast."
+        "Beschreibe die Ansicht",
+        "„Zeichne eine Anmeldung fürs Handy mit E-Mail, Passwort und einem Anmeldebutton.“"
       ],
       [
-        "Bearbeite die einzelnen Elemente",
-        "Verschiebe Elemente, ändere Texte und passe das Layout an, als hättest du es selbst gezeichnet."
+        "Verschiebe ein Feld",
+        "Ziehe das E-Mail-Feld über das Passwortfeld. Passe die Breite des Buttons an die Felder an."
       ],
       [
-        "Die nächste Version ausprobieren",
-        "Bitte die KI um eine Überarbeitung oder ändere selbst etwas. Jeder Schritt lässt sich rückgängig machen."
+        "Ändere ein Detail",
+        "Wähle den Button aus und bitte die KI, ihn in „Weiter“ umzubenennen."
       ]
     ],
     "detailsTitle": "Arbeite auf deine Weise weiter",
@@ -71,8 +71,8 @@
   "bmpr": {
     "title": "BMPR-Dateien öffnen und umwandeln — WireMagic",
     "description": "Übernimm Balsamiq-BMPR-Projekte in WireMagic und zeichne auf macOS und Windows weiter. Sieh dir eine echte Migration an und probiere die Originaldateien aus.",
-    "heading": "Nimm deine bisherigen Wireframes mit ins nächste Projekt.",
-    "intro": "Nimm deine Balsamiq-Projekte mit. Überarbeite Oberflächen und ergänze Ideen, ohne neu anzufangen. Die Originaldateien bleiben erhalten.",
+    "heading": "BMPR-Dateien kostenlos öffnen",
+    "intro": "Öffne dein Projekt auf dem Mac oder unter Windows, prüfe den Importbericht und bearbeite die Entwürfe. Speichere eine Kopie in WireMagic. Das Original bleibt erhalten.",
     "steps": [
       [
         "BMPR-Datei öffnen",
@@ -154,22 +154,22 @@
   "marketing": {
     "exploreAi": "KI-Wireframing entdecken",
     "dataLink": "So werden deine Daten verwendet",
-    "aiLabel": "KI-Wireframes auf deiner Zeichenfläche",
+    "aiLabel": "Grobe UI-Entwürfe",
     "how": "So funktioniert es",
-    "aiHowTitle": "Vom Satz zum editierbaren Bildschirm.",
-    "aiHowIntro": "Beginne mit einem Entwurf, kläre die Details und probiere die nächste Variante.",
+    "aiHowTitle": "Entwirf eine mobile Anmeldung.",
+    "aiHowIntro": "Ein Satz reicht für die erste Skizze. Verfeinere sie direkt auf der Zeichenfläche.",
     "aiFeatures": [
       [
-        "Entwürfe bleiben in deinen Dateien",
-        "Speichere Projekte auf deinem Rechner, bereit für die nächste Bearbeitung."
+        "Speichere den Entwurf",
+        "Speichere die .wiremagic-Datei auf deinem Computer, um später weiterzuarbeiten."
       ],
       [
-        "Mit KI-Agenten arbeiten",
-        "Verbinde deinen bevorzugten KI-Agenten, um gemeinsam an der Skizze zu arbeiten."
+        "Verbinde einen Coding-Agenten",
+        "Verschiebe ein Feld und lass deinen verbundenen Coding-Agenten das neue Layout lesen."
       ],
       [
-        "Vom Entwurf zur Übergabe",
-        "Teile einen Vorschau-Link für Feedback oder exportiere PNG und PDF für die nächste Besprechung."
+        "Teste den Ablauf",
+        "Verknüpfe Seiten in der Desktop-App und klicke dich durch. Teile eine Momentaufnahme oder exportiere eine PNG- oder PDF-Datei."
       ]
     ],
     "bridgeLink": "Agent Bridge kennenlernen",
@@ -206,20 +206,20 @@
     "aiFaqTitle": "Fragen zu KI-Wireframes.",
     "aiFaq": [
       [
-        "Ist das Ergebnis wirklich editierbar?",
-        "Ja. Buttons, Eingabefelder, Tabellen und Navigation entstehen als native Elemente, die du direkt bearbeiten kannst."
+        "Kann ich mit einem Screenshot oder Dokument beginnen?",
+        "Ja. Hänge einen Screenshot, ein PDF oder ein Word-Dokument (.docx) an. Prüfe die Vorschau und lass die KI Elemente auf der aktuellen Seite zeichnen."
       ],
       [
-        "Wo erfahre ich mehr?",
-        "Lies die KI-Anleitung für den Einstieg oder vergleiche die passenden Tarife."
+        "Ist WireMagic kostenlos?",
+        "Manuelles Zeichnen und Bearbeiten ist kostenlos. Für die integrierte KI brauchst du ein Konto und Credits. Dein Guthaben siehst du in der App."
       ],
       [
-        "Kann die KI bestehende Bildschirme überarbeiten?",
-        "Ja. Bitte um eine Änderung oder bearbeite selbst. Jede Änderung lässt sich rückgängig machen."
+        "Kann ich KI-Wireframes nachträglich bearbeiten?",
+        "Ja. Passe Position und Größe einzelner Elemente an oder lass die KI einen ausgewählten Text ändern."
       ],
       [
-        "Muss ich KI verwenden?",
-        "Nein. Du kannst von Hand zeichnen und BMPR-Projekte importieren. KI hilft, wenn du einen ersten Entwurf möchtest."
+        "Sind geteilte Vorschauen interaktiv?",
+        "Vorschaulinks zeigen Momentaufnahmen. Öffne das Projekt in der Desktop-App, um Seitenlinks zu testen."
       ]
     ],
     "guideLink": "Anleitung lesen",
@@ -242,7 +242,7 @@
     ],
     "getTitle": "WireMagic herunterladen",
     "getIntro": "WireMagic gibt es für macOS und Windows.",
-    "bmprKicker": "In deinen Balsamiq-Projekten steckt noch mehr. Nimm sie mit.",
+    "bmprKicker": "Ohne Balsamiq-Installation und ohne Anmeldung.",
     "bmprEndOfSale": "Balsamiq for Desktop wird nach dem 31. Dezember 2026 nicht mehr verkauft.",
     "bmprEndOfSaleLink": "Was sich ändert und welche Möglichkeiten du hast",
     "onPage": "Auf dieser Seite",

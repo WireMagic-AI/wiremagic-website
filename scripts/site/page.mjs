@@ -54,6 +54,7 @@ export function pageTop({ title, description, path, image, styles = [], graph, o
     <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png" sizes="180x180" />
     <meta property="og:type" content="${ogType}" />
     <meta property="og:site_name" content="WireMagic" />
+    <meta property="og:url" content="${SITE}/${path}/" />
     <meta property="og:title" content="${e(title)}" />
     <meta property="og:description" content="${e(description)}" />
     <meta property="og:image" content="${image.url}" />

@@ -50,6 +50,29 @@ test('existing BMPR evidence anchors remain accessible in every language',()=>{
   }
 });
 
+test('AI help distinguishes welcome credits, single-page references and multi-page changes',()=>{
+  for(const {code} of LOCALES){
+    const topic=helpCopy[code]['ai-basics'];
+    assert.match(topic.plans,/10\D+7/u,code);
+    for(const tier of ['Plus','Pro'])assert.ok(topic.plans.includes(tier),code);
+    assert.match(topic.page,/2[–〜～-]6/u,code);
+    const labels = {
+      'zh-CN': ['多页原型', '修改已有页面'],
+      'zh-TW': ['多頁原型', '修改現有頁面'],
+      es: ['Varias páginas', 'Editar páginas existentes'],
+    }[code] ?? ['Multi-page', 'Edit existing pages'];
+    for (const label of labels) assert.ok(topic.page.includes(label), code + ' ' + label);
+    assert.match(topic.references,/PDF.*DOCX.*Markdown.*TXT/u,code);
+    const html=main(renderHelp(code,'help/ai-basics'));
+    for(const id of ['first-draft','revisions','references','multi-page','plans','credits']){
+      assert.ok(html.includes(`id="${id}"`)&&html.includes(`href="#${id}"`),`${code}: ${id}`);
+    }
+    const importHelp=main(renderHelp(code,'help/open-bmpr-files'));
+    const convert=importHelp.split('id="convert"')[1].split('</section>')[0];
+    assert.ok(convert.includes(`href="${pagePath(code,'help/ai-basics')}"`),code);
+  }
+});
+
 test('BMPR quick start offers the app and the original sample before the contents',()=>{
   const sample='/assets/bmpr-migration/account-settings-migration.bmpr';
   assert.ok(read('en','bmpr-import').includes(sample.slice(1)), 'reuse the published BMPR sample');

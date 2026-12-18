@@ -27,7 +27,8 @@ export const HELP_SECTIONS = {
     ['missing-plan','missingTitle',['ol','missing1','missing2']], ['billing','billingTitle',['p','billing'],['p','signout']], ['devices','devicesTitle',['p','devices']],
   ],
   'ai-basics': [
-    ['first-draft','startTitle',['ol','start1','start2','start3']], ['revisions','reviseTitle',['p','revise'],['p','page']],
+    ['first-draft','startTitle',['ol','start1','start2','start3']], ['revisions','reviseTitle',['p','revise']],
+    ['references','referencesTitle',['p','references'],['p','scope']], ['multi-page','pageTitle',['p','page']],
     ['plans','plansTitle',['p','plans'],['p','offline']], ['credits','creditsTitle',['ul','credits1','credits2','credits3'],['p','empty']],
   ],
   'open-bmpr-files': [

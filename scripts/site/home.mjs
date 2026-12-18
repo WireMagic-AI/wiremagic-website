@@ -21,9 +21,12 @@ import { readPieces } from './gallery.mjs';
 import { ROOT, escapeHtml as e } from './page.mjs';
 
 const SITE = 'https://wiremagic.ai';
-const VERSIONS = { styles: '20261120a', brand: '20261124a', home: '20261219a', analytics: '20261120a', site: '20261013m', language: '20261013b' };
+const VERSIONS = { styles: '20261120a', brand: '20261219b', home: '20261219a', analytics: '20261120a', site: '20261013m', language: '20261013b' };
 /** The piece whose replay plays where the page says an agent draws for you. */
 const REPLAY_PIECE = 'redis';
+
+// The two Chinese paintings carry a vertical inscription next to the seal.
+const INSCRIPTIONS = {'zh-CN': ['逸笔草草', '不求形似'], 'zh-TW': ['逸筆草草', '不求形似']};
 
 const loadedCopy = new Map();
 /** The home page copy of one language. */
@@ -38,7 +41,7 @@ export function homeCopy(code) {
 const HAND_HEADINGS = ['zh-CN', 'zh-TW', 'ja'];
 /** Everything one language's page sets in the hand font, which is cut down to exactly these characters. */
 export function handText(code, t) {
-  const set = [t.hero.verse.join(''), t.plans.signature.sample, '0123456789$%,.'];
+  const set = [(INSCRIPTIONS[code] ?? []).join(''), t.plans.signature.sample, '0123456789$%,.'];
   if (HAND_HEADINGS.includes(code)) {
     set.push(t.plans.signature.big);
     const walk = (value, key) => {
@@ -227,7 +230,7 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
   const list = (points, name = '') => `<ul${name ? ` class="${name}"` : ''}>${points.map((point) => `<li>${e(point)}</li>`).join('')}</ul>`;
   const head = (kicker, heading, sub) =>
     `<div class="hm-head hm-reveal">${rule()}<span class="hm-kicker">${e(kicker)}</span><h2>${emphasised(heading)}</h2>${sub ? `<p class="hm-sub">${e(sub)}</p>` : ''}</div>`;
-  const verse = t.hero.verse.map((line) => [...line].map((char) => `<span>${e(char)}</span>`).join('')).join('<br />');
+  const verse = INSCRIPTIONS[code]?.map((line) => [...line].map((char) => `<span>${e(char)}</span>`).join('')).join('<br />');
   for (const piece of pieces) {
     if (!t.gallery.items[piece.slug]) throw new Error(`home-copy/${code}.json has no gallery line for "${piece.slug}"`);
   }
@@ -285,10 +288,10 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
     <main id="main" class="home2">
       <div class="hm-scene hm-hero" data-scene="hero">
         <canvas class="hm-paint" data-scene-paint aria-hidden="true"></canvas>
-        <div class="hm-colophon" aria-hidden="true">
-          <div class="hm-verse" data-scene-verse lang="zh">${verse}</div>
+        ${verse ? `<div class="hm-colophon" aria-hidden="true">
+          <div class="hm-verse" data-scene-verse lang="${code}">${verse}</div>
           <img data-scene-seal src="${root}assets/home/seal.png" alt="" width="216" height="116" />
-        </div>
+        </div>` : ''}
         <div class="hm-lantern hm-win" data-scene-card="win" aria-hidden="true">
           <div class="hm-chrome"><i></i><i></i><i></i></div>
           <div class="hm-body">
@@ -330,6 +333,10 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
             <h2>${emphasised(t.sketch.heading)}</h2>
             <p class="hm-sub">${e(t.sketch.body)}</p>
             ${list(t.sketch.points, 'hm-points')}
+            <p class="hm-note hm-explore">
+              <a href="${page('ai-wireframe-tool')}">${e(siteCopy[code].marketing.exploreAi)} <span aria-hidden="true">→</span></a>
+              <a href="${page('bmpr-import')}">${e(siteCopy[code].common.bmpr)} <span aria-hidden="true">→</span></a>
+            </p>
           </div>
           <a class="hm-sheet hm-reveal" href="${root}${SKETCH.file(code)}">
             <img src="${root}${SKETCH.file(code)}" width="${SKETCH.width}" height="${SKETCH.height}" alt="${e(t.sketch.alt)}" loading="lazy" decoding="async" />
@@ -434,7 +441,7 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
               <h3>${e(t.plans.signature.name)} <a class="hm-signature-price" href="${page('pricing')}#signature">$49</a></h3>
               <div class="hm-big">${e(t.plans.signature.big)}</div>
               <p>${e(t.plans.signature.body)}</p>
-              <div class="hm-sigline" aria-hidden="true">${e(t.plans.signature.sample)} <img src="${root}assets/home/seal-yours.png" alt="" width="92" height="50" /></div>
+              <div class="hm-sigline" aria-hidden="true">${e(t.plans.signature.sample)}${verse ? ` <img src="${root}assets/home/seal-yours.png" alt="" width="92" height="50" />` : ''}</div>
             </div>
           </div>
           <p class="hm-more hm-reveal"><a href="${page('pricing')}">${e(t.plans.link)} <span aria-hidden="true">→</span></a></p>

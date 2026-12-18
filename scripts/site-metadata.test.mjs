@@ -26,6 +26,45 @@ test("robots.txt excludes Cloudflare-managed crawler endpoints", async () => {
   const robots = await readFile(resolve(ROOT, "robots.txt"), "utf8");
 
   assert.match(robots, /^Disallow: \/cdn-cgi\/$/m);
+  assert.match(robots, /^Sitemap: https:\/\/wiremagic\.ai\/sitemap\.xml$/m);
+});
+
+test("indexable pages identify their canonical URL, including previews shared from ads", async () => {
+  const sitemap = await readFile(resolve(ROOT, "sitemap.xml"), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => match[1]);
+  assert.ok(urls.length);
+  assert.equal(new Set(urls).size, urls.length);
+  for (const url of urls) {
+    const { pathname } = new URL(url);
+    assert.equal(url, `https://wiremagic.ai${pathname}`);
+    const html = await readFile(resolve(ROOT, pathname.slice(1), "index.html"), "utf8");
+    const canonicals = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/gu)];
+    assert.deepEqual(canonicals.map(match => match[1]), [url], url);
+
+    // Policy documents have a separate publication process and no Open Graph URL yet.
+    if (["/privacy/", "/refund/", "/terms/"].includes(pathname)) continue;
+    const graphUrls = [...html.matchAll(/<meta\s+property="og:url"\s+content="([^"]+)"/gu)];
+    assert.deepEqual(graphUrls.map(match => match[1]), [url], url);
+    assert.match(html, /<meta property="og:site_name" content="WireMagic"/u, url);
+  }
+});
+
+test("the machine-readable product guide points to live pages and the current headline", async () => {
+  const guide = await readFile(resolve(ROOT, "llms.txt"), "utf8");
+  const home = await readFile(resolve(ROOT, "index.html"), "utf8");
+  const headline = home.match(/<h1[^>]*>(.*?)<\/h1>/u)[1].replace(/<[^>]+>/gu, "");
+  assert.ok(guide.includes(headline));
+  assert.match(guide, /Signature.*one-time/iu);
+  assert.doesNotMatch(guide, /coming soon|\d+ tools/iu);
+  assert.ok(guide.includes("https://wiremagic.ai/#flowcharts"));
+  const sitemap = await readFile(resolve(ROOT, "sitemap.xml"), "utf8");
+  for (const [, link] of guide.matchAll(/\]\((https:\/\/wiremagic\.ai\/[^)]*)\)/gu)) {
+    const { origin, pathname, hash } = new URL(link);
+    assert.ok(sitemap.includes(`<loc>${origin}${pathname}</loc>`), link);
+    if (!hash) continue;
+    const page = await readFile(resolve(ROOT, pathname.slice(1), "index.html"), "utf8");
+    assert.ok(page.includes(`id="${hash.slice(1)}"`), link);
+  }
 });
 
 test("every page declares the responsive favicon family", async () => {
