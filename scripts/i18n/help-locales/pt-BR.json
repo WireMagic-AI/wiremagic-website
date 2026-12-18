@@ -119,9 +119,9 @@
     "limits1": "Você pode abrir e converter gratuitamente quantos arquivos BMPR quiser.",
     "limits2": "Conteúdo, estrutura e disposição são preservados quando compatíveis. Fontes, ícones, espessuras de linha e layouts complexos podem ficar diferentes. Confira o relatório e compare as páginas importantes.",
     "sampleTitle": "Sobre o exemplo de migração",
-    "sample": "O {bmprExample} é um projeto de teste de configurações de conta com três páginas, não um caso de cliente. Ele foi verificado no macOS com Balsamiq 4.8.6 e WireMagic 1.0.2 em 20 de setembro de 2026.",
-    "sampleLimit": "Alguns rótulos importados da barra lateral ficam cortados. Fontes disponíveis e controles não compatíveis também podem afetar seus arquivos.",
-    "sampleEdit": "Em uma cópia separada, desagrupamos o grupo externo da página, trocamos “Team members” por “Team directory” e definimos a descrição como “Manage the people in your workspace.”. Salvamos, abrimos outro projeto e reabrimos a cópia. As três páginas e as duas alterações foram mantidas. {sampleNotes}."
+    "sample": "O projeto de teste inclui três páginas de configurações da conta com dados fictícios. Em 19 de dezembro de 2026, verificamos o original do Balsamiq 4.8.6 com o WireMagic 1.3.0 no macOS. {bmprExample}.",
+    "sampleLimit": "Na versão 1.3.0, alguns rótulos da barra lateral ficam cortados após a importação. Fontes, ícones e espaçamento podem variar mesmo que o relatório não indique controles desconhecidos.",
+    "sampleEdit": "Em uma cópia, desagrupamos a página e a navegação e aumentamos em 12 px a largura de cada um dos cinco rótulos laterais em todas as páginas. A borda superior da barra lateral ficou ligeiramente deslocada. Na primeira página, trocamos “Team members” por “Team directory” e a descrição por “Manage the people in your workspace.” Salvamos e reabrimos a cópia. As três páginas mantiveram as alterações. {sampleNotes}."
   },
   "plans-and-view-only": {
     "title": "Planos, uso offline e modo somente leitura",

@@ -119,9 +119,9 @@
     "limits1": "開啟和轉換 BMPR 檔案都免費，數量不限。",
     "limits2": "支援的內容、結構和版面配置會帶入新專案。字型、圖示、線條粗細和複雜版面配置可能有所不同，請檢查匯入報告並對照重要頁面。",
     "sampleTitle": "關於遷移範例",
-    "sample": "{bmprExample} 中的帳號設定專案包含三頁，是測試專案，並非客戶案例。驗證環境為 macOS、Balsamiq 4.8.6 和 WireMagic 1.0.2，驗證日期為 2026 年 9 月 20 日。",
-    "sampleLimit": "部分匯入的側欄文字存在裁切。字型是否可用、不支援的控制元件等因素也可能影響你的檔案。",
-    "sampleEdit": "我們在獨立副本中取消外層頁面組的組合，把「Team members」改為「Team directory」，說明改為「Manage the people in your workspace.」。儲存後開啟另一個專案，再重新開啟已儲存的副本，三個頁面和兩處修改都保留了。{sampleNotes}。"
+    "sample": "測試專案包含三頁採用範例資料的帳號設定畫面。2026 年 12 月 19 日，我們在 macOS 上用逸筆 1.3.0 驗證了這份 Balsamiq 4.8.6 原稿。{bmprExample}。",
+    "sampleLimit": "逸筆 1.3.0 匯入時，部分側欄文字會遭截斷。即使報告沒有列出未知控制項，字型、圖示和間距也可能有差異。",
+    "sampleEdit": "我們在副本中逐頁解開頁面和導覽群組，將每頁的 5 個側欄標籤各加寬 12 像素。解開群組後，側欄上緣略有變化。第一頁標題從「Team members」改為「Team directory」，說明改為「Manage the people in your workspace.」。儲存後重新開啟，三頁都保留了這些修改。請見{sampleNotes}。"
   },
   "plans-and-view-only": {
     "title": "方案、離線使用與唯讀模式",

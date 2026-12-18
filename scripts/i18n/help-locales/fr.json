@@ -119,9 +119,9 @@
     "limits1": "Vous pouvez ouvrir et convertir gratuitement autant de fichiers BMPR que vous le souhaitez.",
     "limits2": "Le contenu, la structure et la disposition sont repris lorsqu’ils sont pris en charge. Les polices, icônes, épaisseurs de trait et dispositions complexes peuvent différer. Consultez le rapport et comparez les pages importantes.",
     "sampleTitle": "À propos de l’exemple de migration",
-    "sample": "L’{bmprExample} est un projet de test de réglages de compte de trois pages, et non un cas client. Il a été vérifié sur macOS avec Balsamiq 4.8.6 et WireMagic 1.0.2 le 20 septembre 2026.",
-    "sampleLimit": "Certains libellés de la barre latérale importée sont tronqués. Les polices disponibles et les composants non pris en charge peuvent aussi affecter vos fichiers.",
-    "sampleEdit": "Dans une copie distincte, nous avons dissocié le groupe extérieur de la page, remplacé « Team members » par « Team directory » et sa description par « Manage the people in your workspace. ». Nous avons enregistré, ouvert un autre projet, puis rouvert la copie. Les trois pages et les deux modifications étaient conservées. {sampleNotes}."
+    "sample": "Ce projet comporte trois pages de paramètres de compte avec des données fictives. Le 19 décembre 2026, nous avons testé le fichier original de Balsamiq 4.8.6 avec WireMagic 1.3.0 sur macOS. {bmprExample}.",
+    "sampleLimit": "Dans la version 1.3.0, certains libellés de la barre latérale sont tronqués à l’importation. Les polices, les icônes et les espacements peuvent varier même si le rapport ne signale aucun élément inconnu.",
+    "sampleEdit": "Dans une copie, nous avons dissocié les groupes de page et de navigation, puis élargi de 12 px chacun des cinq libellés de la barre latérale sur chaque page. Son bord supérieur est légèrement décalé. Sur la première page, nous avons remplacé « Team members » par « Team directory » et la description par « Manage the people in your workspace. » Les trois pages ont conservé ces modifications à la réouverture. Voir {sampleNotes}."
   },
   "plans-and-view-only": {
     "title": "Offres, mode hors ligne et lecture seule",

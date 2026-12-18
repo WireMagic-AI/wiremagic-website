@@ -119,9 +119,9 @@
     "limits1": "Puedes abrir y convertir gratis todos los archivos BMPR que quieras.",
     "limits2": "El contenido, la estructura y la distribución se conservan cuando son compatibles. Las fuentes, iconos, grosores de línea y diseños complejos pueden verse distintos. Revisa el informe y compara las páginas importantes.",
     "sampleTitle": "Sobre el ejemplo de migración",
-    "sample": "El {bmprExample} es un proyecto de prueba de ajustes de cuenta de tres páginas, no un caso de cliente. Se comprobó en macOS con Balsamiq 4.8.6 y WireMagic 1.0.2 el 20 de septiembre de 2026.",
-    "sampleLimit": "Algunas etiquetas importadas de la barra lateral quedan recortadas. Las fuentes disponibles y los controles no compatibles también pueden afectar a tus archivos.",
-    "sampleEdit": "En una copia independiente, desagrupamos el grupo exterior de la página, cambiamos «Team members» por «Team directory» y pusimos la descripción «Manage the people in your workspace.». Guardamos, abrimos otro proyecto y volvimos a abrir la copia. Se conservaron las tres páginas y ambos cambios. {sampleNotes}."
+    "sample": "El proyecto de prueba contiene tres páginas de configuración de cuenta con datos ficticios. El 19 de diciembre de 2026 comprobamos el original de Balsamiq 4.8.6 en WireMagic 1.3.0 para macOS. {bmprExample}.",
+    "sampleLimit": "Al importar en la versión 1.3.0, algunas etiquetas laterales quedan cortadas. Las fuentes, los iconos y el espaciado pueden variar aunque el informe no detecte controles desconocidos.",
+    "sampleEdit": "En una copia, desagrupamos la página y la navegación y ampliamos 12 px el ancho de cada una de las cinco etiquetas laterales en las tres páginas. El borde superior de la barra lateral se desplazó ligeramente. En la primera página cambiamos «Team members» por «Team directory» y la descripción por «Manage the people in your workspace.». Guardamos la copia y al volver a abrirla se conservaron todos los cambios. {sampleNotes}."
   },
   "plans-and-view-only": {
     "title": "Planes, uso sin conexión y modo de solo lectura",

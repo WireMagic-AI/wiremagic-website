@@ -119,9 +119,9 @@
     "limits1": "Du kannst beliebig viele BMPR-Dateien kostenlos öffnen und konvertieren.",
     "limits2": "Inhalte, Struktur und Layout werden übernommen, soweit unterstützt. Schriften, Symbole, Linienstärken und komplexe Layouts können abweichen. Prüfe den Importbericht und vergleiche wichtige Seiten.",
     "sampleTitle": "Zum Migrationsbeispiel",
-    "sample": "Das {bmprExample} zeigt ein dreiseitiges Testprojekt für Kontoeinstellungen, keine Kundenfallstudie. Es wurde am 20. September 2026 unter macOS mit Balsamiq 4.8.6 und WireMagic 1.0.2 geprüft.",
-    "sampleLimit": "Einige importierte Seitenleistenbeschriftungen sind abgeschnitten. Verfügbare Schriften und nicht unterstützte Steuerelemente können auch deine Dateien beeinflussen.",
-    "sampleEdit": "In einer separaten Kopie haben wir die äußere Seitengruppe aufgelöst, „Team members“ in „Team directory“ geändert und die Beschreibung auf „Manage the people in your workspace.“ gesetzt. Danach haben wir gespeichert, ein anderes Projekt geöffnet und die Kopie erneut geöffnet. Alle drei Seiten und beide Änderungen blieben erhalten. {sampleNotes}."
+    "sample": "Das Testprojekt zeigt drei Seiten mit fiktiven Kontoeinstellungen. Am 19. Dezember 2026 haben wir das Original aus Balsamiq 4.8.6 unter macOS mit WireMagic 1.3.0 geprüft. {bmprExample}.",
+    "sampleLimit": "In Version 1.3.0 sind einige Beschriftungen in der Seitenleiste nach dem Import abgeschnitten. Selbst ohne unbekannte Elemente im Bericht können Schriften, Symbole und Abstände abweichen.",
+    "sampleEdit": "In einer Kopie haben wir auf jeder Seite die Seiten- und Navigationsgruppen aufgelöst und die fünf Beschriftungen jeweils um 12 px verbreitert. Der obere Rand der Seitenleiste ist leicht versetzt. Auf der ersten Seite wurde aus „Team members“ der Titel „Team directory“. Die Beschreibung lautet nun „Manage the people in your workspace.“ Nach dem erneuten Öffnen blieben alle Änderungen auf den drei Seiten erhalten. Siehe {sampleNotes}."
   },
   "plans-and-view-only": {
     "title": "Tarife, Offline-Nutzung und Ansichtsmodus",

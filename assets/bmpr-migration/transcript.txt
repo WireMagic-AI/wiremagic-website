@@ -1,23 +1,26 @@
-# BMPR migration — captured steps
+Open and edit a BMPR file in WireMagic
 
-42-second silent demonstration assembled from genuine application captures. This is an annotated sequence, not a continuous screen recording.
+This 28-second silent walkthrough uses a three-page test project. It is an edited sequence of native project exports. The project was created in Balsamiq and imported into WireMagic 1.3.0. The edits in this demonstration were made with the application's own controls through an offline test harness.
 
-**0–6.7s** — Sample project: three pages from a local BMPR test file, shown in Balsamiq 4.8.6.
+0–3 seconds · Original
+The Balsamiq for Desktop 4.8.6 sample contains Team members, User profile and Notifications. Opening and editing compatible BMPR projects in WireMagic is free.
 
-**6.7–14s** — WireMagic 1.0.2 previews all three pages. Original BMPR unchanged. In 1.0.2 converting needed a paid plan; it is free now.
+3–6.5 seconds · Open
+In WireMagic, choose File → Open and select the .bmpr. No sign-in or Balsamiq installation is required. The team screen is shown as imported.
 
-**14–20.7s** — Convert to an editable WireMagic project and save it. The current version opens the file as an editable project at once.
+6.5–11 seconds · Check
+Look at each page. Check the layout, text, icons and any details that matter to you. The three previews show the initial import.
 
-**20.7–28s** — Ungroup the imported page. Change the title to “Team directory”, update the subtitle, and save.
+11–14.5 seconds · Adjust
+Some sidebar labels are clipped in this sample. We ungrouped the nested controls on each page and widened each of the five icon labels by 12 pixels, keeping the left edges in place. The comparison shows the same part of the sidebar before and after that edit. The change is manual.
 
-**28–36s** — Open the saved file again. Both text changes and all three pages are retained.
+14.5–19 seconds · Edit
+On the first page, “Team members” becomes “Team directory”. We changed “Ensure your account is using a strong password.” to “Manage the people in your workspace.”
 
-**36–42s** — Compare the original with the untouched import. Try the sample and check your own file for differences.
+19–22.5 seconds · Save
+Save a separate .wiremagic copy. The original .bmpr remains unchanged.
 
-## Provenance and limits
+22.5–28 seconds · Reopen
+The saved copy still contains all three pages, the wider sidebar labels and both text edits.
 
-The sample contains three complete pages excerpted from `SymbolsAndOthers.bmpr`; original control DATA bytes were preserved. It is not a customer case study or a claim of original design. Captured with Balsamiq 4.8.6 and released WireMagic 1.0.2.
-
-The source and import exports are untouched. Sidebar icon-label text shows small width truncation differences after import. This example does not establish fidelity for all BMPR files. Preview and inspect your own project before converting.
-
-After ungrouping, the native Title changed from “Team members” to “Team directory”. The native Label changed to “Manage the people in your workspace.” Both changes and all three pages were confirmed after reopening the saved `.wiremagic` file from disk.
+The film shows selected portions of the exported pages at different scales for readability. The original file and the two WireMagic copies let you inspect the complete results. Fonts, spacing, boundaries and icons can vary. The sample contains no Symbols, alternate versions or image assets. It demonstrates one project and does not establish compatibility with every file.

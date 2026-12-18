@@ -87,6 +87,19 @@ function initHeader() {
 }
 
 function initHeroDemo() {
+  const start = document.querySelector("[data-bmpr-play]");
+  if (start instanceof HTMLButtonElement) {
+    const video = start.previousElementSibling;
+    if (video instanceof HTMLVideoElement) {
+      start.hidden = false;
+      video.addEventListener("play", () => { start.hidden = true; }, { once: true });
+      start.addEventListener("click", () => {
+        video.focus({ preventScroll: true });
+        video.play().catch(() => { start.hidden = true; });
+      });
+    }
+  }
+
   const heroDemo = document.querySelector("[data-hero-demo]");
   if (!(heroDemo instanceof HTMLVideoElement)) return;
 

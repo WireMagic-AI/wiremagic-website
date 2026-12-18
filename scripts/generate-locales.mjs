@@ -6,7 +6,8 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LOCALES, ROUTES } from './i18n/manifest.mjs';
-import { copy, renderPage, alternateLinks, readDownloads } from './i18n/render.mjs';
+import { renderBmpr } from './i18n/marketing.mjs';
+import { copy, downloadCta, renderPage, alternateLinks, readDownloads } from './i18n/render.mjs';
 import { homeCopy, renderHome } from './site/home.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
@@ -42,6 +43,20 @@ for (const route of ROUTES.filter(route => route !== '')) {
   const marker = /<!-- language-alternates:start -->[\s\S]*?<!-- language-alternates:end -->/;
   english = marker.test(english) ? english.replace(marker, block) : english.replace(/(<link\s+rel="canonical"[^>]*\/?>)/, `$1\n    ${block}`);
   if (!english.includes(block)) throw new Error(`Missing canonical anchor in ${file}`);
+  if (route === 'bmpr-import') {
+    // Use the same case study and FAQ for the English original and all translations.
+    const main = renderBmpr('en', copy.en, downloadCta);
+    english = english.replace(/<main id="main">[\s\S]*?<\/main>/, () => `<main id="main">\n    ${main}\n    </main>`);
+    if (!english.includes(main)) throw new Error('Missing BMPR main content');
+    english = english.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, open, raw, end) => {
+      const graph = JSON.parse(raw);
+      const faq = graph['@graph'].find(node => node['@type'] === 'FAQPage');
+      faq.mainEntity = copy.en.marketing.bmprFaq.map(([name,text]) => ({
+        '@type':'Question', name, acceptedAnswer:{'@type':'Answer',text}
+      }));
+      return open + '\n' + JSON.stringify(graph,null,2).replace(/</g, '\\u003c') + '\n    ' + end;
+    });
+  }
   save(file, english);
   for (const { code } of LOCALES.filter(l => l.code !== 'en')) save(`${code}/${file}`, renderPage(code, route, downloads));
 }

@@ -46,7 +46,8 @@ test("the reviewed inventory exactly matches the checked-in public source tree",
   // three self-hosted fonts with their licence files, and the gallery: its index, stylesheet and
   // three pieces of five files each. The Balsamiq end-of-sale page and its stylesheet are two more.
   assert.ok(PUBLIC_SITE_PATHS.includes("assets/desktop-login.js"));
-  assert.equal(PUBLIC_SITE_PATHS.length, 243);
+  // Three full edited BMPR exports and five optional home walkthrough files.
+  assert.equal(PUBLIC_SITE_PATHS.length, 251);
   await assert.doesNotReject(assertPublicSiteTree(SITE_ROOT, shouldExcludeRootEntry));
 });
 

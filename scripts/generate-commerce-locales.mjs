@@ -4,6 +4,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { LOCALES } from './i18n/manifest.mjs';
+import { tagline } from './site/home-copy.mjs';
 import { copy } from './i18n/render.mjs';
 const catalogs = Object.fromEntries(LOCALES.map(({code}) => [code, JSON.parse(readFileSync(new URL(`./i18n/commerce-locales/${code}.json`, import.meta.url), 'utf8'))]));
 const keys = Object.keys(catalogs.en).sort();
@@ -23,9 +24,9 @@ for (const [code, messages] of Object.entries(catalogs)) {
     English: 'english', Language: 'language', 'Language homepages': 'languageHomes',
     Primary: 'navigation', 'Open navigation': 'menu', 'Skip to content': 'skip',
     Product: 'product', Resources: 'resources', Company: 'company',
-    'AI-assisted desktop wireframing for product makers — solo or on a team.': 'footer',
   };
   for (const [key, name] of Object.entries(commonKeys)) messages[key] = copy[code].common[name];
+  messages[tagline('en')] = tagline(code);
   messages["© 2026 Yibi AI LLC. All rights reserved."] = `© 2026 Yibi AI LLC. ${copy[code].common.rights}`;
 }
 // Generated public catalog; compact JSON is intentional. Editable source lives in commerce-locales.

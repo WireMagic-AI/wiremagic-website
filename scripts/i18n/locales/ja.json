@@ -24,7 +24,6 @@
     "product": "製品",
     "resources": "資料",
     "company": "運営",
-    "footer": "描いたものが、本物になる。",
     "rights": "All rights reserved.",
     "plans": "料金",
     "data": "AI によるデータの取り扱い（英語）",
@@ -69,33 +68,33 @@
     "bridgeLink": "Agent Bridge ガイド（英語）"
   },
   "bmpr": {
-    "title": "BMPR ファイルを開く・変換する — WireMagic",
-    "description": "Balsamiq の BMPR プロジェクトを WireMagic に持ち込み、macOS と Windows で続きを描きましょう。実際の移行例と元ファイルを試せます。",
-    "heading": "BMPR ファイルを無料で開く",
-    "intro": "Mac または Windows でプロジェクトを開き、読み込み結果を確認して画面を編集できます。元のファイルは残したまま、WireMagic 形式で別名保存できます。",
+    "title": "BMPR ファイルを無料で開いて編集 | WireMagic",
+    "description": "Balsamiq の BMPR ファイルを Mac や Windows で無料で開いて編集できます。3 ページのサンプルで、原稿と読み込み直後、編集後の違いをご確認ください。",
+    "heading": "BMPR ファイルを{無料で}開いて編集。",
+    "intro": "Mac や Windows でプロジェクトを別のファイルとして手元に保存し、元のファイルはそのまま残せます。",
     "steps": [
       [
-        "BMPR ファイルを開く",
-        "既存の Balsamiq プロジェクトを WireMagic で開きます。"
+        "ファイルを開く",
+        "「ファイル」から「開く」を選び、.bmpr ファイルを指定します。"
       ],
       [
-        "結果を確認する",
-        "キャンバスでページを確認。インポートレポートで移行内容を把握できます。"
+        "読み込み結果を確認",
+        "レポートを読み、重要な画面を元のファイルと見比べます。"
       ],
       [
-        "アイデアの続きを描く",
-        "すでに編集可能なプロジェクトです。.wiremagic ファイルとして保存し、コントロールの編集やページの追加を続けられます。"
+        "別名で保存",
+        "部品を編集して .wiremagic ファイルに保存します。"
       ]
     ],
-    "exampleTitle": "自分で確かめられる移行例",
-    "example": "このアカウント設定のサンプルは、プロフィール、チームメンバー、通知の 3 ページです。元の BMPR と変換後のプロジェクトをダウンロードして比較できます。",
-    "original": "元の BMPR をダウンロード",
-    "converted": "変換後の WireMagic プロジェクト",
+    "exampleTitle": "3 ページを見比べる。",
+    "example": "メンバー、プロフィール、通知設定の各画面を、元の状態、読み込み直後、編集後の順に確認できます。",
+    "original": "元の BMPR",
+    "converted": "読み込み直後のプロジェクト",
     "image": "3 ページの BMPR サンプルから WireMagic に読み込んだチームメンバー画面。",
     "limitsTitle": "自分のプロジェクトで試してみる",
     "limits": "WireMagic をダウンロードして、BMPR ファイルを開いてみましょう。操作手順と互換性の詳細はインポートガイドにまとめています。",
-    "guide": "インポートガイドを読む（英語）",
-    "proof": "テスト用プロジェクト · 2026 年 9 月 20 日 · macOS · Balsamiq 4.8.6 → WireMagic 1.0.2。"
+    "guide": "読み込みガイド",
+    "proof": "2026年12月19日 · macOS · Balsamiq 4.8.6 → WireMagic 1.3.0"
   },
   "about": {
     "title": "WireMagic について — Yibi AI LLC",
@@ -253,11 +252,11 @@
       "読み込みレポート"
     ],
     "bmprHowTitle": "BMPR から編集可能なプロジェクトへ、3 ステップ。",
-    "exampleLabel": "実際のファイルで、プレビューから次の編集まで",
-    "migrationVideo": "BMPR 移行の操作デモ",
-    "captureNote": "Balsamiq 4.8.6 と WireMagic 1.0.2 の実際の操作を、手順に沿って紹介しています。1.0.2 では変換に有料プランが必要でしたが、現在は無料です。",
-    "comparisonTitle": "元の画面と、編集前の読み込み結果",
-    "comparisonNote": "両アプリから直接書き出した画像です。下部の余白だけを省いています。画像を開くと全体を確認できます。",
+    "exampleLabel": "アカウント設定の例",
+    "migrationVideo": "BMPR の読み込みと編集",
+    "captureNote": "28 秒で見る読み込みと編集、再表示 · WireMagic 1.3.0",
+    "comparisonTitle": "3 つの状態を比較",
+    "comparisonNote": "画像を開くと全体が見えます。サイドバーの文字と 1 ページ目の見出しに注目してください。",
     "compareImages": "移行前後を比較",
     "samplePages": [
       [
@@ -275,14 +274,14 @@
     ],
     "originalLabel": "元の画面",
     "importedLabel": "読み込み直後",
-    "nextEditTitle": "読み込んだら、次の編集へ。",
-    "nextEdit": "別のコピーでチーム画面の見出しと説明を変更し、保存して開き直しました。3 ページと 2 か所の編集はそのまま残りました。",
-    "filesTitle": "同じファイルで試す",
-    "editedFile": "編集して開き直したプロジェクト",
+    "nextEditTitle": "読み込んだ後の調整",
+    "nextEdit": "WireMagic 1.3.0 ではサイドバーの一部の文字が切れました。各ページでラベル 5 個の幅を手動で広げ、1 ページ目の見出しと説明を変更しました。保存して開き直しても、3 ページの変更が残りました。",
+    "filesTitle": "サンプルファイル",
+    "editedFile": "編集後のプロジェクト",
     "fileNotes": [
-      "WireMagic で開けます。",
-      "上の比較に使った編集前の結果。",
-      "2 か所の文字を変更した別のコピー。"
+      "3 ページのサンプルを開けます。",
+      "文字が切れた箇所もそのまま確認できます。",
+      "幅を広げたラベルと 2 か所の文章の変更を確認できます。"
     ],
     "testNotes": "テストの詳細と互換性",
     "reportTitle": "読み込み結果を確認。",
@@ -290,32 +289,35 @@
     "safetyLabel": "ファイルとプライバシー",
     "safetyTitle": "BMPR ファイルは、あなたの手元に。",
     "safety": [
-      "パソコン内で処理し、ファイルはアップロードしません。",
-      "元の BMPR は変更せず、別の .wiremagic プロジェクトで作業を続けます。",
-      "Balsamiq のインストールやアカウントは不要です。"
+      "読み込みはお使いのパソコン内で完了します。",
+      "別の .wiremagic ファイルに保存するので、元の .bmpr は変わりません。",
+      "アカウントや Balsamiq のインストールは不要です。"
     ],
     "bmprFaqTitle": "BMPR ファイルについての質問。",
     "bmprFaq": [
       [
-        "元のファイルは変更されますか？",
-        "いいえ。別の .wiremagic プロジェクトを作成するため、元のファイルはそのまま残ります。"
+        "読み込んだ後の編集と保存は無料ですか？",
+        "はい。読み込み、編集、別名保存は無料です。無料版で書き出すと、隅に小さな WireMagic のマークが入ります。"
       ],
       [
-        "どう始めればよいですか？",
-        "WireMagic をダウンロードして BMPR を開いてください。手順と互換性はガイドで確認できます。"
+        "BMPR 形式で保存できますか？",
+        "できません。変更内容は .wiremagic 形式で保存します。Balsamiq で開くには元の .bmpr ファイルを残してください。"
       ],
       [
-        "Symbols と Alternate も読み込めますか？",
-        "はい。プロジェクトと一緒に読み込まれます。結果はレポートで確認できます。"
+        "元の画面と同じ見た目になりますか？",
+        "フォントやアイコン、間隔が異なる場合があります。未対応の部品、シンボル、別バージョンの読み込み結果をレポートで確認し、重要な画面を見比べてください。"
       ],
       [
-        "Balsamiq のインストールは必要ですか？",
-        "いいえ。macOS・Windows で BMPR を直接読み込みます。WireMagic は Yibi AI LLC の独立した製品で、Balsamiq は権利者の商標です。"
+        "Balsamiq が必要ですか？",
+        "不要です。WireMagic は Yibi AI LLC の独立した製品です。Balsamiq は各権利者の商標です。"
       ]
     ],
     "bmprClose": "WireMagic をダウンロードして、自分のプロジェクトをキャンバスで開きましょう。",
     "beliefLead": "作る前に、考える。",
-    "proofDate": "2026 年 9 月 20 日",
-    "fullImage": "画像全体を表示：{page}"
+    "proofDate": "2026年12月19日",
+    "fullImage": "画像全体を表示：{page}",
+    "afterLabel": "編集後に再表示",
+    "sampleDownload": "サンプル .bmpr",
+    "compareAction": "変更を比較"
   }
 }

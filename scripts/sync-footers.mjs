@@ -14,7 +14,8 @@
 // depth-appropriate relative links.
 
 import { localizedPage } from "./i18n/manifest.mjs";
-import { localizedFooter } from "./i18n/render.mjs";
+import { tagline } from "./site/home-copy.mjs";
+import { escapeHtml, localizedFooter } from "./i18n/render.mjs";
 
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
@@ -29,7 +30,7 @@ export function buildFooter(p) {
       <div class="container footer-grid">
         <div>
           <h2 class="footer-title">WireMagic</h2>
-          <p>Draw it to life.</p>
+          <p>${escapeHtml(tagline("en"))}</p>
         </div>
         <div>
           <h3 class="footer-title">Product</h3>

@@ -13,6 +13,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { homeCopy } from './home-copy.mjs';
+export { homeCopy };
 import { LOCALES, pagePath } from '../i18n/manifest.mjs';
 import { alternateLinks, copy as siteCopy, localizedFooter, localizedHeader } from '../i18n/render.mjs';
 import { buildFooter } from '../sync-footers.mjs';
@@ -21,21 +23,12 @@ import { readPieces } from './gallery.mjs';
 import { ROOT, escapeHtml as e } from './page.mjs';
 
 const SITE = 'https://wiremagic.ai';
-const VERSIONS = { styles: '20261120a', brand: '20261219b', home: '20261219a', analytics: '20261120a', site: '20261013m', language: '20261013b' };
+const VERSIONS = { styles: '20261120a', brand: '20261219b', home: '20261219d', analytics: '20261120a', site: '20261013m', language: '20261013b' };
 /** The piece whose replay plays where the page says an agent draws for you. */
 const REPLAY_PIECE = 'redis';
 
 // The two Chinese paintings carry a vertical inscription next to the seal.
 const INSCRIPTIONS = {'zh-CN': ['逸笔草草', '不求形似'], 'zh-TW': ['逸筆草草', '不求形似']};
-
-const loadedCopy = new Map();
-/** The home page copy of one language. */
-export function homeCopy(code) {
-  if (!loadedCopy.has(code)) {
-    loadedCopy.set(code, JSON.parse(readFileSync(new URL(`./home-copy/${code}.json`, import.meta.url), 'utf8')));
-  }
-  return loadedCopy.get(code);
-}
 
 /** Languages without an italic and without glyphs in the serif: their headings are set in the hand font. */
 const HAND_HEADINGS = ['zh-CN', 'zh-TW', 'ja'];
@@ -176,9 +169,9 @@ function structuredData(code, t, url) {
 /** A fixed example. The checkbox changes only the drawing on this page, with no AI request. */
 function expenseFlow(f) {
   return `<div class="hm-flow-demo">
-            <input type="checkbox" id="finance-review" aria-controls="expense-flow" checked />
+            <input type="checkbox" id="finance-review" aria-controls="expense-flow-diagram" checked />
             <label for="finance-review">${e(f.review)}</label>
-            <svg id="expense-flow" viewBox="0 0 540 430" role="group" aria-label="${e(f.label)}">
+            <svg id="expense-flow-diagram" viewBox="0 0 540 430" role="group" aria-label="${e(f.label)}">
               <defs>
                 <marker id="flow-tip" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
                   <path d="M1 1 7 4 1 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -208,6 +201,28 @@ function expenseFlow(f) {
               </g>
             </svg>
           </div>`;
+}
+
+/** Silent, captioned clips with a localized text equivalent. Only the gallery replay auto-plays. */
+function walkthrough(root, clip, poster, seconds, copy) {
+  const media = `${root}assets/home/${clip}`;
+  return `<details class="hm-watch" id="${clip}">
+          <summary>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 7.75 16.5 12 10 16.25Z" fill="currentColor" /></svg>
+            <span id="${clip}-label">${e(copy.title)}</span>
+            <time datetime="PT${seconds}S">0:${seconds}</time>
+          </summary>
+          <figure>
+            <video controls playsinline loading="lazy" preload="none" width="1920" height="1080" poster="${media}.${poster}" aria-labelledby="${clip}-label" aria-describedby="${clip}-text">
+              <source src="${media}.mp4" type="video/mp4" />
+              <a href="${media}.mp4">${e(copy.title)}</a>
+            </video>
+            <figcaption id="${clip}-text">
+              <small>${e(copy.note)}</small>
+              <p>${e(copy.transcript)}</p>
+            </figcaption>
+          </figure>
+        </details>`;
 }
 
 /** The home page of one language, complete. */
@@ -321,8 +336,12 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
             <h2 id="flow-heading">${emphasised(t.flow.heading)}</h2>
             <p class="hm-sub">${e(t.flow.body)}</p>
             ${download}
+            <a class="hm-project" download href="${root}assets/home/expense-flow.wiremagic">${e(t.flow.project)} <span aria-hidden="true">↓</span></a>
           </div>
           ${expenseFlow(t.flow)}
+        </div>
+        <div class="hm-wrap">
+          ${walkthrough(root, 'expense-flow', 'png', 19, t.flow.replay)}
         </div>
       </section>
 
@@ -372,6 +391,7 @@ export function renderHome(code, pieces = readPieces(ROOT)) {
               </div>
             </article>
           </div>
+          ${walkthrough(root, 'edit-with-codex', 'jpg', 39, t.both.you.replay)}
         </div>
       </section>
 

@@ -24,7 +24,6 @@
     "product": "產品",
     "resources": "資源",
     "company": "公司",
-    "footer": "落筆成真。",
     "rights": "保留所有權利。",
     "plans": "方案與價格",
     "data": "AI 如何使用你的資料（英文）",
@@ -69,33 +68,33 @@
     "bridgeLink": "Agent Bridge 使用指南（英文）"
   },
   "bmpr": {
-    "title": "開啟與轉換 BMPR 檔案 — WireMagic 逸筆",
-    "description": "把 Balsamiq 的 BMPR 專案帶進逸筆，在 Mac 和 Windows 上繼續繪製。查看實際移轉範例，下載原始檔案親自試試。",
-    "heading": "免費開啟 BMPR 檔案",
-    "intro": "在 Mac 或 Windows 上開啟舊專案，檢查匯入結果，繼續修改畫面。另存為逸筆檔案，保留原稿。",
+    "title": "免費開啟與編輯 BMPR 檔案 | WireMagic 逸筆",
+    "description": "在 Mac 或 Windows 上免費開啟 Balsamiq 的 BMPR 檔案。比較三頁原稿、直接匯入與編輯後的畫面，下載範例親自試用。",
+    "heading": "{免費}開啟與編輯 BMPR 檔案",
+    "intro": "在 Mac 或 Windows 上將專案另存為本機逸筆檔案，保留原稿。",
     "steps": [
       [
-        "開啟 BMPR 檔案",
-        "把既有的 Balsamiq 專案帶進逸筆。"
+        "開啟檔案",
+        "選擇「檔案」→「開啟」，選取 .bmpr 檔案。"
       ],
       [
-        "檢查轉換結果",
-        "在畫布上查看頁面，匯入報告幫你了解轉換結果。"
+        "確認匯入結果",
+        "查看匯入報告，對照原稿檢查重要頁面。"
       ],
       [
-        "接著完善想法",
-        "它已經是可編輯的專案了。另存為 .wiremagic 檔案，繼續修改控制元件、新增頁面。"
+        "另存副本",
+        "編輯控制項，另存為 .wiremagic 檔案。"
       ]
     ],
-    "exampleTitle": "可以親自檢查的轉換範例",
-    "example": "這份帳號設定範例包含個人資料、團隊成員和通知設定三頁。你可以下載原始 BMPR 和轉換後的專案，親自比較。",
-    "original": "下載原始 BMPR",
-    "converted": "下載轉換後的 WireMagic 專案",
+    "exampleTitle": "三頁原稿，逐頁比較。",
+    "example": "看看團隊成員、個人資料和通知設定三頁在匯入前、匯入後和修改後的變化。",
+    "original": "原始 BMPR",
+    "converted": "直接匯入的專案",
     "image": "三頁 BMPR 範例中的團隊成員頁，已匯入 WireMagic。",
     "limitsTitle": "帶上你的專案，試試看",
     "limits": "下載逸筆，開啟自己的 BMPR 檔案。操作步驟與相容性說明請見匯入指南。",
-    "guide": "查看匯入指南（英文）",
-    "proof": "測試範例 · 2026 年 9 月 20 日 · macOS · Balsamiq 4.8.6 → WireMagic 1.0.2。"
+    "guide": "查看匯入指南",
+    "proof": "2026 年 12 月 19 日 · macOS · Balsamiq 4.8.6 → WireMagic 1.3.0"
   },
   "about": {
     "title": "關於 WireMagic 逸筆 — Yibi AI LLC",
@@ -242,7 +241,7 @@
     ],
     "getTitle": "開始用逸筆",
     "getIntro": "下載適用於 macOS 和 Windows 的逸筆。",
-    "bmprKicker": "不用安裝 Balsamiq，也不用註冊帳號。",
+    "bmprKicker": "不必安裝 Balsamiq，也不用註冊帳號。",
     "bmprEndOfSale": "Balsamiq 桌面版將於 2026 年 12 月 31 日停止銷售。",
     "bmprEndOfSaleLink": "有哪些變化，你有哪些選擇",
     "onPage": "本頁導覽",
@@ -253,11 +252,11 @@
       "查看匯入報告"
     ],
     "bmprHowTitle": "三步，把 BMPR 變成可編輯的專案。",
-    "exampleLabel": "一個真實檔案，從預覽到繼續修改",
-    "migrationVideo": "BMPR 遷移操作示範",
-    "captureNote": "來自 Balsamiq 4.8.6 和 WireMagic 1.0.2 的實際錄製，按操作步驟呈現。1.0.2 裡轉換需要付費方案，現在已經免費。",
-    "comparisonTitle": "原始檔案與未經修改的匯入結果",
-    "comparisonNote": "兩款應用程式直接匯出的圖片，僅裁去底部空白畫布。點選圖片可查看完整原圖。",
+    "exampleLabel": "帳號設定範例",
+    "migrationVideo": "BMPR 匯入與編輯範例",
+    "captureNote": "28 秒看完匯入、修改與重開 · 逸筆 1.3.0",
+    "comparisonTitle": "比較三個版本",
+    "comparisonNote": "開啟圖片查看完整匯出結果，留意側欄文字和第一頁標題。",
     "compareImages": "查看匯入前後",
     "samplePages": [
       [
@@ -273,16 +272,16 @@
         "七項通知設定，包含開關和說明文字。"
       ]
     ],
-    "originalLabel": "原始內容",
-    "importedLabel": "剛匯入，未修改",
-    "nextEditTitle": "匯入之後，接著改。",
-    "nextEdit": "我們在另一份副本中修改了團隊頁標題和說明，儲存後重新開啟。三個頁面和兩處修改都保留了下來。",
-    "filesTitle": "用同一份檔案，自己試試",
-    "editedFile": "修改並重新開啟的專案",
+    "originalLabel": "原稿",
+    "importedLabel": "直接匯入",
+    "nextEditTitle": "匯入後改了什麼？",
+    "nextEdit": "逸筆 1.3.0 匯入時會截斷部分側欄文字。我們手動加寬每頁的 5 個側欄標籤，並修改第一頁的標題和說明。儲存後重新開啟，三頁都保留了這些修改。",
+    "filesTitle": "下載專案檔案",
+    "editedFile": "修改後的專案",
     "fileNotes": [
-      "可直接用逸筆開啟。",
-      "上方對照中的未經修改版本。",
-      "包含兩處文字修改的獨立副本。"
+      "用逸筆開啟這份三頁範例。",
+      "保留匯入原貌，可見側欄文字截斷。",
+      "重新開啟後，查看加寬的標籤和兩處文字修改。"
     ],
     "testNotes": "測試說明與相容性",
     "reportTitle": "匯入了什麼，一目了然。",
@@ -290,32 +289,35 @@
     "safetyLabel": "檔案與隱私",
     "safetyTitle": "原始檔案，完整保留。",
     "safety": [
-      "在你的電腦上本機處理，不上傳檔案。",
-      "原始 BMPR 保持不變，在獨立的 .wiremagic 專案裡繼續工作。",
-      "無需安裝 Balsamiq，也不需要 Balsamiq 帳號。"
+      "在本機完成匯入。",
+      "另存為 .wiremagic 檔案，原始 .bmpr 檔案保持不變。",
+      "匯入不需要帳號，也不必安裝 Balsamiq。"
     ],
     "bmprFaqTitle": "關於開啟 BMPR 檔案。",
     "bmprFaq": [
       [
-        "會修改我的原始檔案嗎？",
-        "不會。轉換會產生獨立的 .wiremagic 專案，原始檔案保持不變。"
+        "匯入後可以免費編輯和儲存嗎？",
+        "可以。匯入、編輯和另存逸筆檔案均免費。免費版匯出的作品角落會有小巧的逸筆標記。"
       ],
       [
-        "怎麼開始？",
-        "下載逸筆，開啟 BMPR 檔案。操作步驟和相容性說明可查看匯入指南。"
+        "可以存回 BMPR 格式嗎？",
+        "不行。請另存為 .wiremagic 檔案。如需用 Balsamiq 開啟原稿，請保留 .bmpr 檔案。"
       ],
       [
-        "Symbols 和 Alternate 版本會一起匯入嗎？",
-        "會。它們隨專案一起匯入，具體結果可在匯入報告中查看。"
+        "所有細節都會保留嗎？",
+        "字型、圖示和間距可能有差異。請查看匯入報告中的未支援控制項、符號和替代版本，再對照原稿檢查重要頁面。"
       ],
       [
-        "需要安裝 Balsamiq 嗎？",
-        "不需要。逸筆可在 macOS 和 Windows 上直接讀取 BMPR。WireMagic 是 Yibi AI LLC 的獨立產品，Balsamiq 商標歸其所有者所有。"
+        "必須安裝 Balsamiq 嗎？",
+        "不用。逸筆是 Yibi AI LLC 的獨立產品。Balsamiq 商標歸其權利人所有。"
       ]
     ],
     "bmprClose": "下載逸筆，在畫布上開啟你自己的專案。",
     "beliefLead": "動手開發前，先把想法想清楚。",
-    "proofDate": "2026 年 9 月 20 日",
-    "fullImage": "查看完整圖片：{page}"
+    "proofDate": "2026 年 12 月 19 日",
+    "fullImage": "查看完整圖片：{page}",
+    "afterLabel": "修改後重開",
+    "sampleDownload": "下載範例 .bmpr",
+    "compareAction": "比較前後差異"
   }
 }

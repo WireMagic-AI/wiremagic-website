@@ -119,9 +119,9 @@
     "limits1": "You can open and convert any number of BMPR files for free.",
     "limits2": "Content, structure and layout are carried over where supported. Fonts, icons, line weights and complex layouts may look different. Check the import report and compare important pages.",
     "sampleTitle": "About the migration example",
-    "sample": "The {bmprExample} is a three-page account-settings test project, not a customer case study. It was checked on macOS with Balsamiq 4.8.6 and WireMagic 1.0.2 on September 20, 2026.",
-    "sampleLimit": "Some imported sidebar labels are clipped. Font availability and unsupported controls can also affect your files.",
-    "sampleEdit": "In a separate copy, we ungrouped the outer page group, changed “Team members” to “Team directory”, and set the description to “Manage the people in your workspace.” We saved it, opened another project, then reopened the saved copy. All three pages and both edits remained. {sampleNotes}."
+    "sample": "The test project contains three account settings pages with sample data. On December 19, 2026, we checked the Balsamiq 4.8.6 original on macOS with WireMagic 1.3.0. {bmprExample}.",
+    "sampleLimit": "Some sidebar labels are clipped on import in 1.3.0. Fonts, icons and spacing can differ even when the report lists no unknown controls.",
+    "sampleEdit": "In a separate copy, we ungrouped the page and navigation groups and widened each of the five sidebar labels by 12 px on every page. The top edge of the sidebar shifted slightly. On the first page we changed “Team members” to “Team directory” and the description to “Manage the people in your workspace.” All three pages kept these changes after reopening. {sampleNotes}."
   },
   "plans-and-view-only": {
     "title": "Plans, offline use and view-only mode",

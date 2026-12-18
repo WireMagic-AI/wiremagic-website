@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { LOCALES, ROUTES, TRANSLATED_ROUTES, PRIMARY_NAV, pagePath } from './manifest.mjs';
 import { pricingCopy, renderPricing } from './pricing.mjs';
+import { tagline } from '../site/home-copy.mjs';
 import { renderMarketing, socialLinks } from './marketing.mjs';
 
 export const copy = Object.fromEntries(LOCALES.map(({ code }) => [code,
@@ -62,7 +63,7 @@ export function localizedFooter(code) {
   const list = items => `<ul class="footer-links">${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
   return `<footer class="site-footer">
       <div class="container footer-grid">
-        <div><h2 class="footer-title">WireMagic</h2><p>${e(c.footer)}</p></div>
+        <div><h2 class="footer-title">WireMagic</h2><p>${e(tagline(code))}</p></div>
         <div><h3 class="footer-title">${e(c.product)}</h3>${list([link(pagePath(code, 'download'), c.download), link(pagePath(code, 'pricing'), c.pricing), link(pagePath(code, 'help'), c.help), en('changelog', c.changelog), link(`/account/?lang=${code}`, c.account)])}</div>
         <div><h3 class="footer-title">${e(c.resources)}</h3>${list([en('gallery', c.gallery), link(pagePath(code, 'ai-wireframe-tool'), c.ai), en('balsamiq-desktop-replacement', c.alternative), link(pagePath(code, 'bmpr-import'), c.bmpr)])}</div>
         <div><h3 class="footer-title">${e(c.company)}</h3>${list([link(pagePath(code, 'about'), c.about), en('contact', c.contact), en('privacy', c.privacy), en('terms', c.terms), en('refund', c.refund)])}</div>
@@ -71,7 +72,7 @@ export function localizedFooter(code) {
     </footer>`;
 }
 
-function downloadCta(code, className = 'button button-primary') {
+export function downloadCta(code, className = 'button button-primary') {
   const c = copy[code].common;
   const href = pagePath(code, 'download');
   return link(href, c.free, ` class="${className}" data-purchase-cta data-purchase-href="${href}" data-purchase-label="${e(c.free)}" data-early-access-href="${href}" data-early-access-label="${e(c.free)}"`);
@@ -176,7 +177,7 @@ export function renderPage(code, route, downloads) {
     <link rel="stylesheet" href="/assets/brand-refresh.css?v=20261124a" />
     ${route === 'download' ? '<link rel="stylesheet" href="/assets/download.css?v=20260920a" />' : ''}
     ${route === 'ai-wireframe-tool' ? '<link rel="stylesheet" href="/assets/ai-wireframe.css?v=20260920a" />' : ''}
-    ${route === 'bmpr-import' ? '<link rel="stylesheet" href="/assets/bmpr-migration.css?v=20260920" />' : ''}
+    ${route === 'bmpr-import' ? '<link rel="stylesheet" href="/assets/bmpr-migration.css?v=20261219" />' : ''}
     ${route === 'pricing' ? '<link rel="stylesheet" href="/assets/pricing.css?v=20261013l" />' : ''}
     <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
   </head>
@@ -192,7 +193,7 @@ export function renderPage(code, route, downloads) {
     <script src="/assets/analytics.js?v=20261120a"></script>
     <script src="/assets/purchase-pricing.js"></script>
     ${route === 'pricing' ? `<script id="pricing-locale" type="application/json">${JSON.stringify({ locale: code, messages: pricingCopy[code].runtime }).replace(/</g, '\\u003c')}</script><script src="/assets/pricing-locale.js?v=20261013b"></script>` : ''}
-    <script src="/assets/site.js?v=20261013m"></script>
+    <script src="/assets/site.js?v=${route === 'bmpr-import' ? '20261219d' : '20261013m'}"></script>
   </body>
 </html>
 `.replace(/[ \t]+$/gm, '');

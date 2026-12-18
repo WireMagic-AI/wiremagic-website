@@ -62,6 +62,14 @@
     });
   }
 
+  each("details.hm-watch", function (details) {
+    var video = details.querySelector("video");
+    if (!video) return;
+    details.addEventListener("toggle", function () {
+      if (!details.open) video.pause();
+    });
+  });
+
   // The replay shows the finished drawing until most of it is on screen, then plays from the first
   // stroke. A visitor who prefers no motion keeps the finished drawing, with controls.
   var replay = document.querySelector("[data-home-replay]");

@@ -49,9 +49,9 @@ test('the hero links to a local example with an accessible review switch and a d
     const example = body.slice(body.indexOf('id="flowcharts"'), body.indexOf('id="wireframes"'));
     const { flow } = homeCopy(code);
     assert.ok(body.includes(`href="#flowcharts">${escapeHtml(flow.example)}`), code);
-    assert.match(example, /<input type="checkbox" id="finance-review" aria-controls="expense-flow" checked/, code);
+    assert.match(example, /<input type="checkbox" id="finance-review" aria-controls="expense-flow-diagram" checked/, code);
     assert.ok(example.includes(`<label for="finance-review">${escapeHtml(flow.review)}</label>`), code);
-    assert.match(example, /<svg id="expense-flow"/, code);
+    assert.match(example, /<svg id="expense-flow-diagram"/, code);
     assert.ok(example.includes(`href="${code === 'en' ? '.' : '/' + code}/download/"`), code);
     for (const name of ['submit', 'manager', 'threshold', 'finance', 'pay', 'yes', 'no']) {
       assert.ok(flow[name] && example.includes(`>${escapeHtml(flow[name])}</text>`), `${code} ${name}`);
@@ -102,11 +102,44 @@ test('English links are relative and the other languages stay inside their own t
 });
 
 test('the replay and its poster are files the site publishes', () => {
-  const html = renderHome('en');
+  const html = renderHome('en').match(/<video[^>]*data-home-replay[^>]*>[\s\S]*?<\/video>/)[0];
   const poster = html.match(/<video[^>]+poster="\.\/([^"]+)"/)[1];
   const source = html.match(/<source src="\.\/([^"]+)" type="video\/mp4"/)[1];
   assert.ok(existsSync(resolve(ROOT, poster)), poster);
   assert.ok(existsSync(resolve(ROOT, source)), source);
+});
+
+test('both captioned examples start closed and never join the gallery autoplay handler', () => {
+  for (const { code } of LOCALES) {
+    const body = main(renderHome(code));
+    const t = homeCopy(code);
+    const prefix = code === 'en' ? './assets/home/' : '/assets/home/';
+    const project = 'expense-flow.wiremagic';
+    assert.ok(existsSync(resolve(ROOT, 'assets/home', project)));
+    assert.ok(body.includes(`download href="${prefix}${project}">${escapeHtml(t.flow.project)}`), code);
+    assert.equal((body.match(/data-home-replay/g) ?? []).length, 1, code);
+    const ids = [...body.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(new Set(ids).size, ids.length, `${code}: each control and clip has its own target`);
+    const examples = [...body.matchAll(/<details class="hm-watch" id="([^"]+)">([\s\S]*?)<\/details>/g)];
+    assert.deepEqual(examples.map((entry) => entry[1]), ['expense-flow', 'edit-with-codex'], code);
+    for (const [, id, markup] of examples) {
+      const expense = id === 'expense-flow';
+      const copy = expense ? t.flow.replay : t.both.you.replay;
+      const poster = id + (expense ? '.png' : '.jpg');
+      const video = markup.match(/<video [^>]*>/)[0];
+      assert.match(video, / controls /);
+      assert.match(video, / preload="none"/);
+      assert.doesNotMatch(video, /autoplay|data-home-replay|loop/);
+      assert.ok(video.includes(`poster="${prefix}${poster}"`), code);
+      assert.ok(markup.includes(`<source src="${prefix}${id}.mp4" type="video/mp4"`), code);
+      for (const name of [poster, id + '.mp4']) assert.ok(existsSync(resolve(ROOT, 'assets/home', name)), name);
+      for (const text of [copy.note, copy.title, copy.transcript]) {
+        assert.ok(text && markup.includes(escapeHtml(text)), code);
+      }
+      assert.match(copy.note, expense ? /1\.3\.0/ : /1\.1\.0.*Codex/);
+      assert.match(copy.transcript, expense ? /750.*500.*PNG/ : /Codex.*Apple Pay/);
+    }
+  }
 });
 
 test('both painted screens carry their canvases and the text stays ordinary markup', () => {

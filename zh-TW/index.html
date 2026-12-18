@@ -47,7 +47,7 @@
     <link rel="preload" href="/assets/fonts/LXGWWenKaiLite-subset.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/styles.css?v=20261120a" />
     <link rel="stylesheet" href="/assets/brand-refresh.css?v=20261219b" />
-    <link rel="stylesheet" href="/assets/home.css?v=20261219a" />
+    <link rel="stylesheet" href="/assets/home.css?v=20261219d" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://wiremagic.ai/zh-TW/#page","url":"https://wiremagic.ai/zh-TW/","name":"WireMagic 逸筆 · 適用於 Mac 和 Windows 的 AI 流程圖與線框圖工具","description":"在 Mac 和 Windows 上用逸筆 AI 畫流程圖和線框圖。拖曳步驟、修改介面，匯出 PDF，或讓程式設計助手讀取你的草圖。","inLanguage":"zh-TW","isPartOf":{"@id":"https://wiremagic.ai/#website"},"about":{"@id":"https://wiremagic.ai/#software"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://wiremagic.ai/zh-TW/"}]}]}</script>
   </head>
   <body class="home2-page localized-page">
@@ -122,11 +122,12 @@
             <h2 id="flow-heading">規則變了，<em>加一條分支。</em></h2>
             <p class="hm-sub">把流程說給逸筆 AI 聽。畫好後，拖曳步驟，箭頭跟著走。改完就能匯出 PNG 或 PDF。</p>
             <a class="hm-btn hm-primary" href="/zh-TW/download/" data-purchase-cta data-purchase-href="/zh-TW/download/" data-purchase-label="免費下載" data-early-access-href="/zh-TW/download/" data-early-access-label="免費下載"><svg class="hm-os" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v8.2l2.6-2.6 1 1L8 11.2 4.4 7.6l1-1L8 9.2zM2.5 12.5h11V14h-11z" /></svg><span data-purchase-cta-label>免費下載</span></a>
+            <a class="hm-project" download href="/assets/home/expense-flow.wiremagic">下載可編輯的流程圖 <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hm-flow-demo">
-            <input type="checkbox" id="finance-review" aria-controls="expense-flow" checked />
+            <input type="checkbox" id="finance-review" aria-controls="expense-flow-diagram" checked />
             <label for="finance-review">超過 500 美元須由財務複核</label>
-            <svg id="expense-flow" viewBox="0 0 540 430" role="group" aria-label="報銷範例">
+            <svg id="expense-flow-diagram" viewBox="0 0 540 430" role="group" aria-label="報銷範例">
               <defs>
                 <marker id="flow-tip" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
                   <path d="M1 1 7 4 1 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -156,6 +157,25 @@
               </g>
             </svg>
           </div>
+        </div>
+        <div class="hm-wrap">
+          <details class="hm-watch" id="expense-flow">
+          <summary>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 7.75 16.5 12 10 16.25Z" fill="currentColor" /></svg>
+            <span id="expense-flow-label">看看如何調整報銷門檻</span>
+            <time datetime="PT19S">0:19</time>
+          </summary>
+          <figure>
+            <video controls playsinline loading="lazy" preload="none" width="1920" height="1080" poster="/assets/home/expense-flow.png" aria-labelledby="expense-flow-label" aria-describedby="expense-flow-text">
+              <source src="/assets/home/expense-flow.mp4" type="video/mp4" />
+              <a href="/assets/home/expense-flow.mp4">看看如何調整報銷門檻</a>
+            </video>
+            <figcaption id="expense-flow-text">
+              <small>逸筆 1.3.0 · 本機繪圖回放 · 英文字幕</small>
+              <p>報銷先由主管審核。把財務複核門檻從 750 美元調為 500 美元，再將新流程圖匯出為 PNG。這段範例以原生控制項繪製，未使用 AI。</p>
+            </figcaption>
+          </figure>
+        </details>
         </div>
       </section>
 
@@ -210,6 +230,23 @@
               </div>
             </article>
           </div>
+          <details class="hm-watch" id="edit-with-codex">
+          <summary>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 7.75 16.5 12 10 16.25Z" fill="currentColor" /></svg>
+            <span id="edit-with-codex-label">讓 Codex 讀懂你的修改</span>
+            <time datetime="PT39S">0:39</time>
+          </summary>
+          <figure>
+            <video controls playsinline loading="lazy" preload="none" width="1920" height="1080" poster="/assets/home/edit-with-codex.jpg" aria-labelledby="edit-with-codex-label" aria-describedby="edit-with-codex-text">
+              <source src="/assets/home/edit-with-codex.mp4" type="video/mp4" />
+              <a href="/assets/home/edit-with-codex.mp4">讓 Codex 讀懂你的修改</a>
+            </video>
+            <figcaption id="edit-with-codex-text">
+              <small>逸筆 1.1.0 + Codex · 剪輯回放 · 英文字幕</small>
+              <p>Codex 透過 MCP 畫出書店的結帳頁面。使用者刪除折扣碼欄位並貼上便條，請它在信用卡表單上方加入 Apple Pay。Codex 讀取修改，依照新草圖製作原型。</p>
+            </figcaption>
+          </figure>
+        </details>
         </div>
       </section>
 
@@ -319,7 +356,7 @@
     <script src="/assets/analytics.js?v=20261120a"></script>
     <script src="/assets/purchase-pricing.js"></script>
     <script src="/assets/site.js?v=20261013m"></script>
-    <script src="/assets/home.js?v=20261219a"></script>
-    <script src="/assets/home-scene.js?v=20261219a"></script>
+    <script src="/assets/home.js?v=20261219d"></script>
+    <script src="/assets/home-scene.js?v=20261219d"></script>
   </body>
 </html>

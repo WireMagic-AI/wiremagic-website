@@ -17,7 +17,7 @@ const refs = (html, attr, route) => [...html.matchAll(new RegExp(`\\b${attr}="([
 const sections = {
   '': ['hm-hero', 'hm-lantern', 'hm-sketch', 'hm-sheet', 'hm-both', 'hm-card', 'hm-why', 'hm-steps', 'hm-step', 'hm-gallery', 'hm-shot', 'hm-facts', 'hm-plans', 'hm-plan', 'hm-close'],
   'ai-wireframe-tool': ['ai-intro', 'ai-opening', 'ai-demo', 'feature-grid', 'feature-card', 'feature-icon', 'compare-table', 'faq-grid', 'cta-panel'],
-  'bmpr-import': ['seo-hero', 'migration-jump-links', 'feature-card', 'feature-icon', 'migration-case', 'migration-demo', 'migration-comparison', 'migration-pair', 'migration-result', 'migration-downloads', 'visual-layout', 'faq-grid'],
+  'bmpr-import': ['bmpr-hero', 'migration-jump-links', 'bmpr-steps', 'migration-case', 'migration-demo', 'migration-comparison', 'migration-view', 'migration-result', 'migration-downloads', 'bmpr-faq'],
   'about': ['page-hero', 'page-hero-inner', 'content', 'prose'],
   'download': ['download-intro', 'download-card', 'trust-strip', 'download-start', 'download-info-card'],
   'pricing': ['intro-note', 'pro-row', 'plan-tier', 'compare-table', 'faq-grid', 'cta-panel'],
@@ -32,9 +32,9 @@ test('all localized marketing routes retain English modules, headings, media, li
       for (const tag of ['h1','h2','h3','video','track','time']) assert.equal((html.match(new RegExp(`<${tag}\\b`,'g'))??[]).length,(english.match(new RegExp(`<${tag}\\b`,'g'))??[]).length,`${code}/${route}: ${tag}`);
       if (route === 'about') assert.match(html, /<p><strong>[^<]+<\/strong>/, `${code}: emphasized brand belief`);
       if (route === 'bmpr-import') {
-        assert.match(html, /<time datetime="2026-09-20">[^<]+<\/time>/);
+        assert.match(html, /<time datetime="2026-12-19">[^<]+<\/time>/);
         const images = [...html.matchAll(/<a class="migration-image"[^>]+>/g)];
-        assert.equal(images.length, 7);
+        assert.equal(images.length, 9);
         for (const [tag] of images) assert.match(tag, /aria-label="[^"]+"/);
       }
       for (const attr of ['href','src','poster']) {
@@ -76,5 +76,40 @@ test('localized footer retains English destinations and social links', () => {
     const actual=new Set(refs(html,'href',route));
     for(const target of refs(english,'href','')) assert.ok(actual.has(target),`${code}/${route}: footer missing ${target}`);
     assert.equal(classCount(html,'footer-social'),2);
+  }
+});
+
+test('the current migration demo separates original, untouched and adjusted exports', () => {
+  for (const {code} of LOCALES) {
+    const html = main(read(code, 'bmpr-import'));
+    assert.doesNotMatch(html, /1\.0\.2|[{}]/);
+    assert.match(html, /WireMagic 1\.3\.0/);
+    assert.match(html, /<h1>[^\n]*<em>[^<]+<\/em>[^\n]*<\/h1>/);
+    assert.equal((html.match(/<h1>/g) ?? []).length, 1);
+    assert.match(html, /id="migration-demo-caption">28/);
+    assert.equal((html.match(/class="migration-comparison page-/g) ?? []).length, 3);
+    for (const id of ['how-it-works', 'example', 'example-files', 'import-report', 'faq']) {
+      assert.equal(html.split('id="' + id + '"').length, 2, code + ' ' + id);
+    }
+    for (const name of ['team','profile','notifications']) {
+      for (const state of ['balsamiq','wiremagic','edited']) {
+        const basename = state + '-' + name + '.png';
+        const version = state === 'balsamiq' ? '' : '?v=20261219';
+        assert.ok(html.includes('href="/assets/bmpr-migration/' + basename + version + '"'), basename);
+        assert.ok(html.includes('for="' + name + '-' + state + '"'), basename);
+      }
+      assert.ok(html.includes('id="' + name + '-edited" class="migration-choice" type="radio" name="stage-' + name + '" checked'));
+    }
+    assert.equal((html.match(/ download>/g) ?? []).length, 4, code);
+    assert.equal((html.match(/<video /g) ?? []).length, 1, code);
+    assert.ok(html.includes('href="' + pagePath(code,'download') + '"'), code);
+  }
+});
+
+test('both BMPR entry points use the current edit sequence and stylesheet', () => {
+  for (const html of [read('en','balsamiq-desktop-replacement'), ...LOCALES.map(({code})=>read(code,'bmpr-import'))]) {
+    for (const name of ['bmpr-migration.css','bmpr-migration/migration-demo.mp4','bmpr-migration/migration-demo.en.vtt','bmpr-migration/poster.png']) {
+      assert.ok(html.includes('assets/' + name + '?v=20261219"'), name);
+    }
   }
 });

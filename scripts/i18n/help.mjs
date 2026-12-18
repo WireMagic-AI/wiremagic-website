@@ -87,7 +87,7 @@ export function renderHelp(code, route) {
     accountLink:a('/account/'+(code==='en'?'':`?lang=${code}`),c.accountLink),privacy:english('privacy',c.privacy),refund:english('refund',c.refund),changelog:english('changelog',c.changelog),
     bmpr:article('open-bmpr-files'),aiGuide:article('ai-basics'),plans:article('plans-and-view-only'),purchase:article('purchase-and-account'),
     data:article('ai-and-your-data'),sharing:article('share-preview-links'),bridge:article('agent-bridge'),
-    bmprExample:a(pagePath(code,'bmpr-import')+'#example',c.bmprExample),sampleNotes:a('/assets/bmpr-migration/README.txt',c.sampleNotes+(code==='en'?'':` (${shared.english})`),code==='en'?'':' hreflang="en"'),
+    bmprExample:a(pagePath(code,'bmpr-import')+'#example',c.bmprExample),sampleNotes:a('/assets/bmpr-migration/README.txt?v=20261219',c.sampleNotes+(code==='en'?'':` (${shared.english})`),code==='en'?'':' hreflang="en"'),
     aiOverview:local('ai-wireframe-tool',c.aiOverview),bmprOverview:local('bmpr-import',c.bmprOverview),alternative:english('balsamiq-desktop-replacement',c.alternative),
   };
   const rich=text=>e(text).replace(/\{(\w+)\}/g,(_,key)=>{if(!links[key])throw new Error(`Unknown help link: ${key}`);return links[key];});

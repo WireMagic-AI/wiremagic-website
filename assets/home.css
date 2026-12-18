@@ -170,6 +170,42 @@
 .home2 .hm-flow .hm-two { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); }
 .home2 .hm-flow h2 em { display: block; }
 .home2 .hm-flow .hm-btn { margin-top: 28px; }
+.home2 .hm-project { display: block; width: fit-content; padding: 12px 0; margin-top: 5px; font-size: 15px; color: var(--seal); }
+.home2 .hm-project:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home2 .hm-watch { margin-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 96px; }
+.home2 .hm-watch summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.home2 .hm-watch summary::-webkit-details-marker { display: none; }
+.home2 .hm-watch summary:hover, .home2 .hm-watch summary svg { color: var(--seal); }
+.home2 .hm-watch summary svg { flex: none; }
+.home2 .hm-watch time { margin-inline-start: auto; font: 14px var(--mono); color: var(--ink-2); }
+.home2 .hm-watch summary::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  margin: 0 4px 3px 2px;
+  rotate: 45deg;
+}
+.home2 .hm-watch[open] summary::after { rotate: 225deg; margin-block: 3px 0; }
+.home2 .hm-watch summary:focus-visible, .home2 .hm-project:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+.home2 .hm-watch figure { margin: 8px 0 0; display: grid; gap: 32px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: center; }
+.home2 .hm-watch video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: white; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
+.home2 .hm-watch small { font-size: 13px; color: var(--ink-3); }
+.home2 .hm-watch figcaption { font-size: 16px; color: var(--ink-2); }
+.home2 .hm-watch p { margin: 10px 0 0; }
 .home2 .hm-flow-demo {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -337,6 +373,7 @@
   .home2 .hm-lantern { display: none; }
 }
 @media (max-width: 960px) {
+  .home2 .hm-watch figure { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .home2 .hm-two, .home2 .hm-flow .hm-two, .home2 .hm-cards { grid-template-columns: 1fr; gap: 40px; }
   .home2 .hm-why { grid-template-columns: 1fr 1fr; }
   .home2 .hm-why > div:nth-child(3) { padding-left: 0; border-left: 0; }

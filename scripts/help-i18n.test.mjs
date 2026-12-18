@@ -46,7 +46,7 @@ test('existing BMPR evidence anchors remain accessible in every language',()=>{
   for(const {code} of LOCALES){
     const html=read(code,'help/open-bmpr-files');
     for(const anchor of ['import-report','sample-notes'])assert.ok(html.includes(`id="${anchor}"`));
-    assert.ok(html.includes('/assets/bmpr-migration/README.txt"'));
+    assert.ok(html.includes('/assets/bmpr-migration/README.txt?v=20261219"'));
   }
 });
 

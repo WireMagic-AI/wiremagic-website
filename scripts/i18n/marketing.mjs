@@ -13,7 +13,7 @@ const block = (body, cls = '', id = '') => `<section class="section ${cls}"${id 
 export const socialLinks = c => `<div class="footer-social-group"><a class="footer-social" href="https://www.youtube.com/@WireMagicAI" rel="noopener" aria-label="${e(c.youtube)}">${icons.social[0]}</a><a class="footer-social footer-social--x" href="https://x.com/WireMagic_AI" rel="noopener" aria-label="${e(c.x)}">${icons.social[1]}</a></div>`;
 
 export function renderMarketing(code, route, data, download) {
-  const {common:c,home:h,ai:ai,bmpr:b,about:about} = data;
+  const {common:c,home:h,ai:ai,about:about} = data;
   const m=data.marketing;
   const local=(route,text,attrs='')=>a(pagePath(code,route),text,attrs);
   const en=(route,text)=>{
@@ -31,18 +31,123 @@ export function renderMarketing(code, route, data, download) {
     ${block(`<div class="pricing-faq">${heading(m.faqLabel,m.aiFaqTitle)}${faq(m.aiFaq,'help/ai-basics')}</div>`,'section-alt')}
     <section class="section cta-panel"><div class="container cta-inner"><div><p class="section-label">${e(m.next)}</p><h2>${e(h.closeTitle)}</h2>${p(h.closeIntro)}</div>${download(code)}</div></section>`;
   if(route==='about') return `<section class="page-hero"><div class="page-hero-inner"><p class="section-label">${e(c.about)}</p><h1>${e(about.heading)}</h1>${p(about.intro)}${actions('')}</div></section><section class="section"><div class="content prose">${m.aboutSections.map(([title,...paras],i)=>`<section><h2>${e(title)}</h2>${paras.map((text,j)=>i===1&&j===0?`<p><strong>${e(m.beliefLead)}</strong> ${e(text)}</p>`:p(text)).join('')}</section>`).join('')}<section><h2>${e(m.getTitle)}</h2><p>${e(m.getIntro)} ${local('download',c.download)}</p><p>${e(c.support)} ${a('mailto:support@wiremagic.ai','support@wiremagic.ai')}</p></section></div></section>`;
-  const migrationAsset = name=>`/assets/bmpr-migration/${name}`;
-  const migrationImage=(name,alt)=>`<a class="migration-image" href="${migrationAsset(name)}" aria-label="${e(m.fullImage.replace('{page}',alt))}"><img src="${migrationAsset(name)}" width="${name.startsWith('balsamiq')?'4000':'4080'}" height="${name.startsWith('balsamiq')?'4000':'4080'}" loading="lazy" alt="${e(alt)}" /></a>`;
-  if(route==='bmpr-import') return `<section class="hero seo-hero"><div class="hero-media" aria-hidden="true"><img src="/assets/product-screenshot.png" alt="" /></div><div class="hero-inner"><div class="hero-copy-wrap"><p class="eyebrow">${e(c.bmpr)}</p><h1>${e(b.heading)}</h1><p class="hero-kicker">${e(m.bmprKicker)}</p><p class="hero-copy">${e(b.intro)}</p>${actions(a('#example',h.evidence,' class="button button-secondary"'))}<p class="hero-notice">${e(m.bmprEndOfSale)}${m.bmprEndOfSale.endsWith('。')?'':' '}${en('balsamiq-desktop-end-of-sale',m.bmprEndOfSaleLink)}</p></div></div></section>
-    <nav class="section section-tight section-white" aria-label="${e(m.onPage)}"><div class="container migration-jump-links">${['how-it-works','example','example-files','import-report'].map((id,i)=>a('#'+id,m.jump[i])).join('')}</div></nav>
-    ${block(heading(m.how,m.bmprHowTitle)+features(b.steps,'bmpr'),'','how-it-works')}
-    <section class="section section-white migration-case" id="example" aria-labelledby="example-title"><div class="container"><div class="section-heading"><p class="section-label">${e(m.exampleLabel)}</p><h2 class="section-title" id="example-title">${e(b.exampleTitle)}</h2><p class="section-copy">${e(b.example)}</p></div>
-    <figure class="migration-demo"><video width="1920" height="1080" controls playsinline preload="none" poster="${migrationAsset('poster.png')}" aria-label="${e(m.migrationVideo)}" aria-describedby="migration-demo-caption"><source src="${migrationAsset('migration-demo.mp4')}" type="video/mp4" /><track kind="subtitles" src="${migrationAsset('migration-demo.en.vtt')}" srclang="en" label="English" default /><p>${a(migrationAsset('migration-demo.mp4'),m.migrationVideo)}</p></video><figcaption id="migration-demo-caption">${e(m.captureNote)} ${a(migrationAsset('transcript.txt'),c.transcript,' hreflang="en"')}</figcaption></figure>
-    <div class="migration-comparisons" aria-label="${e(m.comparisonTitle)}"><h3>${e(m.comparisonTitle)}</h3><p class="migration-note">${e(m.comparisonNote)}</p>${['team','profile','notifications'].map((name,i)=>`<details class="migration-comparison"${i===0?' open':''}><summary>${e(m.samplePages[i][0])}<span>${e(m.compareImages)}</span></summary><p class="migration-page-note">${e(m.samplePages[i][1])}</p><div class="migration-pair"><figure><figcaption>Balsamiq 4.8.6 · ${e(m.originalLabel)}</figcaption>${migrationImage('balsamiq-'+name+'.png',m.samplePages[i][0]+' · '+m.originalLabel)}</figure><figure><figcaption>WireMagic 1.0.2 · ${e(m.importedLabel)}</figcaption>${migrationImage('wiremagic-'+name+'.png',m.samplePages[i][0]+' · '+m.importedLabel)}</figure></div></details>`).join('')}</div>
-    <div class="migration-result"><h3>${e(m.nextEditTitle)}</h3>${p(m.nextEdit)}</div><div class="migration-downloads" id="example-files"><h3>${e(m.filesTitle)}</h3><ul>${[['account-settings-migration.bmpr',b.original],['account-settings-imported.wiremagic',b.converted],['account-settings-edited.wiremagic',m.editedFile]].map(([file,title],i)=>`<li>${a(migrationAsset(file),title,' download')}<span>${e(m.fileNotes[i])}</span></li>`).join('')}</ul></div><p class="migration-note migration-limits">${e(b.proof).replace(e(m.proofDate),`<time datetime="2026-09-20">${e(m.proofDate)}</time>`)} ${en('help/open-bmpr-files/#sample-notes',m.testNotes)}</p></div></section>
-    ${block(heading(m.jump[3],m.reportTitle,m.reportIntro)+en('help/open-bmpr-files/#import-report',m.guideLink),'section-alt','import-report')}
-    <section class="section section-white"><div class="container visual-layout"><div class="section-heading"><p class="section-label">${e(m.safetyLabel)}</p><h2 class="section-title">${e(m.safetyTitle)}</h2><ul class="check-list">${m.safety.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><figure class="product-frame">${migrationImage('wiremagic-team.png',b.image)}<figcaption>${e(b.image)}</figcaption></figure></div></section>
-    ${block(`<div class="pricing-faq">${heading(m.faqLabel,m.bmprFaqTitle)}${faq(m.bmprFaq,'help/open-bmpr-files')}</div>`,'section-alt')}
-    ${block(heading(m.next,b.limitsTitle,m.bmprClose)+actions(),'section-white')}`;
+  if(route==='bmpr-import') return renderBmpr(code, data, download);
   throw new Error(`Unsupported marketing route: ${route}`);
+}
+
+/** Shared across all locales, including the English page used for search. */
+export function renderBmpr(code, data, download) {
+  const { common: c, bmpr: b, marketing: m } = data;
+  const asset = name => {
+    const version = name.endsWith('.bmpr') || name.startsWith('balsamiq-') ? '' : '?v=20261219';
+    return `/assets/bmpr-migration/${name}${version}`;
+  };
+  const help = pagePath(code, 'help/open-bmpr-files');
+  const downloadIcon = '<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>';
+  const files = [
+    ['account-settings-migration.bmpr', b.original],
+    ['account-settings-imported.wiremagic', b.converted],
+    ['account-settings-edited.wiremagic', m.editedFile],
+  ];
+  const pages = ['team', 'profile', 'notifications'];
+  const states = [
+    ['balsamiq', m.originalLabel, 'Balsamiq 4.8.6', 4000, 4000],
+    ['wiremagic', m.importedLabel, 'WireMagic 1.3.0', 2040, 2108],
+    ['edited', m.afterLabel, 'WireMagic 1.3.0', 2040, 2108],
+  ];
+  const compare = (page, index) => {
+    const [name, description] = m.samplePages[index];
+    return `<section class="migration-comparison page-${page}" aria-label="${e(name)}">
+        <fieldset>
+          <legend>${e(name)}</legend>
+          ${states.map(([state, label], i) => `<input id="${page}-${state}" class="migration-choice" type="radio" name="stage-${page}"${i === 2 ? ' checked' : ''} /><label for="${page}-${state}">${e(label)}</label>`).join('')}
+          <div class="migration-view">
+            ${states.map(([state, label, version, width, height]) => {
+              const src = asset(`${state}-${page}.png`);
+              const alt = `${name} · ${label} · ${version}`;
+              return `<figure class="migration-${state}">
+                <a class="migration-image" href="${src}" aria-label="${e(m.fullImage.replace('{page}', alt))}">
+                  <img src="${src}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${e(alt)}" />
+                </a>
+                <figcaption>${e(version)} · ${e(label)} <a href="${src}">${e(m.fullImage.replace('{page}',name))} ↗</a></figcaption>
+              </figure>`;
+            }).join('\n')}
+          </div>
+        </fieldset>
+        <p class="migration-page-note">${e(description)}</p>
+      </section>`;
+  };
+  const sample = a(asset(files[0][0]), m.sampleDownload, ' class="button button-secondary" download');
+  const title = e(b.heading)
+    .replace(/BMPR (files|文件|檔案)/, '<span>BMPR $1</span>')
+    .replace(/\{([^{}]+)\}/, '<em>$1</em>');
+  return `<div class="bmpr-story">
+    <section class="bmpr-open">
+      <div class="container bmpr-hero">
+        <div>
+          <span class="bmpr-platform">macOS &nbsp; / &nbsp; Windows</span>
+          <h1>${title}</h1>
+          <p class="bmpr-kicker">${e(m.bmprKicker)}</p>
+          <p class="bmpr-intro">${e(b.intro)}</p>
+          <div class="hero-actions">${download(code)}${sample}</div>
+        </div>
+        <figure class="migration-demo">
+          <div class="bmpr-film">
+          <video width="1920" height="1080" controls playsinline preload="none" poster="${asset('poster.png')}" aria-label="${e(m.migrationVideo)}" aria-describedby="migration-demo-caption">
+            <source src="${asset('migration-demo.mp4')}" type="video/mp4" />
+            <track kind="subtitles" src="${asset('migration-demo.en.vtt')}" srclang="en" label="English" />
+            <p>${a(asset('migration-demo.mp4'),m.migrationVideo)}</p>
+          </video>
+          <button type="button" class="bmpr-play" data-bmpr-play aria-label="${e(m.migrationVideo)} · 28 s" hidden></button>
+          </div>
+          <figcaption id="migration-demo-caption">${e(m.captureNote)} ${a(asset('transcript.txt'),c.transcript,' hreflang="en"')}</figcaption>
+        </figure>
+      </div>
+      <nav class="container migration-jump-links" aria-label="${e(m.onPage)}">
+        ${['example','example-files','import-report'].map((id,i)=>a('#'+id,[m.compareAction,m.jump[2],m.jump[3]][i])).join('')}
+      </nav>
+    </section>
+    <section class="container bmpr-steps" id="how-it-works" aria-label="${e(m.bmprHowTitle)}">
+      ${b.steps.map(([heading, text], i) => `<article><span aria-hidden="true">0${i+1}</span><div><h2>${e(heading)}</h2><p>${e(text)}</p></div></article>`).join('')}
+    </section>
+    <section class="migration-case" id="example" aria-labelledby="example-title">
+      <div class="container">
+        <div class="bmpr-compare-head">
+          <div><p class="section-label">${e(m.exampleLabel)}</p><h2 id="example-title">${e(b.exampleTitle)}</h2></div>
+          <p>${e(b.example)}</p>
+        </div>
+        <div class="bmpr-compare">
+          <fieldset class="bmpr-pages">
+            <legend>${e(m.comparisonTitle)}</legend>
+            ${pages.map((id, i) => `<input type="radio" id="show-${id}" name="example-page" class="migration-choice"${i === 0 ? ' checked' : ''} /><label for="show-${id}">${e(m.samplePages[i][0])}</label>`).join('')}
+            ${pages.map(compare).join('\n')}
+          </fieldset>
+          <div class="migration-result">
+            <h3>${e(m.nextEditTitle)}</h3>
+            <p>${e(m.nextEdit)}</p>
+            <div class="migration-downloads" id="example-files">
+              <h3>${e(m.filesTitle)}</h3>
+              ${files.map(([file, label], i) => `<a href="${asset(file)}" download><span><b>${e(label)}</b><small>${e(m.fileNotes[i])}</small></span>${downloadIcon}</a>`).join('')}
+            </div>
+            <p class="migration-limits">${e(b.proof).replace(e(m.proofDate),`<time datetime="2026-12-19">${e(m.proofDate)}</time>`)} ${a(help+'#sample-notes',m.testNotes)}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="container bmpr-answers" id="import-report">
+      <div>
+        <h2>${e(m.reportTitle)}</h2>
+        <p>${e(m.reportIntro)}</p>
+        ${a(help+'#import-report',m.guideLink)}
+      </div>
+      <div class="bmpr-faq" id="faq">
+        ${m.bmprFaq.map(([q,answer])=>`<details><summary>${e(q)}</summary><p>${e(answer)}</p></details>`).join('')}
+        <p class="bmpr-notice">${e(m.bmprEndOfSale)} ${a('/balsamiq-desktop-end-of-sale/',m.bmprEndOfSaleLink, ' hreflang="en"')}</p>
+      </div>
+    </section>
+    <section class="bmpr-close"><div class="container">
+      <h2>${e(b.limitsTitle)}</h2>
+      <div class="hero-actions">${download(code)}${a(pagePath(code,'pricing'),c.plans,' class="button button-secondary"')}</div>
+    </div></section>
+  </div>`;
 }

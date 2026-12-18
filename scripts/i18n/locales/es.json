@@ -24,7 +24,6 @@
     "product": "Producto",
     "resources": "Recursos",
     "company": "Empresa",
-    "footer": "Da vida a tus bocetos.",
     "rights": "Todos los derechos reservados.",
     "plans": "Precios",
     "data": "Cómo usa tus datos la IA (inglés)",
@@ -69,33 +68,33 @@
     "bridgeLink": "Guía de Agent Bridge (inglés)"
   },
   "bmpr": {
-    "title": "Abrir y convertir archivos BMPR — WireMagic",
-    "description": "Trae tus proyectos BMPR de Balsamiq a WireMagic y sigue dibujando en macOS y Windows. Explora una migración real y prueba los archivos originales.",
-    "heading": "Abre archivos BMPR gratis.",
-    "intro": "Abre el proyecto en Mac o Windows, revisa el informe de importación y edita las pantallas. Guarda una copia en WireMagic y conserva el original.",
+    "title": "Abrir y editar archivos BMPR gratis | WireMagic",
+    "description": "Abre archivos BMPR de Balsamiq en Mac o Windows. Compara las tres páginas del proyecto original con las versiones importada y editada.",
+    "heading": "Abre y edita archivos BMPR {gratis.}",
+    "intro": "Guarda una copia local en WireMagic para Mac o Windows y conserva el archivo original.",
     "steps": [
       [
-        "Abre el archivo BMPR",
-        "Abre un proyecto de Balsamiq existente en WireMagic."
+        "Abre el archivo",
+        "Elige Archivo → Abrir y selecciona el archivo .bmpr."
       ],
       [
-        "Comprueba el resultado",
-        "Recorre las páginas en el lienzo. El informe de importación muestra lo que se ha recuperado."
+        "Revisa la importación",
+        "Lee el informe y compara las pantallas clave con el original."
       ],
       [
-        "Haz avanzar la idea",
-        "Ya es un proyecto editable. Guárdalo como archivo .wiremagic y sigue editando controles y añadiendo páginas."
+        "Guarda una copia",
+        "Edita los controles y guarda un archivo .wiremagic aparte."
       ]
     ],
-    "exampleTitle": "Una migración que puedes comprobar",
-    "example": "Este ejemplo de ajustes de cuenta tiene tres páginas: perfil, miembros del equipo y notificaciones. Descarga el BMPR original y el proyecto convertido para compararlos por tu cuenta.",
-    "original": "Archivo BMPR original",
-    "converted": "Proyecto WireMagic convertido",
+    "exampleTitle": "Tres pantallas para comparar.",
+    "example": "Compara las páginas de equipo, perfil y notificaciones antes de importar, tras la importación y después de editar.",
+    "original": "BMPR original",
+    "converted": "Proyecto importado",
     "image": "Página de miembros del equipo del ejemplo BMPR de tres páginas, importada en WireMagic.",
     "limitsTitle": "Pruébalo con tu propio proyecto",
     "limits": "Descarga WireMagic y abre tu archivo BMPR. La guía de importación explica los pasos y la compatibilidad.",
-    "guide": "Leer la guía de importación (inglés)",
-    "proof": "Proyecto de prueba · 20 de septiembre de 2026 · macOS · Balsamiq 4.8.6 → WireMagic 1.0.2."
+    "guide": "Guía de importación",
+    "proof": "19 de diciembre de 2026 · macOS · Balsamiq 4.8.6 → WireMagic 1.3.0"
   },
   "about": {
     "title": "Acerca de WireMagic — Yibi AI LLC",
@@ -253,11 +252,11 @@
       "Lee el informe de importación"
     ],
     "bmprHowTitle": "De BMPR a un proyecto editable en tres pasos.",
-    "exampleLabel": "Un archivo real, de la vista previa a la siguiente edición",
-    "migrationVideo": "Demostración de migración BMPR",
-    "captureNote": "Capturas reales de Balsamiq 4.8.6 y WireMagic 1.0.2, organizadas paso a paso. En la versión 1.0.2 la conversión requería un plan de pago; ahora es gratuita.",
-    "comparisonTitle": "El original junto a la importación sin editar",
-    "comparisonNote": "Exportaciones directas de ambas aplicaciones. Solo se omite el espacio vacío inferior. Abre una imagen para verla completa.",
+    "exampleLabel": "Configuración de la cuenta",
+    "migrationVideo": "Importación y edición de un BMPR",
+    "captureNote": "28 s · Importar, editar y volver a abrir · WireMagic 1.3.0",
+    "comparisonTitle": "Compara las tres versiones",
+    "comparisonNote": "Abre las imágenes completas. Fíjate en las etiquetas laterales y en el título de la primera página.",
     "compareImages": "Compara antes y después",
     "samplePages": [
       [
@@ -274,15 +273,15 @@
       ]
     ],
     "originalLabel": "Original",
-    "importedLabel": "Recién importado",
-    "nextEditTitle": "Y después, sigue editando.",
-    "nextEdit": "Cambiamos el título y la descripción del equipo en una copia, la guardamos y la abrimos de nuevo. Las tres páginas y ambos cambios se conservaron.",
-    "filesTitle": "Abre los mismos archivos",
-    "editedFile": "Proyecto editado y reabierto",
+    "importedLabel": "Importado",
+    "nextEditTitle": "¿Qué ajustes hicimos?",
+    "nextEdit": "WireMagic 1.3.0 cortó algunas etiquetas laterales al importar. Ensanchamos a mano cinco etiquetas por página y cambiamos el título y la descripción de la primera. Al volver a abrir la copia, las tres páginas conservaron los cambios.",
+    "filesTitle": "Prueba los archivos",
+    "editedFile": "Proyecto editado",
     "fileNotes": [
-      "Ábrelo en WireMagic.",
-      "La importación sin editar que se muestra arriba.",
-      "Una copia aparte con los dos cambios de texto."
+      "Abre las tres páginas del ejemplo.",
+      "Comprueba qué etiquetas quedaron cortadas al importar.",
+      "Revisa las etiquetas más anchas y los dos textos modificados."
     ],
     "testNotes": "Notas de prueba y compatibilidad",
     "reportTitle": "Comprueba lo que se ha importado.",
@@ -290,32 +289,35 @@
     "safetyLabel": "Archivos y privacidad",
     "safetyTitle": "Tu archivo BMPR sigue siendo tuyo.",
     "safety": [
-      "Se procesa en tu ordenador, sin subir el archivo.",
-      "El BMPR original queda intacto. Continúa en un proyecto .wiremagic aparte.",
-      "No necesitas instalar Balsamiq ni tener una cuenta."
+      "El archivo se importa en tu equipo.",
+      "Al guardar una copia .wiremagic, el .bmpr original queda intacto.",
+      "No necesitas cuenta ni instalar Balsamiq para importar."
     ],
     "bmprFaqTitle": "Preguntas sobre archivos BMPR.",
     "bmprFaq": [
       [
-        "¿Se modifica mi archivo original?",
-        "No. La conversión crea un proyecto .wiremagic aparte y conserva el original."
+        "¿Puedo editar y guardar gratis?",
+        "Sí. Importar, editar y guardar una copia en WireMagic es gratis. Las exportaciones gratuitas llevan una pequeña marca de WireMagic en una esquina."
       ],
       [
-        "¿Cómo empiezo?",
-        "Descarga WireMagic y abre tu archivo BMPR. La guía explica los pasos y la compatibilidad."
+        "¿Puedo guardar en formato BMPR?",
+        "No. Guarda los cambios en un archivo .wiremagic. Conserva el .bmpr para volver a abrirlo en Balsamiq."
       ],
       [
-        "¿Se importan Symbols y versiones Alternate?",
-        "Sí. Se incluyen con tu proyecto. El informe de importación muestra el resultado."
+        "¿Se verá todo igual?",
+        "Las fuentes, los iconos y el espaciado pueden variar. Revisa los controles no compatibles, los símbolos y las versiones alternativas en el informe y compara las pantallas importantes."
       ],
       [
         "¿Necesito instalar Balsamiq?",
-        "No. WireMagic lee BMPR directamente en macOS y Windows. Es un producto independiente de Yibi AI LLC; Balsamiq es una marca de su propietario."
+        "No. WireMagic es un producto independiente de Yibi AI LLC. Balsamiq es una marca de su titular."
       ]
     ],
     "bmprClose": "Descarga WireMagic y abre tu propio proyecto en el lienzo.",
     "beliefLead": "Piensa antes de construir.",
-    "proofDate": "20 de septiembre de 2026",
-    "fullImage": "Ver imagen completa: {page}"
+    "proofDate": "19 de diciembre de 2026",
+    "fullImage": "Ver imagen completa: {page}",
+    "afterLabel": "Editado y reabierto",
+    "sampleDownload": "Probar ejemplo .bmpr",
+    "compareAction": "Comparar archivos"
   }
 }
